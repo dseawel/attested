@@ -1,0 +1,53 @@
+# Rebuilds public/data from the latest open sources and opens a pull request if anything changed.
+# Run it by hand (Actions tab -> Rebuild data -> Run workflow) or let it run monthly.
+# Review the PR diff, merge, and Cloudflare Pages deploys it.
+name: Rebuild data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 1 * *' # 09:17 UTC on the 1st of each month
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch sources
+        run: |
+          mkdir -p sources
+          git clone --depth 1 https://github.com/Center-for-New-Testament-Restoration/transcriptions sources/transcriptions
+          git clone --depth 1 https://github.com/Center-for-New-Testament-Restoration/SR sources/SR
+          git clone --depth 1 https://github.com/BSB-publishing/bsb-data sources/bsb-data
+
+      - name: Build data
+        env:
+          ATTESTED_SOURCES: ${{ github.workspace }}/sources
+        run: pipeline/build_all.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check data files
+        run: node scripts/check-data.mjs
+
+      - name: Open a pull request if the data changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data/rebuild
+          commit-message: 'Rebuild data from latest CNTR and BSB sources'
+          title: 'Rebuild data from latest sources'
+          body: |
+            Automated rebuild of `public/data` from the latest CNTR transcriptions and BSB data.
+            Review the diff (and the Cloudflare preview link) before merging.
+          add-paths: public/data

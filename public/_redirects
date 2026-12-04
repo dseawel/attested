@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects.
+/GP        /gp        301
+/GP/*      /gp/:splat 301
+/parallels /gp        301
+/about     /how-it-works 301

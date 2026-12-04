@@ -1,0 +1,3230 @@
+{
+ "witnesses": [
+  {
+   "id": "O23",
+   "sig": "𝔒23",
+   "name": "Ostracon 23 (O. Petrie 414 + 415)",
+   "date": "4th–6th c.",
+   "mid": 450,
+   "cls": 1,
+   "kind": "Ostracon (pottery shard)",
+   "lo": 300,
+   "hi": 599,
+   "link": null,
+   "wt": 0.375,
+   "books": [
+    "1-john",
+    "acts",
+    "galatians",
+    "james",
+    "jude",
+    "romans"
+   ]
+  },
+  {
+   "id": "P1",
+   "sig": "𝔓1",
+   "name": "Papyrus 1 (P. Oxy. 1 2)",
+   "date": "c. 225–274",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 225,
+   "hi": 274,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10001",
+   "wt": 0.875,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P4",
+   "sig": "𝔓4",
+   "name": "Papyrus 4",
+   "date": "c. 150–199",
+   "mid": 174,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 150,
+   "hi": 199,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10004",
+   "wt": 1.0,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "P5",
+   "sig": "𝔓5",
+   "name": "Papyrus 5 (P. Oxy. 2 208 + P. Oxy. 15 1781)",
+   "date": "c. 200–249",
+   "mid": 224,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 249,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10005",
+   "wt": 0.94,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P17",
+   "sig": "𝔓17",
+   "name": "Papyrus 17 (P. Oxy. 8 1078)",
+   "date": "c. 250–299",
+   "mid": 274,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 250,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10017",
+   "wt": 0.815,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "P8",
+   "sig": "𝔓8",
+   "name": "Papyrus 8",
+   "date": "c. 300–349",
+   "mid": 324,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 349,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10008",
+   "wt": 0.69,
+   "books": [
+    "acts"
+   ]
+  },
+  {
+   "id": "0206",
+   "sig": "0206",
+   "name": "Uncial 0206 (P. Oxy. 11 1353)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20206",
+   "wt": 0.625,
+   "books": [
+    "1-peter"
+   ]
+  },
+  {
+   "id": "P6",
+   "sig": "𝔓6",
+   "name": "Papyrus 6",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10006",
+   "wt": 0.625,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P13",
+   "sig": "𝔓13",
+   "name": "Papyrus 13 (P. Oxy. 4 657, PSI 12 1292)",
+   "date": "c. 200–224",
+   "mid": 212,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10013",
+   "wt": 0.97,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "P9",
+   "sig": "𝔓9",
+   "name": "Papyrus 9 (P. Oxy. 3 402)",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10009",
+   "wt": 0.75,
+   "books": [
+    "1-john"
+   ]
+  },
+  {
+   "id": "P19",
+   "sig": "𝔓19",
+   "name": "Papyrus 19 (P. Oxy. 9 1170)",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10019",
+   "wt": 0.5,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P18",
+   "sig": "𝔓18",
+   "name": "Papyrus 18 (P. Oxy. 8 1079)",
+   "date": "c. 250–299",
+   "mid": 274,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 250,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10018",
+   "wt": 0.815,
+   "books": [
+    "revelation"
+   ]
+  },
+  {
+   "id": "P15",
+   "sig": "𝔓15",
+   "name": "Papyrus 15 (P. Oxy. 7 1008 + P. Oxy. 1009 (with P16))",
+   "date": "c. 275–299",
+   "mid": 287,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 275,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10015",
+   "wt": 0.782,
+   "books": [
+    "1-corinthians",
+    "philippians"
+   ]
+  },
+  {
+   "id": "P20",
+   "sig": "𝔓20",
+   "name": "Papyrus 20 (P. Oxy. 9 1171)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10020",
+   "wt": 0.875,
+   "books": [
+    "james"
+   ]
+  },
+  {
+   "id": "P21",
+   "sig": "𝔓21",
+   "name": "Papyrus 21 (P. Oxy. 10 1227)",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10021",
+   "wt": 0.5,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P22",
+   "sig": "𝔓22",
+   "name": "Papyrus 22 (P. Oxy. 10 1228)",
+   "date": "c. 225–274",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 225,
+   "hi": 274,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10022",
+   "wt": 0.875,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P23",
+   "sig": "𝔓23",
+   "name": "Papyrus 23 (P. Oxy. 10 1229)",
+   "date": "c. 200–225",
+   "mid": 212,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 225,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10023",
+   "wt": 0.97,
+   "books": [
+    "james"
+   ]
+  },
+  {
+   "id": "P25",
+   "sig": "𝔓25",
+   "name": "Papyrus 25",
+   "date": "c. 375–399",
+   "mid": 387,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 375,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10025",
+   "wt": 0.532,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P30",
+   "sig": "𝔓30",
+   "name": "Papyrus 30 (P. Oxy. 13 1598)",
+   "date": "c. 200–249",
+   "mid": 224,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 249,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10030",
+   "wt": 0.94,
+   "books": [
+    "1-thessalonians",
+    "2-thessalonians"
+   ]
+  },
+  {
+   "id": "P32",
+   "sig": "𝔓32",
+   "name": "Papyrus 32 (P. Rylands 1 5)",
+   "date": "c. 150–199",
+   "mid": 174,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 150,
+   "hi": 199,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10032",
+   "wt": 1.0,
+   "books": [
+    "titus"
+   ]
+  },
+  {
+   "id": "P24",
+   "sig": "𝔓24",
+   "name": "Papyrus 24 (P. Oxy. 10 1230)",
+   "date": "c. 250–299",
+   "mid": 274,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 250,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10024",
+   "wt": 0.815,
+   "books": [
+    "revelation"
+   ]
+  },
+  {
+   "id": "P27",
+   "sig": "𝔓27",
+   "name": "Papyrus 27 (P. Oxy. 11 1355)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10027",
+   "wt": 0.875,
+   "books": [
+    "romans"
+   ]
+  },
+  {
+   "id": "P28",
+   "sig": "𝔓28",
+   "name": "Papyrus 28 (P. Oxy. 13 1596)",
+   "date": "c. 275–299",
+   "mid": 287,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 275,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10028",
+   "wt": 0.782,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P29",
+   "sig": "𝔓29",
+   "name": "Papyrus 29 (P. Oxy. 13 1597)",
+   "date": "c. 200–224",
+   "mid": 212,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10029",
+   "wt": 0.97,
+   "books": [
+    "acts"
+   ]
+  },
+  {
+   "id": "P35",
+   "sig": "𝔓35",
+   "name": "Papyrus 35 (PSI 1 1)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10035",
+   "wt": 0.875,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P38",
+   "sig": "𝔓38",
+   "name": "Papyrus 38 (P. Mich. 3 138)",
+   "date": "c. 175–224",
+   "mid": 200,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 175,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10038",
+   "wt": 1.0,
+   "books": [
+    "acts"
+   ]
+  },
+  {
+   "id": "P40",
+   "sig": "𝔓40",
+   "name": "Papyrus 40 (P. Baden 4 57)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10040",
+   "wt": 0.875,
+   "books": [
+    "romans"
+   ]
+  },
+  {
+   "id": "P39",
+   "sig": "𝔓39",
+   "name": "Papyrus 39 (P. Oxy. 15 1780)",
+   "date": "c. 200–249",
+   "mid": 224,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 249,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10039",
+   "wt": 0.94,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P51",
+   "sig": "𝔓51",
+   "name": "Papyrus 51 (P. Oxy. 18 2157)",
+   "date": "c. 350–449",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 350,
+   "hi": 449,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10051",
+   "wt": 0.5,
+   "books": [
+    "galatians"
+   ]
+  },
+  {
+   "id": "P70",
+   "sig": "𝔓70",
+   "name": "Papyrus 70 (P. Oxy. 24 2384)",
+   "date": "c. 275–299",
+   "mid": 287,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 275,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10070",
+   "wt": 0.782,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P47",
+   "sig": "𝔓47",
+   "name": "Papyrus 47 (Chester Beatty III)",
+   "date": "c. 250–299",
+   "mid": 274,
+   "cls": 1,
+   "kind": "Papyrus codex of Revelation",
+   "lo": 250,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10047",
+   "wt": 0.815,
+   "books": [
+    "revelation"
+   ]
+  },
+  {
+   "id": "P37",
+   "sig": "𝔓37",
+   "name": "Papyrus 37 (P. Mich. 3 137)",
+   "date": "c. 225–274",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 225,
+   "hi": 274,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10037",
+   "wt": 0.875,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P48",
+   "sig": "𝔓48",
+   "name": "Papyrus 48 (PSI 10 1165)",
+   "date": "c. 200–224",
+   "mid": 212,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10048",
+   "wt": 0.97,
+   "books": [
+    "acts"
+   ]
+  },
+  {
+   "id": "P45",
+   "sig": "𝔓45",
+   "name": "Papyrus 45 (Chester Beatty I)",
+   "date": "c. 200–224",
+   "mid": 212,
+   "cls": 1,
+   "kind": "Papyrus codex of the Gospels and Acts",
+   "lo": 200,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10045",
+   "wt": 0.97,
+   "books": [
+    "acts",
+    "john",
+    "luke",
+    "mark",
+    "matthew"
+   ]
+  },
+  {
+   "id": "P46",
+   "sig": "𝔓46",
+   "name": "Papyrus 46 (Chester Beatty II)",
+   "date": "c. 175–224",
+   "mid": 200,
+   "cls": 1,
+   "kind": "Papyrus codex of Paul's letters",
+   "lo": 175,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10046",
+   "wt": 1.0,
+   "books": [
+    "1-corinthians",
+    "1-thessalonians",
+    "2-corinthians",
+    "colossians",
+    "ephesians",
+    "galatians",
+    "hebrews",
+    "philippians",
+    "romans"
+   ]
+  },
+  {
+   "id": "P53",
+   "sig": "𝔓53",
+   "name": "Papyrus 53 (P. Mich. 6652)",
+   "date": "c. 225–274",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 225,
+   "hi": 274,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10053",
+   "wt": 0.875,
+   "books": [
+    "acts",
+    "matthew"
+   ]
+  },
+  {
+   "id": "P49",
+   "sig": "𝔓49",
+   "name": "Papyrus 49 (P. Yale 1 2 + PSI 14 1373 (with P65))",
+   "date": "c. 225–274",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 225,
+   "hi": 274,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10049",
+   "wt": 0.875,
+   "books": [
+    "1-thessalonians",
+    "ephesians"
+   ]
+  },
+  {
+   "id": "0160",
+   "sig": "0160",
+   "name": "Uncial 0160",
+   "date": "c. 300–349",
+   "mid": 324,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 349,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20160",
+   "wt": 0.69,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "0169",
+   "sig": "0169",
+   "name": "Uncial 0169 (P. Oxy. 8 1080)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20169",
+   "wt": 0.625,
+   "books": [
+    "revelation"
+   ]
+  },
+  {
+   "id": "0185",
+   "sig": "0185",
+   "name": "Uncial 0185 (MPER NS 29 49)",
+   "date": "c. 350–449",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 350,
+   "hi": 449,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20185",
+   "wt": 0.5,
+   "books": [
+    "1-corinthians"
+   ]
+  },
+  {
+   "id": "0176",
+   "sig": "0176",
+   "name": "Uncial 0176 (PSI 3 251)",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20176",
+   "wt": 0.5,
+   "books": [
+    "galatians"
+   ]
+  },
+  {
+   "id": "0173",
+   "sig": "0173",
+   "name": "Uncial 0173 (PSI 1 5)",
+   "date": "c. 350–449",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 350,
+   "hi": 449,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20173",
+   "wt": 0.5,
+   "books": [
+    "james"
+   ]
+  },
+  {
+   "id": "0219",
+   "sig": "0219",
+   "name": "Uncial 0219 (MPER NS 4 42)",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20219",
+   "wt": 0.5,
+   "books": [
+    "romans"
+   ]
+  },
+  {
+   "id": "0230",
+   "sig": "0230",
+   "name": "Uncial 0230 (PSI 13 1306)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20230",
+   "wt": 0.625,
+   "books": [
+    "ephesians"
+   ]
+  },
+  {
+   "id": "0228",
+   "sig": "0228",
+   "name": "Uncial 0228 (MPER NS 4 50)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20228",
+   "wt": 0.625,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "0242",
+   "sig": "0242",
+   "name": "Uncial 0242",
+   "date": "c. 350–399",
+   "mid": 374,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 350,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20242",
+   "wt": 0.565,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "0231",
+   "sig": "0231",
+   "name": "Uncial 0231 (P. Ant. 1 11)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20231",
+   "wt": 0.625,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "0270",
+   "sig": "0270",
+   "name": "Uncial 0270",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20270",
+   "wt": 0.5,
+   "books": [
+    "1-corinthians"
+   ]
+  },
+  {
+   "id": "P66",
+   "sig": "𝔓66",
+   "name": "Papyrus 66 (Bodmer II)",
+   "date": "c. 125–174",
+   "mid": 150,
+   "cls": 1,
+   "kind": "Papyrus codex of John",
+   "lo": 125,
+   "hi": 174,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10066",
+   "wt": 1.0,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P71",
+   "sig": "𝔓71",
+   "name": "Papyrus 71 (P. Oxy. 24 2385)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10071",
+   "wt": 0.625,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "0326",
+   "sig": "0326",
+   "name": "Uncial 0326 (P. Oxy. 87 5574)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20326",
+   "wt": 0.625,
+   "books": [
+    "revelation"
+   ]
+  },
+  {
+   "id": "0308",
+   "sig": "0308",
+   "name": "Uncial 0308 (P. Oxy. 66 4500)",
+   "date": "c. 250–299",
+   "mid": 274,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 250,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20308",
+   "wt": 0.815,
+   "books": [
+    "revelation"
+   ]
+  },
+  {
+   "id": "0312",
+   "sig": "0312",
+   "name": "Uncial 0312",
+   "date": "c. 250–299",
+   "mid": 274,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 250,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20312",
+   "wt": 0.815,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "P57",
+   "sig": "𝔓57",
+   "name": "Papyrus 57 (MPER NS 4 40)",
+   "date": "c. 350–449",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 350,
+   "hi": 449,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10057",
+   "wt": 0.5,
+   "books": [
+    "acts"
+   ]
+  },
+  {
+   "id": "P75",
+   "sig": "𝔓75",
+   "name": "Papyrus 75 (Bodmer XIV–XV)",
+   "date": "c. 175–199",
+   "mid": 187,
+   "cls": 1,
+   "kind": "Papyrus codex of Luke and John",
+   "lo": 175,
+   "hi": 199,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10075",
+   "wt": 1.0,
+   "books": [
+    "john",
+    "luke"
+   ]
+  },
+  {
+   "id": "P52",
+   "sig": "𝔓52",
+   "name": "Papyrus 52 (Rylands 457)",
+   "date": "c. 100–149",
+   "mid": 124,
+   "cls": 1,
+   "kind": "Papyrus fragment of John",
+   "lo": 100,
+   "hi": 149,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10052",
+   "wt": 1.0,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P64",
+   "sig": "𝔓64",
+   "name": "Papyrus 64 (Magdalen Papyrus + P. Barc. 1 (with P67))",
+   "date": "c. 150–199",
+   "mid": 174,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 150,
+   "hi": 199,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10064",
+   "wt": 1.0,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P69",
+   "sig": "𝔓69",
+   "name": "Papyrus 69 (P. Oxy. 24 2383)",
+   "date": "c. 225–274",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 225,
+   "hi": 274,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10069",
+   "wt": 0.875,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "P95",
+   "sig": "𝔓95",
+   "name": "Papyrus 95",
+   "date": "c. 200–224",
+   "mid": 212,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10095",
+   "wt": 0.97,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P90",
+   "sig": "𝔓90",
+   "name": "Papyrus 90 (P. Oxy. 50 3523)",
+   "date": "c. 150–199",
+   "mid": 174,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 150,
+   "hi": 199,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10090",
+   "wt": 1.0,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P104",
+   "sig": "𝔓104",
+   "name": "Papyrus 104 (P. Oxy. 64 4404)",
+   "date": "c. 100–124",
+   "mid": 112,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 100,
+   "hi": 124,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10104",
+   "wt": 1.0,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P107",
+   "sig": "𝔓107",
+   "name": "Papyrus 107 (P. Oxy. 65 4446)",
+   "date": "c. 200–224",
+   "mid": 212,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10107",
+   "wt": 0.97,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P102",
+   "sig": "𝔓102",
+   "name": "Papyrus 102 (P. Oxy. 64 4402)",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10102",
+   "wt": 0.75,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P92",
+   "sig": "𝔓92",
+   "name": "Papyrus 92",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10092",
+   "wt": 0.75,
+   "books": [
+    "2-thessalonians",
+    "ephesians"
+   ]
+  },
+  {
+   "id": "P106",
+   "sig": "𝔓106",
+   "name": "Papyrus 106 (P. Oxy. 65 4445)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10106",
+   "wt": 0.875,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P109",
+   "sig": "𝔓109",
+   "name": "Papyrus 109 (P. Oxy. 65 4448)",
+   "date": "c. 150–199",
+   "mid": 174,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 150,
+   "hi": 199,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10109",
+   "wt": 1.0,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P126",
+   "sig": "𝔓126",
+   "name": "Papyrus 126 (PSI 15 1497)",
+   "date": "c. 300–349",
+   "mid": 324,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 349,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10126",
+   "wt": 0.69,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "P130",
+   "sig": "𝔓130",
+   "name": "Papyrus 130",
+   "date": "3rd–4th c.",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10130",
+   "wt": 0.75,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "P108",
+   "sig": "𝔓108",
+   "name": "Papyrus 108 (P. Oxy. 65 4447)",
+   "date": "c. 175–224",
+   "mid": 200,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 175,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10108",
+   "wt": 1.0,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P138",
+   "sig": "𝔓138",
+   "name": "Papyrus 138 (P. Oxy. 83 5346)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10138",
+   "wt": 0.875,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "02",
+   "sig": "A 02",
+   "name": "Codex Alexandrinus",
+   "date": "c. 375–499",
+   "mid": 437,
+   "cls": 1,
+   "kind": "Parchment codex, whole Bible",
+   "lo": 375,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20002",
+   "wt": 0.407,
+   "books": [
+    "1-corinthians",
+    "1-john",
+    "1-peter",
+    "1-thessalonians",
+    "1-timothy",
+    "2-corinthians",
+    "2-john",
+    "2-peter",
+    "2-thessalonians",
+    "2-timothy",
+    "3-john",
+    "acts",
+    "colossians",
+    "ephesians",
+    "galatians",
+    "hebrews",
+    "james",
+    "john",
+    "jude",
+    "luke",
+    "mark",
+    "matthew",
+    "philemon",
+    "philippians",
+    "revelation",
+    "romans",
+    "titus"
+   ]
+  },
+  {
+   "id": "058",
+   "sig": "058",
+   "name": "Uncial 058 (MPER NS 29 23)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20058",
+   "wt": 0.625,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "029",
+   "sig": "T 029",
+   "name": "Codex Borgianus (with 0113, 0125, 0139)",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Greek–Coptic parchment codex",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20029",
+   "wt": 0.5,
+   "books": [
+    "john",
+    "luke"
+   ]
+  },
+  {
+   "id": "P88",
+   "sig": "𝔓88",
+   "name": "Papyrus 88",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10088",
+   "wt": 0.625,
+   "books": [
+    "mark"
+   ]
+  },
+  {
+   "id": "059",
+   "sig": "059",
+   "name": "Uncial 059 (with 0215)",
+   "date": "c. 350–449",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 350,
+   "hi": 449,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20059",
+   "wt": 0.5,
+   "books": [
+    "mark"
+   ]
+  },
+  {
+   "id": "0214",
+   "sig": "0214",
+   "name": "Uncial 0214 (MPER NS 4 33)",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20214",
+   "wt": 0.5,
+   "books": [
+    "mark"
+   ]
+  },
+  {
+   "id": "P98",
+   "sig": "𝔓98",
+   "name": "Papyrus 98",
+   "date": "2nd c.",
+   "mid": 150,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 100,
+   "hi": 199,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10098",
+   "wt": 1.0,
+   "books": [
+    "revelation"
+   ]
+  },
+  {
+   "id": "032",
+   "sig": "W 032",
+   "name": "Codex Washingtonianus",
+   "date": "c. 375–499",
+   "mid": 437,
+   "cls": 1,
+   "kind": "Parchment codex of the Gospels",
+   "lo": 375,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20032",
+   "wt": 0.407,
+   "books": [
+    "john",
+    "luke",
+    "mark",
+    "matthew"
+   ]
+  },
+  {
+   "id": "0181",
+   "sig": "0181",
+   "name": "Uncial 0181 (MPER NS 29 31)",
+   "date": "c. 350–449",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 350,
+   "hi": 449,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20181",
+   "wt": 0.5,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "P131",
+   "sig": "𝔓131",
+   "name": "Papyrus 131 (P. Oxy. 87 5573)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10131",
+   "wt": 0.875,
+   "books": [
+    "romans"
+   ]
+  },
+  {
+   "id": "P137",
+   "sig": "𝔓137",
+   "name": "Papyrus 137 (P.Oxy. 5345)",
+   "date": "2nd–3rd c.",
+   "mid": 200,
+   "cls": 1,
+   "kind": "Papyrus fragment",
+   "lo": 100,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10137",
+   "wt": 1.0,
+   "books": [
+    "mark"
+   ]
+  },
+  {
+   "id": "P89",
+   "sig": "𝔓89",
+   "name": "Papyrus 89 (P. Laur. 4 142)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10089",
+   "wt": 0.625,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "0171",
+   "sig": "0171",
+   "name": "Uncial 0171 (PSI 1 2, PSI 2 124)",
+   "date": "c. 175–224",
+   "mid": 200,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 175,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20171",
+   "wt": 1.0,
+   "books": [
+    "luke",
+    "matthew"
+   ]
+  },
+  {
+   "id": "03",
+   "sig": "B 03",
+   "name": "Codex Vaticanus",
+   "date": "c. 325–349",
+   "mid": 337,
+   "cls": 1,
+   "kind": "Parchment codex, whole Bible",
+   "lo": 325,
+   "hi": 349,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20003",
+   "wt": 0.657,
+   "books": [
+    "1-corinthians",
+    "1-john",
+    "1-peter",
+    "1-thessalonians",
+    "2-corinthians",
+    "2-john",
+    "2-peter",
+    "2-thessalonians",
+    "3-john",
+    "acts",
+    "colossians",
+    "ephesians",
+    "galatians",
+    "hebrews",
+    "james",
+    "john",
+    "jude",
+    "luke",
+    "mark",
+    "matthew",
+    "philippians",
+    "romans"
+   ]
+  },
+  {
+   "id": "P139",
+   "sig": "𝔓139",
+   "name": "Papyrus 139 (P. Oxy. 83 5347)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10139",
+   "wt": 0.625,
+   "books": [
+    "philemon"
+   ]
+  },
+  {
+   "id": "01",
+   "sig": "א 01",
+   "name": "Codex Sinaiticus",
+   "date": "c. 325–360",
+   "mid": 342,
+   "cls": 1,
+   "kind": "Parchment codex, whole Bible",
+   "lo": 325,
+   "hi": 360,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20001",
+   "wt": 0.645,
+   "books": [
+    "1-corinthians",
+    "1-john",
+    "1-peter",
+    "1-thessalonians",
+    "1-timothy",
+    "2-corinthians",
+    "2-john",
+    "2-peter",
+    "2-thessalonians",
+    "2-timothy",
+    "3-john",
+    "acts",
+    "colossians",
+    "ephesians",
+    "galatians",
+    "hebrews",
+    "james",
+    "john",
+    "jude",
+    "luke",
+    "mark",
+    "matthew",
+    "philemon",
+    "philippians",
+    "revelation",
+    "romans",
+    "titus"
+   ]
+  },
+  {
+   "id": "P113",
+   "sig": "𝔓113",
+   "name": "Papyrus 113 (P. Oxy. 66 4497)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10113",
+   "wt": 0.875,
+   "books": [
+    "romans"
+   ]
+  },
+  {
+   "id": "P115",
+   "sig": "𝔓115",
+   "name": "Papyrus 115 (P. Oxy. 66 4499)",
+   "date": "c. 225–274",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 225,
+   "hi": 274,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10115",
+   "wt": 0.875,
+   "books": [
+    "revelation"
+   ]
+  },
+  {
+   "id": "057",
+   "sig": "057",
+   "name": "Uncial 057",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20057",
+   "wt": 0.5,
+   "books": [
+    "acts"
+   ]
+  },
+  {
+   "id": "0162",
+   "sig": "0162",
+   "name": "Uncial 0162 (P. Oxy. 6 847)",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20162",
+   "wt": 0.75,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P91",
+   "sig": "𝔓91",
+   "name": "Papyrus 91",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10091",
+   "wt": 0.875,
+   "books": [
+    "acts"
+   ]
+  },
+  {
+   "id": "P100",
+   "sig": "𝔓100",
+   "name": "Papyrus 100 (P. Oxy. 65 4449)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10100",
+   "wt": 0.875,
+   "books": [
+    "james"
+   ]
+  },
+  {
+   "id": "P116",
+   "sig": "𝔓116",
+   "name": "Papyrus 116 (MPER NS 29 21)",
+   "date": "c. 300–349",
+   "mid": 324,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 349,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10116",
+   "wt": 0.69,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "P118",
+   "sig": "𝔓118",
+   "name": "Papyrus 118 (P. Köln 10 420)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10118",
+   "wt": 0.875,
+   "books": [
+    "romans"
+   ]
+  },
+  {
+   "id": "P120",
+   "sig": "𝔓120",
+   "name": "Papyrus 120 (P. Oxy. 71 4804)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10120",
+   "wt": 0.625,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P134",
+   "sig": "𝔓134",
+   "name": "Papyrus 134 (Willoughby Papyrus)",
+   "date": "c. 250–350",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 250,
+   "hi": 350,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10134",
+   "wt": 0.75,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "0189",
+   "sig": "0189",
+   "name": "Uncial 0189",
+   "date": "c. 175–224",
+   "mid": 200,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 175,
+   "hi": 224,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20189",
+   "wt": 1.0,
+   "books": [
+    "acts"
+   ]
+  },
+  {
+   "id": "0188",
+   "sig": "0188",
+   "name": "Uncial 0188",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20188",
+   "wt": 0.625,
+   "books": [
+    "mark"
+   ]
+  },
+  {
+   "id": "P111",
+   "sig": "𝔓111",
+   "name": "Papyrus 111 (P. Oxy. 66 4495)",
+   "date": "c. 200–249",
+   "mid": 224,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 249,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10111",
+   "wt": 0.94,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "P110",
+   "sig": "𝔓110",
+   "name": "Papyrus 110 (P. Oxy. 66 4494)",
+   "date": "c. 250–299",
+   "mid": 274,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 250,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10110",
+   "wt": 0.815,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P117",
+   "sig": "𝔓117",
+   "name": "Papyrus 117",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10117",
+   "wt": 0.625,
+   "books": [
+    "2-corinthians"
+   ]
+  },
+  {
+   "id": "P72",
+   "sig": "𝔓72",
+   "name": "Papyrus 72 (Bodmer VII–VIII)",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Papyrus codex with 1–2 Peter and Jude",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10072",
+   "wt": 0.75,
+   "books": [
+    "1-peter",
+    "2-peter",
+    "jude"
+   ]
+  },
+  {
+   "id": "P122",
+   "sig": "𝔓122",
+   "name": "Papyrus 122 (P. Oxy. 71 4806)",
+   "date": "c. 350–449",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 350,
+   "hi": 449,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10122",
+   "wt": 0.5,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P121",
+   "sig": "𝔓121",
+   "name": "Papyrus 121 (P. Oxy. 71 4805)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10121",
+   "wt": 0.875,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P123",
+   "sig": "𝔓123",
+   "name": "Papyrus 123 (P. Oxy. 72 4844)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10123",
+   "wt": 0.625,
+   "books": [
+    "1-corinthians"
+   ]
+  },
+  {
+   "id": "P129",
+   "sig": "𝔓129",
+   "name": "Papyrus 129",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10129",
+   "wt": 0.875,
+   "books": [
+    "1-corinthians"
+   ]
+  },
+  {
+   "id": "P77",
+   "sig": "𝔓77",
+   "name": "Papyrus 77 (P. Oxy. 34 2683 + P. Oxy. 64 4403 (with P103))",
+   "date": "c. 150–199",
+   "mid": 174,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 150,
+   "hi": 199,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10077",
+   "wt": 1.0,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "0252",
+   "sig": "0252",
+   "name": "Uncial 0252 (P. Barc. 6)",
+   "date": "c. 300–349",
+   "mid": 324,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 349,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20252",
+   "wt": 0.69,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "P125",
+   "sig": "𝔓125",
+   "name": "Papyrus 125 (P. Oxy. 73 4934)",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10125",
+   "wt": 0.75,
+   "books": [
+    "1-peter"
+   ]
+  },
+  {
+   "id": "0258",
+   "sig": "0258",
+   "name": "Uncial 0258",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20258",
+   "wt": 0.625,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P85",
+   "sig": "𝔓85",
+   "name": "Papyrus 85",
+   "date": "c. 375–424",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 375,
+   "hi": 424,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10085",
+   "wt": 0.5,
+   "books": [
+    "revelation"
+   ]
+  },
+  {
+   "id": "P119",
+   "sig": "𝔓119",
+   "name": "Papyrus 119 (P. Oxy. 71 4803)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10119",
+   "wt": 0.875,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P81",
+   "sig": "𝔓81",
+   "name": "Papyrus 81",
+   "date": "c. 350–399",
+   "mid": 374,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 350,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10081",
+   "wt": 0.565,
+   "books": [
+    "1-peter"
+   ]
+  },
+  {
+   "id": "0323",
+   "sig": "0323",
+   "name": "Uncial 0323 (Syriac Sinaiticus palimpsest)",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20323",
+   "wt": 0.5,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "P133",
+   "sig": "𝔓133",
+   "name": "Papyrus 133 (P. Oxy. 81 5259)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10133",
+   "wt": 0.875,
+   "books": [
+    "1-timothy"
+   ]
+  },
+  {
+   "id": "P135",
+   "sig": "𝔓135",
+   "name": "Papyrus 135",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10135",
+   "wt": 0.5,
+   "books": [
+    "galatians"
+   ]
+  },
+  {
+   "id": "05",
+   "sig": "D 05",
+   "name": "Codex Bezae",
+   "date": "c. 375–425",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Greek–Latin parchment codex of the Gospels and Acts",
+   "lo": 375,
+   "hi": 425,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20005",
+   "wt": 0.5,
+   "books": [
+    "acts",
+    "john",
+    "luke",
+    "mark",
+    "matthew"
+   ]
+  },
+  {
+   "id": "04",
+   "sig": "C 04",
+   "name": "Codex Ephraemi",
+   "date": "c. 375–499",
+   "mid": 437,
+   "cls": 1,
+   "kind": "Palimpsest parchment codex",
+   "lo": 375,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20004",
+   "wt": 0.407,
+   "books": [
+    "1-corinthians",
+    "1-john",
+    "1-peter",
+    "1-thessalonians",
+    "1-timothy",
+    "2-corinthians",
+    "2-peter",
+    "2-timothy",
+    "3-john",
+    "acts",
+    "colossians",
+    "ephesians",
+    "galatians",
+    "hebrews",
+    "james",
+    "john",
+    "jude",
+    "luke",
+    "mark",
+    "matthew",
+    "philemon",
+    "philippians",
+    "revelation",
+    "romans",
+    "titus"
+   ]
+  },
+  {
+   "id": "P132",
+   "sig": "𝔓132",
+   "name": "Papyrus 132 (P. Oxy. 81 5258)",
+   "date": "3rd–4th c.",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10132",
+   "wt": 0.75,
+   "books": [
+    "ephesians"
+   ]
+  },
+  {
+   "id": "P101",
+   "sig": "𝔓101",
+   "name": "Papyrus 101 (P. Oxy. 64 4401)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10101",
+   "wt": 0.875,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P82",
+   "sig": "𝔓82",
+   "name": "Papyrus 82",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10082",
+   "wt": 0.625,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "P86",
+   "sig": "𝔓86",
+   "name": "Papyrus 86 (P. Köln 2 80)",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10086",
+   "wt": 0.75,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "P87",
+   "sig": "𝔓87",
+   "name": "Papyrus 87 (P. Köln 4 170)",
+   "date": "c. 200–249",
+   "mid": 224,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 249,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10087",
+   "wt": 0.94,
+   "books": [
+    "philemon"
+   ]
+  },
+  {
+   "id": "P141",
+   "sig": "𝔓141",
+   "name": "Papyrus 141 (P. Oxy. 85 5478)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10141",
+   "wt": 0.875,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "0315",
+   "sig": "0315",
+   "name": "Uncial 0315",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20315",
+   "wt": 0.5,
+   "books": [
+    "mark"
+   ]
+  },
+  {
+   "id": "0207",
+   "sig": "0207",
+   "name": "Uncial 0207 (PSI 10 1166)",
+   "date": "c. 350–399",
+   "mid": 374,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 350,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20207",
+   "wt": 0.565,
+   "books": [
+    "revelation"
+   ]
+  },
+  {
+   "id": "0232",
+   "sig": "0232",
+   "name": "Uncial 0232 (P. Ant. 1 12)",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20232",
+   "wt": 0.75,
+   "books": [
+    "2-john"
+   ]
+  },
+  {
+   "id": "P114",
+   "sig": "𝔓114",
+   "name": "Papyrus 114 (P. Oxy. 66 4498)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 1,
+   "kind": "Papyrus",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=10114",
+   "wt": 0.875,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "0221",
+   "sig": "0221",
+   "name": "Uncial 0221 (MPER NS 4 43)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20221",
+   "wt": 0.625,
+   "books": [
+    "romans"
+   ]
+  },
+  {
+   "id": "0220",
+   "sig": "0220",
+   "name": "Uncial 0220 (P. Schøyen 1 20)",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 1,
+   "kind": "Parchment fragment",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://ntvmr.uni-muenster.de/manuscript-workspace?docID=20220",
+   "wt": 0.75,
+   "books": [
+    "romans"
+   ]
+  },
+  {
+   "id": "33368",
+   "sig": "TM 33368",
+   "name": "P. Erl. Diosp. 1",
+   "date": "c. 313–314",
+   "mid": 314,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 313,
+   "hi": 314,
+   "link": "https://www.trismegistos.org/text/33368",
+   "wt": 0.357,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "61709",
+   "sig": "𝔓50",
+   "name": "P. Yale 1 3",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://www.trismegistos.org/text/61709",
+   "wt": 0.375,
+   "books": [
+    "acts"
+   ]
+  },
+  {
+   "id": "61868",
+   "sig": "𝔓10",
+   "name": "P. Oxy. 2 209",
+   "date": "c. 300–349",
+   "mid": 324,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 349,
+   "link": "https://www.trismegistos.org/text/61868",
+   "wt": 0.345,
+   "books": [
+    "romans"
+   ]
+  },
+  {
+   "id": "61695",
+   "sig": "𝔓78",
+   "name": "P. Oxy. 34 2684",
+   "date": "c. 275–324",
+   "mid": 300,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 275,
+   "hi": 324,
+   "link": "https://www.trismegistos.org/text/61695",
+   "wt": 0.375,
+   "books": [
+    "jude"
+   ]
+  },
+  {
+   "id": "61839",
+   "sig": "𝔓62",
+   "name": "GA P62",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/61839",
+   "wt": 0.312,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "61871",
+   "sig": "𝔒24",
+   "name": "GA O24",
+   "date": "4th–6th c.",
+   "mid": 450,
+   "cls": 2,
+   "kind": "Inscription",
+   "lo": 300,
+   "hi": 599,
+   "link": "https://www.trismegistos.org/text/61871",
+   "wt": 0.188,
+   "books": [
+    "romans"
+   ]
+  },
+  {
+   "id": "64206",
+   "sig": "TM 64206",
+   "name": "P. Ant. 2 54",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://www.trismegistos.org/text/64206",
+   "wt": 0.438,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "64372",
+   "sig": "𝔗1",
+   "name": "GA T1",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 2,
+   "kind": "Ostracon (pottery shard)",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/64372",
+   "wt": 0.312,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "61617",
+   "sig": "𝔗4",
+   "name": "Gospel-openings amulet (PSI VI 719)",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 2,
+   "kind": "Amulet",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://www.trismegistos.org/text/61617",
+   "wt": 0.25,
+   "books": [
+    "john",
+    "luke",
+    "mark",
+    "matthew"
+   ]
+  },
+  {
+   "id": "61873",
+   "sig": "𝔓99",
+   "name": "Chester Beatty AC 1499",
+   "date": "c. 375–424",
+   "mid": 400,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 375,
+   "hi": 424,
+   "link": "https://www.trismegistos.org/text/61873",
+   "wt": 0.25,
+   "books": [
+    "2-corinthians",
+    "ephesians",
+    "galatians",
+    "romans"
+   ]
+  },
+  {
+   "id": "120528",
+   "sig": "TM 120528",
+   "name": "Lefebvre 745",
+   "date": "4th–7th c.",
+   "mid": 500,
+   "cls": 2,
+   "kind": "Ostracon (pottery shard)",
+   "lo": 300,
+   "hi": 699,
+   "link": "https://www.trismegistos.org/text/120528",
+   "wt": 0.125,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "140277",
+   "sig": "𝔗21",
+   "name": "Mark amulet (P.Oxy. 5073)",
+   "date": "c. 275–399",
+   "mid": 337,
+   "cls": 2,
+   "kind": "Amulet",
+   "lo": 275,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/140277",
+   "wt": 0.329,
+   "books": [
+    "mark"
+   ]
+  },
+  {
+   "id": "120527",
+   "sig": "TM 120527",
+   "name": "Lefebvre 744",
+   "date": "4th–7th c.",
+   "mid": 500,
+   "cls": 2,
+   "kind": "Ostracon (pottery shard)",
+   "lo": 300,
+   "hi": 699,
+   "link": "https://www.trismegistos.org/text/120527",
+   "wt": 0.125,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "59453",
+   "sig": "TM 59453",
+   "name": "Fragment (Trismegistos 59453)",
+   "date": "c. 350–399",
+   "mid": 374,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 350,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/59453",
+   "wt": 0.282,
+   "books": [
+    "2-timothy",
+    "matthew"
+   ]
+  },
+  {
+   "id": "61645",
+   "sig": "𝔓80",
+   "name": "GA P80",
+   "date": "c. 225–274",
+   "mid": 250,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 225,
+   "hi": 274,
+   "link": "https://www.trismegistos.org/text/61645",
+   "wt": 0.438,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "61710",
+   "sig": "TM 61710",
+   "name": "O. Crum 515",
+   "date": "4th–6th c.",
+   "mid": 450,
+   "cls": 2,
+   "kind": "Ostracon (pottery shard)",
+   "lo": 300,
+   "hi": 599,
+   "link": "https://www.trismegistos.org/text/61710",
+   "wt": 0.188,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "119961",
+   "sig": "TM 119961",
+   "name": "Lefebvre 33",
+   "date": "3rd–4th c.",
+   "mid": 300,
+   "cls": 2,
+   "kind": "Inscription",
+   "lo": 200,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/119961",
+   "wt": 0.375,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "62312",
+   "sig": "𝔓12",
+   "name": "P. Amh. 1 3b",
+   "date": "c. 285–299",
+   "mid": 292,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 285,
+   "hi": 299,
+   "link": "https://www.trismegistos.org/text/62312",
+   "wt": 0.385,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "62324",
+   "sig": "TM 62324",
+   "name": "Fragment (Trismegistos 62324)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/62324",
+   "wt": 0.312,
+   "books": [
+    "hebrews"
+   ]
+  },
+  {
+   "id": "62325",
+   "sig": "TM 62325",
+   "name": "Stud. Pal. 20 294",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/62325",
+   "wt": 0.312,
+   "books": [
+    "john",
+    "romans"
+   ]
+  },
+  {
+   "id": "63017",
+   "sig": "TM 63017",
+   "name": "Fragment (Trismegistos 63017)",
+   "date": "4th–7th c.",
+   "mid": 500,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 699,
+   "link": "https://www.trismegistos.org/text/63017",
+   "wt": 0.125,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "61840",
+   "sig": "𝔗16",
+   "name": "P. Schøyen 1 16",
+   "date": "c. 350–399",
+   "mid": 374,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 350,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/61840",
+   "wt": 0.282,
+   "books": [
+    "2-corinthians",
+    "matthew"
+   ]
+  },
+  {
+   "id": "61715",
+   "sig": "𝔓7",
+   "name": "GA P7",
+   "date": "c. 250–349",
+   "mid": 300,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 250,
+   "hi": 349,
+   "link": "https://www.trismegistos.org/text/61715",
+   "wt": 0.375,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "63820",
+   "sig": "TM 63820",
+   "name": "P. Gen. 3 125",
+   "date": "2nd–3rd c.",
+   "mid": 200,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 100,
+   "hi": 299,
+   "link": "https://www.trismegistos.org/text/63820",
+   "wt": 0.5,
+   "books": [
+    "luke",
+    "matthew"
+   ]
+  },
+  {
+   "id": "63986",
+   "sig": "TM 63986",
+   "name": "Fragment (Trismegistos 63986)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://www.trismegistos.org/text/63986",
+   "wt": 0.438,
+   "books": [
+    "1-timothy",
+    "acts"
+   ]
+  },
+  {
+   "id": "61795",
+   "sig": "TM 61795",
+   "name": "P. Bala'izah 1 25",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/61795",
+   "wt": 0.312,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "64007",
+   "sig": "TM 64007",
+   "name": "P. Oxy. 2 210",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://www.trismegistos.org/text/64007",
+   "wt": 0.438,
+   "books": [
+    "philippians"
+   ]
+  },
+  {
+   "id": "64399",
+   "sig": "TM 64399",
+   "name": "P. Merton 2 51",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/64399",
+   "wt": 0.312,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "64404",
+   "sig": "TM 64404",
+   "name": "P. Duke 660",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/64404",
+   "wt": 0.312,
+   "books": [
+    "1-corinthians",
+    "2-corinthians"
+   ]
+  },
+  {
+   "id": "64491",
+   "sig": "𝔗34",
+   "name": "P. Oxy. 60 4010",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/64491",
+   "wt": 0.312,
+   "books": [
+    "2-corinthians",
+    "matthew"
+   ]
+  },
+  {
+   "id": "64243",
+   "sig": "Fayum",
+   "name": "Fayum Gospel fragment (P.Vindob. G 2325)",
+   "date": "3rd c.",
+   "mid": 250,
+   "cls": 2,
+   "kind": "Gospel paraphrase",
+   "lo": 200,
+   "hi": 299,
+   "link": "https://www.trismegistos.org/text/64243",
+   "wt": 0.438,
+   "books": [
+    "mark"
+   ]
+  },
+  {
+   "id": "18004",
+   "sig": "TM 18004",
+   "name": "SB 5 7872",
+   "date": "c. 306–337",
+   "mid": 322,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 306,
+   "hi": 337,
+   "link": "https://www.trismegistos.org/text/18004",
+   "wt": 0.347,
+   "books": [
+    "2-timothy"
+   ]
+  },
+  {
+   "id": "641699",
+   "sig": "𝔗28",
+   "name": "GA T28",
+   "date": "4th–5th c.",
+   "mid": 400,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 499,
+   "link": "https://www.trismegistos.org/text/641699",
+   "wt": 0.25,
+   "books": [
+    "colossians"
+   ]
+  },
+  {
+   "id": "64596",
+   "sig": "TM 64596",
+   "name": "P. Oxy. 15 1782",
+   "date": "c. 350–399",
+   "mid": 374,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 350,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/64596",
+   "wt": 0.282,
+   "books": [
+    "1-peter",
+    "1-thessalonians",
+    "matthew"
+   ]
+  },
+  {
+   "id": "64348",
+   "sig": "TM 64348",
+   "name": "Fragment (Trismegistos 64348)",
+   "date": "3rd–4th c.",
+   "mid": 300,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 200,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/64348",
+   "wt": 0.375,
+   "books": [
+    "john"
+   ]
+  },
+  {
+   "id": "64605",
+   "sig": "𝔗12",
+   "name": "P. Princ. 2 107",
+   "date": "c. 350–549",
+   "mid": 450,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 350,
+   "hi": 549,
+   "link": "https://www.trismegistos.org/text/64605",
+   "wt": 0.188,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "63857",
+   "sig": "TM 63857",
+   "name": "P. Mich. 18 763",
+   "date": "c. 150–249",
+   "mid": 200,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 150,
+   "hi": 249,
+   "link": "https://www.trismegistos.org/text/63857",
+   "wt": 0.5,
+   "books": [
+    "1-corinthians",
+    "matthew"
+   ]
+  },
+  {
+   "id": "64522",
+   "sig": "TM 64522",
+   "name": "Fragment (Trismegistos 64522)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/64522",
+   "wt": 0.312,
+   "books": [
+    "1-corinthians",
+    "hebrews"
+   ]
+  },
+  {
+   "id": "64663",
+   "sig": "TM 64663",
+   "name": "Fragment (Trismegistos 64663)",
+   "date": "4th–6th c.",
+   "mid": 450,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 599,
+   "link": "https://www.trismegistos.org/text/64663",
+   "wt": 0.188,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "64692",
+   "sig": "TM 64692",
+   "name": "Fragment (Trismegistos 64692)",
+   "date": "c. 375–399",
+   "mid": 387,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 375,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/64692",
+   "wt": 0.266,
+   "books": [
+    "1-timothy",
+    "luke"
+   ]
+  },
+  {
+   "id": "102798",
+   "sig": "TM 102798",
+   "name": "Lefebvre 61",
+   "date": "4th–7th c.",
+   "mid": 500,
+   "cls": 2,
+   "kind": "Inscription",
+   "lo": 300,
+   "hi": 699,
+   "link": "https://www.trismegistos.org/text/102798",
+   "wt": 0.125,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "64670",
+   "sig": "TM 64670",
+   "name": "Fragment (Trismegistos 64670)",
+   "date": "4th–7th c.",
+   "mid": 500,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 300,
+   "hi": 699,
+   "link": "https://www.trismegistos.org/text/64670",
+   "wt": 0.125,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "64853",
+   "sig": "𝔗10",
+   "name": "Gospel-openings amulet (BKT 6.7.1)",
+   "date": "4th c.",
+   "mid": 350,
+   "cls": 2,
+   "kind": "Amulet",
+   "lo": 300,
+   "hi": 399,
+   "link": "https://www.trismegistos.org/text/64853",
+   "wt": 0.312,
+   "books": [
+    "john",
+    "luke",
+    "mark",
+    "matthew"
+   ]
+  },
+  {
+   "id": "120128",
+   "sig": "TM 120128",
+   "name": "Lefebvre 237",
+   "date": "4th–7th c.",
+   "mid": 500,
+   "cls": 2,
+   "kind": "Inscription",
+   "lo": 300,
+   "hi": 699,
+   "link": "https://www.trismegistos.org/text/120128",
+   "wt": 0.125,
+   "books": [
+    "luke"
+   ]
+  },
+  {
+   "id": "145321",
+   "sig": "TM 145321",
+   "name": "P. Mich. 4157a + 4170a",
+   "date": "c. 250–349",
+   "mid": 300,
+   "cls": 2,
+   "kind": "Amulet or other early text",
+   "lo": 250,
+   "hi": 349,
+   "link": "https://www.trismegistos.org/text/145321",
+   "wt": 0.375,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "120532",
+   "sig": "TM 120532",
+   "name": "Lefebvre 749",
+   "date": "4th–7th c.",
+   "mid": 500,
+   "cls": 2,
+   "kind": "Inscription",
+   "lo": 300,
+   "hi": 699,
+   "link": "https://www.trismegistos.org/text/120532",
+   "wt": 0.125,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "AthA",
+   "sig": "Athanasius of Alexandria",
+   "name": "Athanasius of Alexandria, Letter to Marcellinus",
+   "date": "c. 350–373",
+   "mid": 362,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 350,
+   "hi": 373,
+   "link": null,
+   "wt": 0.297,
+   "books": [
+    "1-corinthians",
+    "1-thessalonians",
+    "1-timothy",
+    "2-timothy",
+    "james",
+    "john",
+    "luke",
+    "matthew",
+    "philippians",
+    "romans"
+   ]
+  },
+  {
+   "id": "Barn",
+   "sig": "Epistle of Barnabas",
+   "name": "Epistle of Barnabas",
+   "date": "c. 71–131",
+   "mid": 101,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 71,
+   "hi": 131,
+   "link": null,
+   "wt": 0.5,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "ClmA",
+   "sig": "Clement of Alexandria",
+   "name": "Clement of Alexandria, a homily",
+   "date": "c. 190–215",
+   "mid": 202,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 190,
+   "hi": 215,
+   "link": null,
+   "wt": 0.497,
+   "books": [
+    "1-corinthians",
+    "matthew"
+   ]
+  },
+  {
+   "id": "ClmP",
+   "sig": "2 Clem",
+   "name": "2 Clement, an early Christian sermon",
+   "date": "2nd c.",
+   "mid": 150,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 100,
+   "hi": 199,
+   "link": null,
+   "wt": 0.5,
+   "books": [
+    "1-corinthians",
+    "luke",
+    "mark",
+    "matthew"
+   ]
+  },
+  {
+   "id": "ClmR",
+   "sig": "Clement of Rome",
+   "name": "Clement of Rome, 1 Clement",
+   "date": "c. 95–97",
+   "mid": 96,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 95,
+   "hi": 97,
+   "link": null,
+   "wt": 0.5,
+   "books": [
+    "1-corinthians",
+    "ephesians",
+    "hebrews",
+    "james",
+    "matthew",
+    "romans"
+   ]
+  },
+  {
+   "id": "Iren",
+   "sig": "Irenaeus",
+   "name": "Irenaeus, Against Heresies",
+   "date": "c. 177–200",
+   "mid": 188,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 177,
+   "hi": 200,
+   "link": null,
+   "wt": 0.5,
+   "books": [
+    "1-corinthians",
+    "1-thessalonians",
+    "colossians",
+    "ephesians",
+    "john",
+    "luke",
+    "matthew",
+    "philippians",
+    "romans"
+   ]
+  },
+  {
+   "id": "Meli",
+   "sig": "Melito of Sardis",
+   "name": "Melito of Sardis, On Prophecy",
+   "date": "c. 150–180",
+   "mid": 165,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 150,
+   "hi": 180,
+   "link": null,
+   "wt": 0.5,
+   "books": [
+    "matthew"
+   ]
+  },
+  {
+   "id": "MrcA",
+   "sig": "Marcellus of Ancyra",
+   "name": "Marcellus of Ancyra, a homily",
+   "date": "c. 350–374",
+   "mid": 362,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 350,
+   "hi": 374,
+   "link": null,
+   "wt": 0.297,
+   "books": [
+    "colossians",
+    "ephesians",
+    "john"
+   ]
+  },
+  {
+   "id": "Orig",
+   "sig": "Origen",
+   "name": "Origen",
+   "date": "c. 200–254",
+   "mid": 227,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 200,
+   "hi": 254,
+   "link": null,
+   "wt": 0.466,
+   "books": [
+    "1-corinthians",
+    "1-john",
+    "1-peter",
+    "2-timothy",
+    "colossians",
+    "ephesians",
+    "hebrews",
+    "john",
+    "mark",
+    "matthew",
+    "philippians",
+    "romans"
+   ]
+  },
+  {
+   "id": "TheA",
+   "sig": "Letter against the Manichees (Theophilus of Alexandria)",
+   "name": "Letter against the Manichees (Theophilus of Alexandria)",
+   "date": "c. 282–300",
+   "mid": 291,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 282,
+   "hi": 300,
+   "link": null,
+   "wt": 0.386,
+   "books": [
+    "1-corinthians",
+    "1-thessalonians",
+    "2-corinthians",
+    "hebrews"
+   ]
+  },
+  {
+   "id": "Theo",
+   "sig": "Theonas of Alexandria",
+   "name": "Theonas of Alexandria, Letter against the Manichees",
+   "date": "c. 282–300",
+   "mid": 291,
+   "cls": 3,
+   "kind": "Quotation in an early writer",
+   "lo": 282,
+   "hi": 300,
+   "link": null,
+   "wt": 0.386,
+   "books": [
+    "1-corinthians",
+    "1-thessalonians",
+    "2-corinthians",
+    "hebrews"
+   ]
+  },
+  {
+   "id": "61914",
+   "sig": "0212",
+   "name": "Dura Diatessaron fragment (P.Dura 10)",
+   "date": "c. 175–256",
+   "mid": 216,
+   "cls": 2,
+   "kind": "Gospel harmony (Tatian's Diatessaron)",
+   "lo": 175,
+   "hi": 256,
+   "link": "https://www.trismegistos.org/text/61914",
+   "wt": 0.48,
+   "books": [
+    "john",
+    "luke",
+    "mark",
+    "matthew"
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "id": "SR",
+   "name": "Statistical Restoration (CNTR, 2022)"
+  },
+  {
+   "id": "WH",
+   "name": "Westcott–Hort (1881)"
+  },
+  {
+   "id": "RP",
+   "name": "Robinson–Pierpont Byzantine (2005)"
+  },
+  {
+   "id": "TR",
+   "name": "Textus Receptus (KJV's Greek)"
+  }
+ ]
+}

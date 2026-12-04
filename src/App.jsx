@@ -1,0 +1,396 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import TopBar from './components/TopBar.jsx';
+import TextBar from './components/TextBar.jsx';
+import ParallelsBar from './components/ParallelsBar.jsx';
+import Parallels from './components/Parallels.jsx';
+import Reader from './components/Reader.jsx';
+import Pager from './components/Pager.jsx';
+import HeadMark from './components/HeadMark.jsx';
+import Narrator from './components/Narrator.jsx';
+import ShareButton, { Toaster } from './components/ShareButton.jsx';
+import { quote, share, shareUrl, verseText } from './lib/share.js';
+import { useMedia } from './hooks/useMedia.js';
+import { useScrolledPast, useSteadyHeader } from './hooks/useScrolledPast.js';
+import EvidencePanel from './components/EvidencePanel.jsx';
+import ConfidenceStrip from './components/ConfidenceStrip.jsx';
+import Timeline from './components/Timeline.jsx';
+import ExplainerDialog from './components/ExplainerDialog.jsx';
+import { useHashRoute, lastPlace, closeExplainer } from './hooks/useHashRoute.js';
+import { useCatalog, useChapter, prefetchChapter, useParallelIndex } from './hooks/useData.js';
+import { usePrefs } from './hooks/usePrefs.js';
+import { refLabel, aboutUrl } from './lib/reference.js';
+import { AUDIO, chapterLabel, greekName, verseLabel } from './data/books.js';
+
+const isPhone = () => matchMedia('(max-width: 980px)').matches;
+
+export default function App() {
+  const [route, go] = useHashRoute();
+  const [prefs, setPrefs] = usePrefs();
+  const allWitnesses = useCatalog();
+  const { book, chapter: chNum } = route;
+  // The witnesses for this book: the catalog covers the whole New Testament.
+  const catalog = useMemo(() => {
+    if (!allWitnesses.data) return allWitnesses;
+    const slug = route.tool === 'parallels' ? 'mark' : (book?.slug ?? 'mark');
+    return { ...allWitnesses, data: { ...allWitnesses.data, witnesses: allWitnesses.data.witnesses.filter((w) => !w.books || w.books.includes(slug)) } };
+  }, [allWitnesses, book?.slug, route.tool]);
+  const isText = route.tool !== 'parallels';
+  // Gospel Parallels lays two or three Gospels side by side, so it needs a wide screen:
+  // a tablet, a computer, or a large phone turned sideways.
+  const wide = useMedia('(min-width: 700px)');
+  const chapter = useChapter(!isText ? null : book?.slug, chNum);
+  const parIndex = useParallelIndex(route.tool === 'parallels');
+  const writer = route.writer ?? prefs.pwriter ?? 'mt';
+  const passageId = route.tool === 'parallels' ? (route.passage ?? defaultPassage(parIndex.data, writer)) : null;
+  const data = chapter.data;
+
+  // selection: { vi, ci } (English phrase) | { vi, gi } (Greek word) | { omitted: verseNumber }
+  const [selection, setSelection] = useState(null);
+  // The audio reader (Mark only, for now).
+  const [listening, setListening] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [seek, setSeek] = useState(null); // { v, n }: ask the player to start at verse v
+  const [verseMenu, setVerseMenu] = useState(null); // { v, x, y }: the menu by a tapped verse number
+  const hasAudio = isText && !!book && AUDIO.has(book.slug);
+  const panelOpen = selection != null;
+
+  // A new chapter (or language) starts as a plain reading page.
+  useEffect(() => {
+    setSelection(null);
+    if (!data || !book) return;
+    if (chNum > 1) prefetchChapter(book.slug, chNum - 1);
+    if (chNum < book.chapters) prefetchChapter(book.slug, chNum + 1);
+  }, [data, prefs.lang]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A new chapter or passage starts at the top (verse 1), unless the link points at a verse.
+  useEffect(() => {
+    if (!route.from) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [book?.slug, chNum, passageId, route.tool]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A shared link can open one word's evidence: /mark/8/34?w=12
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current || !data || !route.from) return;
+    opened.current = true;
+    const q = new URLSearchParams(location.search);
+    const vi = data.verses.findIndex((v) => v.v === route.from);
+    if (vi < 0) return;
+    if (q.has('w')) setSelection({ vi, ci: Number(q.get('w')) });
+    else if (q.has('g')) { setPrefs({ lang: 'gr' }); setSelection({ vi, gi: Number(q.get('g')) }); }
+  }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Tapping a verse number opens a small menu: share the verse, or listen from there.
+  useEffect(() => {
+    if (!isText) return undefined;
+    const onClick = (e) => {
+      const vn = e.target.closest?.('.text .vn');
+      if (!vn) { if (!e.target.closest?.('.verse-menu')) setVerseMenu(null); return; }
+      const r = vn.getBoundingClientRect();
+      setVerseMenu({ v: Number(vn.id.slice(1)), x: r.left, y: r.bottom, sy: scrollY });
+    };
+    // Scrolling away closes it (a nudge of a few pixels doesn't).
+    const onScroll = () => setVerseMenu((m) => (m && Math.abs(scrollY - m.sy) > 40 ? null : m));
+    document.addEventListener('click', onClick);
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => { document.removeEventListener('click', onClick); removeEventListener('scroll', onScroll); };
+  }, [isText]);
+
+  const select = useCallback((s) => setSelection(s), []);
+  const selectOmitted = useCallback((v) => setSelection({ omitted: v }), []);
+  const close = useCallback(() => setSelection(null), []);
+
+  // ← / → step through words once one is selected.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (!data || !selection || selection.omitted || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      if (e.target.closest?.('input, select, textarea')) return;
+      const next = step(data, selection, e.key === 'ArrowRight' ? 1 : -1);
+      if (!next) return;
+      e.preventDefault();
+      setSelection(next);
+      const key = next.gi != null ? `[data-gi="${next.gi}"]` : `[data-ci="${next.ci}"]`;
+      const el = document.querySelector(`[data-vi="${next.vi}"]${key}`);
+      el?.focus({ preventScroll: true });
+      el?.scrollIntoView({ block: 'nearest' });
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [data, selection]);
+
+  const title = route.about ? 'How it works · Attested'
+    : isText ? `${refLabel({ book, chapter: chNum })} · Attested`
+    : `${parIndex.data?.passages.find((p) => p.n === passageId)?.title ?? 'Gospel Parallels'} · Gospel Parallels · Attested`;
+  const closeAbout = useCallback(() => closeExplainer(route.tool ?? 'text'), [route.tool]);
+  useEffect(() => { document.title = title; }, [title]);
+
+  if (catalog.error) return <Failure what="the manuscript list" />;
+
+  return (
+    <>
+      <TopBar route={route}>
+        {isText
+          ? <TextBar route={route} go={go} />
+          : !wide ? null
+          : <ParallelsBar route={route} go={go} prefs={prefs} setPrefs={setPrefs} index={parIndex.data} writer={writer} passageId={passageId} />}
+      </TopBar>
+      {isText && <FirstVisitHint />}
+      {route.about && catalog.data && <ExplainerDialog catalog={catalog.data} book={book} anchor={route.anchor} onClose={closeAbout} />}
+      {!isText ? (
+        !wide ? <NeedsWide go={go} /> : <main className="par-wrap">
+          {parIndex.error && <Failure what="the list of parallels" />}
+          {parIndex.data
+            ? <Parallels key={`${passageId}-${writer}`} index={parIndex.data} passageId={passageId} writer={writer} prefs={prefs} setPrefs={setPrefs} go={go} />
+            : !parIndex.error && <p className="loading">Loading parallels…</p>}
+        </main>
+      ) : (
+        <div
+          className={`wrap${panelOpen ? ' with-panel' : ''}`}
+          onClick={(e) => {
+            // On phones, tapping the text outside any word closes the sheet.
+            if (panelOpen && isPhone() && !e.target.closest('.ch, .gk, .omitted, .panel')) close();
+          }}
+        >
+          <div className="main-col">
+            <ChapterHead book={book} chNum={chNum} data={data} catalog={catalog.data} prefs={prefs} setPrefs={setPrefs}
+              listen={hasAudio ? { on: listening, playing, toggle: () => setListening((l) => !l) } : null}
+              jump={<TextBar route={route} go={go} idPrefix="jump-" how={false} search={false} />} />
+            {chapter.error && <Failure what={chapterLabel(book, chNum)} />}
+            {!data && !chapter.error && <p className="loading">Loading {chapterLabel(book, chNum)}…</p>}
+            <Pager
+              prev={chNum > 1 ? { label: `${book.name} ${chNum - 1}`, go: () => go({ book, chapter: chNum - 1 }) } : null}
+              next={chNum < book.chapters ? { label: `${book.name} ${chNum + 1}`, go: () => go({ book, chapter: chNum + 1 }) } : null}
+            >
+              {data && catalog.data && (
+                <Reader
+                  chapter={data}
+                  lang={prefs.lang}
+                  interlinear={prefs.interlinear}
+                  evidence
+                  selection={selection}
+                  onSelect={select}
+                  onSelectOmitted={selectOmitted}
+                  highlight={route.from ? { from: route.from, to: route.to } : null}
+                />
+              )}
+            </Pager>
+            <ChapterNav book={book} chNum={chNum} go={go} />
+          </div>
+          {data && catalog.data && (
+            <EvidencePanel
+              book={book}
+              chapter={data}
+              catalog={catalog.data}
+              selection={selection}
+              open={panelOpen}
+              onClose={close}
+            />
+          )}
+        </div>
+      )}
+      {verseMenu && isText && data && (
+        <VerseMenu
+          at={verseMenu}
+          book={book}
+          chapter={chNum}
+          verse={data.verses.find((v) => v.v === verseMenu.v)}
+          canListen={hasAudio}
+          onListen={() => { setListening(true); setSeek({ v: verseMenu.v, n: Date.now() }); setVerseMenu(null); }}
+          onDone={() => setVerseMenu(null)}
+        />
+      )}
+      <Toaster />
+      {listening && hasAudio && <Narrator book={book} chapter={chNum} go={go} seek={seek} onPlaying={setPlaying} onClose={() => { setListening(false); setPlaying(false); }} />}
+    </>
+  );
+}
+
+// Reading-first: the chapter title and a few quiet controls, pinned under the top bar.
+// Once you scroll a little they shrink; the evidence key, strip and timeline below scroll away.
+function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen }) {
+  const greek = prefs.lang === 'gr';
+  const compact = useScrolledPast(90);
+  const headRef = useRef(null);
+  useSteadyHeader(headRef, compact);
+  // On phones the top bar (with the book, chapter and search) scrolls away; once it has,
+  // a chevron in this pinned header opens those controls here.
+  const [jumpOpen, setJumpOpen] = useState(false);
+  useEffect(() => { setJumpOpen(false); }, [chNum, book.slug, compact]);
+  return (
+    <>
+      <header className={`ch-head${compact ? ' compact' : ''}`} ref={headRef}>
+        <div className="ch-title">
+          <div className="head-left">
+            <HeadMark />
+            <h1 lang={greek ? 'grc' : undefined} className={greek ? 'gr-title' : undefined}>
+              <span className="bk">{greek ? greekName(book) : book.name}</span>{book.chapters > 1 && <> <span className="cn">{chNum}</span></>}
+            </h1>
+            <button type="button" className={`jump-toggle${jumpOpen ? ' open' : ''}`} aria-expanded={jumpOpen} aria-controls="jump-panel"
+              aria-label={jumpOpen ? 'Hide book and chapter' : 'Go to another chapter or verse'} onClick={() => setJumpOpen((o) => !o)}>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          </div>
+          <div className="reading-controls">
+            <div className="seg" role="group" aria-label="Reading language">
+              <button type="button" aria-pressed={prefs.lang === 'en'} onClick={() => setPrefs({ lang: 'en' })}>English</button>
+              <button type="button" aria-pressed={prefs.lang === 'gr'} onClick={() => setPrefs({ lang: 'gr' })} lang="grc">Ἑλληνικά</button>
+            </div>
+            {listen && (
+              <button type="button" className="pill listen" aria-pressed={listen.on} onClick={listen.toggle} title="Listen to this chapter, read by Bob Souer">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                Listen
+              </button>
+            )}
+            <ShareButton
+              className="ch-share"
+              label={`Share ${chapterLabel(book, chNum)}`}
+              get={() => ({ title: `${chapterLabel(book, chNum)} · Attested`, text: `${chapterLabel(book, chNum)} (BSB), with the manuscript evidence behind every word:`, url: shareUrl({ tool: 'text', book, chapter: chNum }) })}
+            />
+            {listen && (
+              // Phones, once the header has shrunk: a round play/pause button in place of the BSB link.
+              <button
+                type="button"
+                className="listen-icon"
+                aria-label={listen.on && listen.playing ? 'Pause the audio' : 'Listen to this chapter'}
+                onClick={() => (listen.on ? dispatchEvent(new Event('attested:playpause')) : listen.toggle())}
+              >
+                {listen.on && listen.playing
+                  ? <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" /><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" /></svg>
+                  : <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>}
+              </button>
+            )}
+            <a className="pill bsb" href={aboutUrl('bsb')} title="Berean Standard Bible: what it is and why Attested uses it" aria-label="About the Berean Standard Bible">BSB<span className="q-sm" aria-hidden="true">?</span></a>
+          </div>
+        </div>
+        {jumpOpen && <div id="jump-panel" className="jump-panel">{jump}</div>}
+        <p className="translation">
+          {prefs.lang === 'gr' ? 'Greek text behind the Berean Standard Bible' : 'Berean Standard Bible'} · <a href={aboutUrl('bsb')}>Why this translation?</a>
+        </p>
+      </header>
+      {prefs.lang === 'gr' && (
+        <label className="tog small">
+          <input type="checkbox" checked={prefs.interlinear} onChange={(e) => setPrefs({ interlinear: e.target.checked })} />
+          Show English under each word
+        </label>
+      )}
+      {(
+        <div id="evidence-tools" className="evidence-tools">
+          <p className="sub">Every word is checked against the earliest surviving manuscripts. Select any word to see them.</p>
+          <div className="key">
+            <span><i className="sw b-likely" />70–89 likely</span>
+            <span><i className="sw b-contested" />50–69 contested</span>
+            <span><i className="sw b-doubtful" />under 50 doubtful</span>
+            <span>no line: 90+</span>
+          </div>
+          {data && <ConfidenceStrip chapter={data} />}
+          {catalog && <Timeline catalog={catalog} book={book} compact />}
+        </div>
+      )}
+    </>
+  );
+}
+
+
+// The menu by a tapped verse number.
+function VerseMenu({ at, book, chapter, verse, canListen, onListen, onDone }) {
+  if (!verse) return null;
+  const ref = verseLabel(book, chapter, verse.v);
+  const doShare = () => {
+    onDone();
+    share({
+      title: `${ref} · Attested`,
+      text: verse.chunks ? `${ref} (BSB): ${quote(verseText(verse))}\nSee the manuscripts behind every word:` : `${ref}: a verse the earliest manuscripts don’t have. See the evidence:`,
+      url: shareUrl({ tool: 'text', book, chapter, from: verse.v, to: verse.v }),
+    });
+  };
+  const left = Math.min(Math.max(8, at.x - 8), innerWidth - 228);
+  return (
+    <div className="verse-menu" role="menu" style={{ left, top: at.y + 6 - (scrollY - at.sy) }}>
+      <button type="button" role="menuitem" onClick={doShare}>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        Share {ref}
+      </button>
+      {canListen && verse.chunks && (
+        <button type="button" role="menuitem" onClick={onListen}>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+          Listen from here
+        </button>
+      )}
+    </div>
+  );
+}
+
+function NeedsWide({ go }) {
+  return (
+    <main className="needs-wide">
+      <h1>Gospel Parallels needs a wider screen</h1>
+      <p>
+        It lays Matthew, Mark and Luke side by side, so you can watch one writer copy from another.
+        Open it on a computer or tablet, or turn a large phone sideways.
+      </p>
+      <p className="needs-wide-actions">
+        <button type="button" className="btn" onClick={() => go({ tool: 'text', ...lastPlace('text'), from: null, to: null })}>Read the Text instead</button>
+        <a href={aboutUrl('parallels')}>How Gospel Parallels works</a>
+      </p>
+    </main>
+  );
+}
+
+function ChapterNav({ book, chNum, go }) {
+  return (
+    <nav className="ch-nav" aria-label="Chapters">
+      {chNum > 1 ? <button type="button" onClick={() => go({ book, chapter: chNum - 1 })}>← {book.name} {chNum - 1}</button> : <span />}
+      {chNum < book.chapters ? <button type="button" onClick={() => go({ book, chapter: chNum + 1 })}>{book.name} {chNum + 1} →</button> : <span />}
+    </nav>
+  );
+}
+
+function FirstVisitHint() {
+  const KEY = 'attested-hint-dismissed';
+  const [show, setShow] = useState(() => { try { return !localStorage.getItem(KEY); } catch { return true; } });
+  if (!show) return null;
+  const dismiss = () => { setShow(false); try { localStorage.setItem(KEY, '1'); } catch { /* storage unavailable */ } };
+  return (
+    <div className="hint-bar" role="note">
+      <span>
+        Underlined words are where the ancient manuscripts disagree. Tap any word to see them.{' '}
+        <a href={aboutUrl()} onClick={dismiss}>How it works</a>
+      </span>
+      <button type="button" aria-label="Dismiss" onClick={dismiss}>×</button>
+    </div>
+  );
+}
+
+function Failure({ what }) {
+  return <p className="failure">Couldn’t load {what}. Check your connection and reload the page.</p>;
+}
+
+// Opening Parallels without a passage: follow your place in Text (a chapter of Matthew, Mark
+// or Luke), else the first passage.
+const SYNOPTIC = { matthew: 'mt', mark: 'mk', luke: 'lk' };
+function defaultPassage(index, writer) {
+  if (!index) return null;
+  const ps = index.passages.filter((p) => p.refs[writer]);
+  const t = lastPlace('text');
+  const g = SYNOPTIC[t?.book?.slug];
+  if (g) {
+    const inCh = (p) => p.span[g] && p.span[g][0] === t.chapter;
+    const hit = ps.find(inCh) ?? index.passages.find(inCh);
+    if (hit) return hit.n;
+  }
+  return ps[0]?.n ?? null;
+}
+
+// Move the selection one word (Greek) or phrase (English) forward or back, across verses.
+function step(data, sel, dir) {
+  const greek = sel.gi != null;
+  const len = (v) => (v.omitted ? 0 : greek ? v.words.length : v.chunks.length);
+  let vi = sel.vi;
+  let i = (greek ? sel.gi : sel.ci) + dir;
+  while (vi >= 0 && vi < data.verses.length) {
+    if (i >= 0 && i < len(data.verses[vi])) return greek ? { vi, gi: i } : { vi, ci: i };
+    vi += dir;
+    if (vi < 0 || vi >= data.verses.length) return null;
+    i = dir > 0 ? 0 : len(data.verses[vi]) - 1;
+  }
+  return null;
+}

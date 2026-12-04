@@ -1,0 +1,141 @@
+import { useState } from 'react';
+import ManuscriptLine from './ManuscriptLine.jsx';
+import { useJson } from '../hooks/useData.js';
+import {
+  BAND_COLOR, EDITION_GROUPS, STATUS, asMajuscule, band, editionSummary, statusFor, transliterate,
+} from '../lib/evidence.js';
+
+const CLASS_LABEL = {
+  1: 'Manuscripts',
+  2: 'Amulets and other fragments',
+  3: 'Quotations in early writers',
+};
+
+// Everything known about one Greek word: score, editions, and each witness's reading.
+export default function WordEvidence({ verse, word, catalog }) {
+  const score = word.c;
+  const b = band(score);
+  const english = word.e === '-' || word.e === 'vvv' ? '(not translated)'
+    : word.e === '. . .' ? '(part of the phrase)' : word.e.replace(/[[\]{}]/g, '');
+
+  // Witnesses that cover this spot come first (oldest first); the rest fold away.
+  const byDate = [...catalog.witnesses].sort((a, b) => a.mid - b.mid);
+  const present = byDate.filter((w) => w.id in verse.wd);
+  const covered = present.filter((w) => statusFor(word, w.id).st !== 'lacuna');
+  const lost = present.filter((w) => statusFor(word, w.id).st === 'lacuna');
+
+  return (
+    <section className="gw">
+      <div className="gl">
+        <span className="g" lang="grc">{word.g}</span>
+        <span className="score" style={{ color: b === 'likely' ? 'var(--ink)' : BAND_COLOR[b] }}>
+          {score ?? '—'}{score != null && <small> / 100</small>}
+        </span>
+      </div>
+      <p className="meta">
+        {transliterate(word.g)}
+        {word.l && <> · from <span lang="grc">{word.l}</span></>}
+        {' '}· Strong’s {word.s} · BSB “{english}”
+        <br />
+        {word.n} early witness{word.n === 1 ? '' : 'es'} preserve this spot
+      </p>
+      <div className="meter" aria-hidden="true"><i style={{ width: `${score ?? 0}%`, background: BAND_COLOR[b] }} /></div>
+
+      <EditionChips ed={word.ed} />
+
+      {[1, 2, 3].map((cls) => {
+        const list = covered.filter((w) => w.cls === cls);
+        if (!list.length) return null;
+        return (
+          <div key={cls}>
+            <h5 className="msgroup">{CLASS_LABEL[cls]}{cls > 1 && <span> · count half</span>}</h5>
+            <ul className="ms">
+              {list.map((w) => <WitnessRow key={w.id} w={w} r={statusFor(word, w.id)} verse={verse} />)}
+            </ul>
+          </div>
+        );
+      })}
+      {lost.length > 0 && (
+        <p className="lostnote">Damaged or missing at this word: {lost.map((w) => w.sig).join(', ')}</p>
+      )}
+    </section>
+  );
+}
+
+function WitnessRow({ w, r, verse }) {
+  const s = STATUS[r.st];
+  const tokens = verse.wd[w.id];
+  const notes = verse.notes?.[w.id] ?? [];
+  return (
+    <li>
+      <div className="mh">
+        <b>{w.sig}</b>
+        <span>{w.name}</span>
+        <span className="d">{w.date}</span>
+        <span className={`st ${s.tone}`}>
+          {s.label}
+          {r.r && r.st !== 'same' && <> <span lang="grc">{asMajuscule(r.r)}</span></>}
+        </span>
+      </div>
+      {r.st === 'replaced' && r.r && <VariantMeaning reading={r.r} />}
+      {tokens && <ManuscriptLine tokens={tokens} hit={r.t} missing={r.st === 'omit'} />}
+      {tokens === null && <p className="note">This manuscript doesn’t contain this verse.</p>}
+      {notes.map((n, i) => (
+        <p className="note" key={i}>
+          {n.add != null
+            ? <>Extra words in this verse: <span lang="grc">{n.add}</span></>
+            : <>A later corrector changed <span lang="grc">{n.o || '(nothing)'}</span> to <span lang="grc">{n.c}</span></>}
+        </p>
+      ))}
+      {w.link && <a className="lk" href={w.link} target="_blank" rel="noopener">Images and transcription ↗</a>}
+    </li>
+  );
+}
+
+// The four printed editions, in their two traditions, with tap-to-explain.
+function EditionChips({ ed }) {
+  const [open, setOpen] = useState(null);
+  const summary = editionSummary(ed);
+  const all = EDITION_GROUPS.flatMap((g) => g.items);
+  const info = all.find((x) => x.id === open);
+  return (
+    <div className="eds">
+      <h5 className="msgroup">Printed Greek editions</h5>
+      {summary && <p className="ed-sum">{summary}</p>}
+      {EDITION_GROUPS.map((g) => (
+        <div className="ed-row" key={g.key}>
+          <span className="ed-label">{g.label}</span>
+          {g.items.map((e) => (
+            <button
+              type="button"
+              key={e.id}
+              className={`ed ${ed[e.id] ? 'y' : 'n'}${open === e.id ? ' open' : ''}`}
+              aria-expanded={open === e.id}
+              onClick={() => setOpen(open === e.id ? null : e.id)}
+            >
+              {ed[e.id] ? '✓' : '✗'} {e.short}
+            </button>
+          ))}
+        </div>
+      ))}
+      {info && <p className="ed-info"><b>{info.name}.</b> {info.about}</p>}
+    </div>
+  );
+}
+
+// What a manuscript's different word means: its dictionary form, the dictionary's gloss
+// (STEPBible, Tyndale House), and how the BSB translates that same form elsewhere.
+// Built by pipeline/variant_lexicon.py; about two thirds of readings are identified.
+function VariantMeaning({ reading }) {
+  const lex = useJson('variant-words.json');
+  const hit = lex.data?.[reading];
+  if (!hit) return null;
+  const [lemma, english, gloss] = hit;
+  const bsb = english && english.toLowerCase() !== gloss.toLowerCase() ? english : '';
+  return (
+    <p className="variant-meaning">
+      Means <b>“{gloss || english}”</b>
+      {' '}(<span lang="grc">{lemma}</span>{bsb && <>; elsewhere the BSB has “{bsb}”</>})
+    </p>
+  );
+}
