@@ -71,7 +71,7 @@ export default function WordStudy({ n, onOpen, back }) {
         {w && (
           <>
             <p className="ws-sub">
-              <span>Say it <b>{pronounce(w.l)}</b></span>
+              <span className="say" title="How to say it"><b>{pronounce(w.l)}</b></span>
               {gloss && <span>means <b>{gloss}</b></span>}
               <a href={`https://biblehub.com/greek/${n}.htm`} target="_blank" rel="noopener">Strong’s G{n} ↗</a>
             </p>

@@ -41,7 +41,7 @@ export default function WordEvidence({ verse, word, catalog, place, pron = 'mode
         </span>
       </div>
       <p className="say-line">
-        <span className="say">Say it <b>{pronounce(word.g, pron)}</b></span>
+        <span className="say" title="How to say it"><b>{pronounce(word.g, pron)}</b></span>
         {setPron && (
           <span className="say-sys" role="group" aria-label="Pronunciation">
             {SYSTEMS.map((s) => (
