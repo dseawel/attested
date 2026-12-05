@@ -2,7 +2,7 @@
 export const LABELS = { timeline: 'Timeline', threads: 'Threads', tours: 'Variants', 'side-by-side': 'Side by side', q: 'What about Q?', maps: 'Maps', authorship: 'Authorship', canon: 'Canon', choices: 'Translation choices' };
 export const STUDY_TITLES = {
   timeline: 'The New Testament on a timeline', threads: 'Threads', tours: 'Famous variants',
-  'side-by-side': 'Side by side', q: 'What about Q?', maps: 'Maps', authorship: 'Who wrote Paul’s letters?', canon: 'The canon: which books, and when', choices: 'Translation choices',
+  'side-by-side': 'Side by side', q: 'What about Q?', maps: 'Maps', authorship: 'Who wrote the New Testament?', canon: 'The canon: which books, and when', choices: 'Translation choices',
 };
 
 // Study is organized by the questions people bring to the New Testament. Each question holds its sections,

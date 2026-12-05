@@ -209,7 +209,7 @@ const STUDY = [
   ['/variants', 'Famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
   ['/side-by-side', 'Side by side: conflicting accounts', 'Accounts of the same event, in columns, with no commentary.'],
   ['/q', 'What about Q? The case for and against a lost Gospel source', 'Matthew and Luke share dozens of passages Mark lacks. Was there a lost source called Q, or did Luke copy Matthew? The evidence each side points to, including Mark Goodacre’s case against Q.'],
-  ['/authorship', 'Who wrote Paul’s letters? Authorship evidence for the disputed letters', 'What the Greek can measure about Ephesians, Colossians, 2 Thessalonians and the Pastoral Letters, with the case for and against Paul.'],
+  ['/authorship', 'Who wrote the New Testament? Gospels, Paul’s letters, the other letters and Revelation', 'What each book says about its writer, what early tradition added, and where scholars stand today.'],
   ['/canon', 'The New Testament canon: which early lists included which books', 'Marcion, the Muratorian Fragment, Eusebius, Athanasius, the great codices and the Syriac Bible: which books each included, and which books were debated.'],
   ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
 ];

@@ -2,6 +2,7 @@ import { useJson } from '../hooks/useData.js';
 import { bookBySlug } from '../data/books.js';
 import { DISPUTED, AUTHORSHIP_NOTES } from '../data/authorship.js';
 import { refToUrl } from '../lib/reference.js';
+import { NAMED, UNNAMED, GOSPELS, NAMING, OTHER_LETTERS, REVELATION } from '../data/authors.js';
 
 const GROUPS = [
   ['undisputed', 'Paul’s undisputed letters', 'Each compared with the other six'],
@@ -21,7 +22,30 @@ export default function Authorship() {
   const { data, error } = useJson('authorship.json');
   return (
     <>
-      <h2 id="authorship-h">Who wrote Paul’s letters?</h2>
+      <h2 id="authorship-h">Who wrote the New Testament?</h2>
+      <p className="books-sub">
+        Fewer books name their writer than most people expect, and a name in a book isn’t always the writer’s. For each,
+        here is what the book itself says, what early tradition added, and where scholars stand today.
+      </p>
+      <div className="aw-named">
+        <div><b>Name their writer</b><span>{NAMED.join(' · ')}</span></div>
+        <div><b>Anonymous</b><span>{UNNAMED.join(' · ')}</span></div>
+      </div>
+      <nav className="aw-jump" aria-label="Authorship parts">
+        {[['aw-gospels', 'The Gospels'], ['aw-paul', 'Paul’s letters'], ['aw-letters', 'The other letters'], ['aw-revelation', 'Revelation']].map(([id, t]) => (
+          <a key={id} href={`#${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }}>{t}</a>
+        ))}
+      </nav>
+
+      <h3 className="cn-h3" id="aw-gospels">The Gospels</h3>
+      <p className="books-sub">All four are anonymous. The names we use were attached later.</p>
+      <div className="aw-grid">{GOSPELS.map((b) => <BookCase key={b.name} b={b} />)}</div>
+      <h4 className="aw-h4">How the Gospels got their names</h4>
+      <ol className="aw-steps">
+        {NAMING.map((n) => <li key={n.when}><b>{n.when}</b><span>{n.text}</span></li>)}
+      </ol>
+
+      <h3 className="cn-h3" id="aw-paul">Paul’s letters</h3>
       <p className="books-sub">
         Thirteen letters carry Paul’s name. Scholars agree on seven; the other six are disputed. Here is what the Greek can
         measure, with the arguments on each side.
@@ -33,7 +57,42 @@ export default function Authorship() {
         {DISPUTED.map((d) => <LetterCase key={d.book} d={d} />)}
       </div>
       {data && <Caution data={data} />}
+
+      <h3 className="cn-h3" id="aw-letters">The other letters</h3>
+      <p className="books-sub">Hebrews and the seven “general” letters, written to churches at large. Several were among the last books accepted into the canon.</p>
+      <div className="aw-grid">{OTHER_LETTERS.map((b) => <BookCase key={b.name} b={b} />)}</div>
+
+      <h3 className="cn-h3" id="aw-revelation">Revelation</h3>
+      <p className="books-sub">Its writer is named John. Which John is the question.</p>
+      <BookCase b={{ name: 'Who wrote it?', ...REVELATION }} wide />
+      <p className="au-src">A summary of common scholarly positions and early church sources (Papias and Dionysius as quoted by Eusebius; Irenaeus, Against Heresies 3.1), drafted for this app. Every point that rests on a verse links to it.</p>
     </>
+  );
+}
+
+function RefLink({ r }) {
+  if (!r) return null;
+  const l = verseLink([r[0], r[1], r[2], r[3] ?? r[2]]);
+  return <a className="aw-ref" href={l.href}>{l.label}</a>;
+}
+
+// One book: what it says about its writer, what tradition said, and where scholars stand.
+function BookCase({ b, wide = false }) {
+  const Row = ({ k, items }) => (
+    <div className="aw-row">
+      <dt>{k}</dt>
+      <dd>{items.map((p) => <span key={p.text}>{p.text} <RefLink r={p.ref} /> </span>)}</dd>
+    </div>
+  );
+  return (
+    <article className={`au-card aw-case${wide ? ' wide' : ''}`}>
+      <h4 className="aw-card-h">{b.name}</h4>
+      <dl>
+        <Row k="The book says" items={b.says} />
+        <Row k="Tradition" items={b.tradition} />
+        <Row k="Scholars" items={b.scholars} />
+      </dl>
+    </article>
   );
 }
 
@@ -105,11 +164,11 @@ function LetterCase({ d }) {
   };
   return (
     <article className="au-card">
-      <h3>{d.name}</h3>
+      <h4 className="aw-card-h">{d.name}</h4>
       <p className="au-view">{d.view}</p>
       <div className="au-sides">
-        <div><h4>The case against Paul</h4><ul>{d.against.map((p) => <Point key={p.text} p={p} />)}</ul></div>
-        <div><h4>The case for Paul</h4><ul>{d.for.map((p) => <Point key={p.text} p={p} />)}</ul></div>
+        <div><h5>The case against Paul</h5><ul>{d.against.map((p) => <Point key={p.text} p={p} />)}</ul></div>
+        <div><h5>The case for Paul</h5><ul>{d.for.map((p) => <Point key={p.text} p={p} />)}</ul></div>
       </div>
     </article>
   );
@@ -119,7 +178,7 @@ function Caution({ data }) {
   const pick = (b) => data.style.find((x) => x.book === b)?.delta;
   return (
     <aside className="au-caution">
-      <h3>What the numbers can’t settle</h3>
+      <h4 className="aw-h4">What the numbers can’t settle</h4>
       <p>
         The standard style test compares how often a writer uses the most common words. On letters this short it can’t tell Paul
         from other writers: by that test Hebrews ({pick('hebrews')}) and James ({pick('james')}) sit about as close to Paul as
