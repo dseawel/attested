@@ -1,8 +1,7 @@
 import { GOSPELS, ORDERS, orderById } from '../data/gospels.js';
 import PassagePicker from './PassagePicker.jsx';
 import { passagesFor } from '../lib/parallels.js';
-import { profileUrl } from '../lib/reference.js';
-import { WRITERS } from '../data/writers.js';
+import SourcesMenu from './SourcesMenu.jsx';
 import HowLink from './HowLink.jsx';
 import BsbLink from './BsbLink.jsx';
 
@@ -44,7 +43,7 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
           {cur && <button type="button" onClick={() => onUnfold('passage-picker')} aria-label="Choose another passage"><span className="bf-k">Passage</span> {cur.refs[writer]} · {cur.title}</button>}
         </div>
         <HowLink section="parallels" on={route.about} />
-        {WRITERS[writer] && <a className={`profile-link${route.profile ? ' on' : ''}`} href={profileUrl(writer)} title={`What the author(s) of the Gospel of ${GOSPELS[writer].name} kept, cut and changed`}>Author’s choices</a>}
+        <SourcesMenu writer={writer} route={route} />
         <BsbLink className="bar-bsb" />
       </>
     );
@@ -71,10 +70,8 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
         </div>
       </nav>
       <HowLink section="parallels" on={route.about} />
-      {/* The writer's profile: what they kept, left out, added and reworded. */}
-      {WRITERS[writer] && (
-        <a className={`profile-link${route.profile ? ' on' : ''}`} href={profileUrl(writer)} title={`What the author(s) of the Gospel of ${GOSPELS[writer].name} kept, cut and changed`}>Author’s choices</a>
-      )}
+      {/* Where the material came from: each author's choices, and the Q question. */}
+      <SourcesMenu writer={writer} route={route} />
       <BsbLink className="bar-bsb" />
     </>
   );

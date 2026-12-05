@@ -207,6 +207,7 @@ const STUDY = [
   ['/threads', 'Threads through the New Testament', 'Follow one question through the books in the order they were written.'],
   ['/tours', 'Guided tours of famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
   ['/side-by-side', 'Side by side: conflicting accounts', 'Accounts of the same event, in columns, with no commentary.'],
+  ['/q', 'What about Q? The case for and against a lost Gospel source', 'Matthew and Luke share dozens of passages Mark lacks. Was there a lost source called Q, or did Luke copy Matthew? The evidence each side points to, including Mark Goodacre’s case against Q.'],
   ['/authorship', 'Who wrote Paul’s letters? Authorship evidence for the disputed letters', 'What the Greek can measure about Ephesians, Colossians, 2 Thessalonians and the Pastoral Letters, with the case for and against Paul.'],
   ['/canon', 'The New Testament canon: which early lists included which books', 'Marcion, the Muratorian Fragment, Eusebius, Athanasius, the great codices and the Syriac Bible: which books each included, and which books were debated.'],
   ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
@@ -215,6 +216,11 @@ for (const [sub, t, d] of STUDY) {
   const list = sub === '/side-by-side' ? `<ul>${ACCOUNTS.map((a) => `<li><a href="/study/side-by-side/${a.id}">${esc(a.title)}</a> (${esc(a.cols.map(colRef).join(' · '))})</li>`).join('')}</ul>` : '';
   page({ path: `/study${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>${list}` });
   urls.push(`/study${sub}`);
+}
+// "What about Q?" also opens inside Gospel Parallels; the Study page is the one to index.
+{
+  const q = STUDY.find(([sub]) => sub === '/q');
+  page({ path: '/gp/q', canonical: '/study/q', title: `${q[1]} · Gospel Parallels · Attested`, description: q[2], body: `${nav}<h1>${esc(q[1])}</h1><p>${esc(q[2])}</p>` });
 }
 // Each account: its columns in full.
 for (const a of ACCOUNTS) {

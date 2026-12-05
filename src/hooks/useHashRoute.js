@@ -41,8 +41,10 @@ function read() {
     const base = r.anchor?.startsWith('about-parallels') ? last.parallels : { ...last.text, from: null, to: null };
     return { ...base, ...r };
   }
-  if (r.profile) return { ...last.parallels, ...r };                // so does a writer's profile
+  // So do a writer's profile and the Q page; each replaces the other rather than stacking on it.
+  if (r.profile || r.q) return { ...last.parallels, profile: undefined, q: undefined, ...r };
   if (r.books || r.word) return { ...last.text, from: null, to: null, ...r }; // the timeline and word studies keep your place
+  if (r.tool === 'parallels') { delete r.q; delete r.profile; }
   last[r.tool] = r;
   save();
   return r;

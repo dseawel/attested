@@ -1288,3 +1288,84 @@ mark.sbs-shared, .sbs-key i.sbs-shared { background: light-dark(#c7ecdf, #1f4d40
   .study-sec { scroll-margin-top: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .study-pin, .study-pin.show { transition: none; } }
+
+/* ---------- Study › Q and other lost sources ---------- */
+.qs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 8px; }
+.qs-stats > div { background: var(--soft); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.qs-stats b { font: 600 26px/1.1 var(--serif); }
+.qs-stats span { color: var(--mute); font-size: 13.5px; line-height: 1.35; }
+.qs-sols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 8px 0 8px; }
+.qs-sol { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.qs-dia { width: 100%; max-width: 180px; height: auto; color: var(--mute); align-self: center; }
+.qs-node circle { fill: var(--bg); stroke: var(--c, var(--mute)); stroke-width: 2.5; }
+.qs-node text { font: 600 13px var(--sans); fill: var(--ink); }
+.qs-node.n-mk { --c: var(--mk); } .qs-node.n-mt { --c: var(--mt); } .qs-node.n-lk { --c: var(--lk); }
+.qs-node.n-q circle { stroke-dasharray: 4 3; }
+.qs-sol figcaption { display: flex; flex-direction: column; gap: 3px; }
+.qs-sol b { font: 600 18px/1.2 var(--serif); }
+.qs-sol span { font-size: 14px; line-height: 1.4; }
+.qs-sol small { color: var(--mute); font-size: 12.5px; }
+.qs-arg h4 { font: 600 19px/1.25 var(--serif); margin: 0 0 6px; }
+.qs-arg > div { line-height: 1.55; }
+.qs-reply { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--line); border-radius: 0; color: var(--mute); font-size: 14.5px; }
+.qs-reply b { color: var(--ink); font-weight: 600; }
+.qs-chart { margin: 20px 0 8px; }
+.qs-chart figcaption { margin-bottom: 10px; line-height: 1.5; }
+.qs-rows { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 2px; }
+.qs-rows a { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 3em; align-items: center; gap: 10px; padding: 5px 6px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+.qs-rows a:hover { background: var(--soft); }
+.qs-name { font-size: 14.5px; line-height: 1.25; }
+.qs-name small { display: block; color: var(--mute); font-size: 12px; }
+.qs-track { height: 10px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+.qs-bar { display: block; height: 100%; background: linear-gradient(90deg, var(--mt), var(--lk)); border-radius: 999px; }
+.qs-val { text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; }
+.qs-ma { width: 100%; border-collapse: collapse; margin: 12px 0 0; font-size: 14.5px; }
+.qs-ma th, .qs-ma td { text-align: left; vertical-align: top; padding: 7px 8px 7px 0; border-top: 1px solid var(--line); }
+.qs-ma thead th { color: var(--mute); font: 500 12.5px var(--sans); border-top: 0; }
+.qs-ma tbody th { font-weight: 500; white-space: nowrap; }
+.qs-ma small { display: block; font-size: 12px; color: var(--mute); margin-top: 2px; }
+.qs-ma small a { color: inherit; }
+.qs-others { display: grid; gap: 12px; margin: 8px 0 0; }
+.qs-others dt { font: 600 17px var(--serif); }
+.qs-others dd { margin: 2px 0 0; line-height: 1.55; }
+@media (max-width: 600px) {
+  .qs-rows a { grid-template-columns: minmax(0, 1fr) 2.8em; }
+  .qs-track { grid-column: 1 / -1; grid-row: 2; }
+  .qs-ma thead { display: none; }
+  .qs-ma tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); padding: 6px 0; }
+  .qs-ma tbody th { grid-column: 1 / -1; border: 0; padding-bottom: 2px; }
+  .qs-ma td { border: 0; }
+}
+
+/* Phones: one column of tour stops (two balanced columns could spill past the screen edge). */
+@media (max-width: 600px) { .tour-stops { columns: auto; } }
+/* Nothing in Study should make the page scroll sideways on a phone (clip keeps pinned headers working). */
+.books.study { overflow-x: clip; }
+
+/* ---------- Gospel Parallels: the Sources menu, and "What about Q?" inside GP ---------- */
+.src-menu { position: relative; flex: none; }
+.src-btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid transparent; background: none; color: var(--tool); font: 500 14px/1.3 var(--sans); padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.src-btn:hover, .src-btn[aria-expanded="true"] { border-color: color-mix(in srgb, var(--tool) 45%, transparent); }
+.src-btn.on { background: color-mix(in srgb, var(--tool) 12%, transparent); }
+.src-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.src-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; list-style: none; margin: 0; padding: 6px; width: 290px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+.src-list a { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+.src-list a:hover, .src-list a:focus-visible { background: var(--soft); }
+.src-list a[aria-current] { background: color-mix(in srgb, var(--tool) 10%, transparent); }
+.src-list b { font-weight: 600; font-size: 14.5px; }
+.src-list span { color: var(--mute); font-size: 13px; }
+.gp-sources { position: relative; }
+.gp-sources-close { position: absolute; top: 18px; right: 0; }
+
+/* The turning-phone picture on Gospel Parallels' "wider screen" message. */
+.turn-phone { display: block; color: var(--tool); margin: 0 0 14px -6px; }
+.turn-phone .turn-arrow { opacity: 0.7; }
+.turn-body { transform-origin: 48px 45px; animation: turn-phone 3.2s ease-in-out infinite; }
+@keyframes turn-phone { 0%, 30% { transform: rotate(0); } 50%, 80% { transform: rotate(90deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .turn-body { animation: none; transform: rotate(90deg); } }
+
+/* Gospel Parallels' Sources pages (Author's choices, What about Q?) sit on a soft rose page,
+   so they read as a step away from the passage view. Header and toolbar stay as they are. */
+:root { --rose: light-dark(#fbf0f3, #231a1e); }
+html:has(main.books.profile, main.gp-sources) body { background-color: var(--rose); }
+main.books.profile, main.gp-sources { --bg: var(--rose); --soft: light-dark(#fffafb, #2c2226); }

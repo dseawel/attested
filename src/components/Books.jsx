@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import { useScrolledPast } from '../hooks/useScrolledPast.js';
 import SideBySide from './SideBySide.jsx';
 import Authorship from './Authorship.jsx';
+import QSource from './QSource.jsx';
 import Canon from './Canon.jsx';
 import BigTimeline from './BigTimeline.jsx';
 import StudyPin from './StudyPin.jsx';
@@ -117,6 +118,9 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       )}
       <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
         <SideBySide item={item} lang={lang} />
+      </section>
+      <section id="study-q" className="threads study-sec" aria-labelledby="q-h">
+        <QSource />
       </section>
       <section id="study-authorship" className="threads study-sec" aria-labelledby="authorship-h">
         <Authorship />

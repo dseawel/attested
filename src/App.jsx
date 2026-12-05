@@ -7,6 +7,7 @@ import StudyNav from './components/StudyNav.jsx';
 import { STUDY_TITLES } from './data/study.js';
 import { accountById } from './data/accounts.js';
 import WriterProfile from './components/WriterProfile.jsx';
+import QSource from './components/QSource.jsx';
 import TourCard from './components/TourCard.jsx';
 import TipLayer from './components/TipLayer.jsx';
 import IlinToggle from './components/IlinToggle.jsx';
@@ -164,7 +165,7 @@ export default function App() {
   // A new chapter or passage starts at the top (verse 1), unless the link points at a verse.
   useEffect(() => {
     if (!route.from && route.tool !== 'study') window.scrollTo({ top: 0, behavior: 'instant' }); // Study scrolls to its own sections
-  }, [book?.slug, chNum, passageId, route.tool, !!route.books, route.word, route.profile]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [book?.slug, chNum, passageId, route.tool, !!route.books, route.word, route.profile, route.q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A shared link can open one word's evidence: /mark/8/34?w=12
   const opened = useRef(false);
@@ -233,6 +234,7 @@ export default function App() {
     : route.word ? `Word study: Strong’s G${route.word} · Attested`
     : isStudy ? `${route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side` : STUDY_TITLES[route.section] ?? 'Study'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
+    : isPar && route.q ? 'What about Q? · Gospel Parallels · Attested'
     : route.profile ? `Author’s choices: the Gospel of ${{ mk: 'Mark', mt: 'Matthew', lk: 'Luke' }[route.profile]} · Gospel Parallels · Attested`
     : `${parIndex.data?.passages.find((p) => p.n === passageId)?.title ?? 'Gospel Parallels'} · Gospel Parallels · Attested`;
   const closeAbout = useCallback(() => closeExplainer(route.tool ?? 'text'), [route.tool]);
@@ -264,6 +266,12 @@ export default function App() {
       ) : isStudy ? (
         <Books order={prefs.border} setOrder={(border) => setPrefs({ border })} onTour={goStop}
           section={route.section} item={route.item} lang={prefs.lang} />
+      ) : isPar && route.q ? (
+        <main className="books gp-sources">
+          {passageId && <a className="close books-close gp-sources-close" href={refToUrl({ tool: 'parallels', passage: passageId, writer })}
+            aria-label="Close and return to the passage" title="Back to the passage">×</a>}
+          <section className="threads" aria-labelledby="q-h"><QSource /></section>
+        </main>
       ) : isPar && route.profile ? (
         <WriterProfile writer={route.profile} index={parIndex.data}
           back={passageId ? { href: refToUrl({ tool: 'parallels', passage: passageId, writer }), label: parIndex.data?.passages.find((x) => x.n === passageId)?.title ?? 'the passage' } : null} />
@@ -470,6 +478,15 @@ function VerseMenu({ at, book, chapter, verse, canListen, onListen, onDone }) {
 function NeedsWide({ go }) {
   return (
     <main className="needs-wide">
+      {/* A phone turning from upright to sideways. */}
+      <svg className="turn-phone" viewBox="0 0 96 96" width="88" height="88" aria-hidden="true">
+        <path className="turn-arrow" d="M78 16a34 34 0 0 1 8 28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        <path className="turn-arrow" d="M81 38l5 7 6-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <g className="turn-body">
+          <rect x="34" y="20" width="28" height="50" rx="5" fill="none" stroke="currentColor" strokeWidth="3.5" />
+          <line x1="44" y1="62" x2="52" y2="62" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      </svg>
       <h1>Gospel Parallels needs a wider screen</h1>
       <p>
         It lays Matthew, Mark and Luke side by side, so you can watch one writer copy from another.

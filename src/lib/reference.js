@@ -62,7 +62,7 @@ export function parseReference(input) {
 
 const WRITERS = { matthew: 'mt', mark: 'mk', luke: 'lk' };
 // The Study tool's sections, in page order.
-export const STUDY_SECTIONS = ['timeline', 'threads', 'tours', 'side-by-side', 'authorship', 'canon', 'choices'];
+export const STUDY_SECTIONS = ['timeline', 'threads', 'tours', 'side-by-side', 'q', 'authorship', 'canon', 'choices'];
 const studySection = (x) => (STUDY_SECTIONS.includes(x) ? x : null);
 const WRITER_SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 
@@ -77,6 +77,7 @@ export function refToHash(ref) {
     return h;
   }
   if (ref.profile) return `#profile-${WRITER_SLUG[ref.profile]}`;
+  if (ref.tool === 'parallels' && ref.q) return '#gp-q';
   if (ref.tool === 'parallels') {
     let h = '#parallels';
     if (ref.passage) h += `-${ref.passage}`;
@@ -100,6 +101,7 @@ export function hashToRef(hash) {
   const st = h.match(/^study(?:-(side-by-side)(?:-([a-z0-9-]+))?|-([a-z-]+))?$/);
   if (st) return { tool: 'study', section: st[1] ?? studySection(st[3]), item: st[2] ?? null };
   // A writer's profile: #profile-luke
+  if (h === 'gp-q') return { tool: 'parallels', q: true };
   const w = h.match(/^profile-(matthew|mark|luke)$/);
   if (w) return { tool: 'parallels', profile: WRITERS[w[1]] };
   // Parallels: #parallels, #parallels-11, #parallels-11-luke (passage ids can be like 237a)
@@ -115,6 +117,8 @@ export function hashToRef(hash) {
 
 // A writer's profile page: /gp/profile/luke (#profile-luke without a server).
 export const profileUrl = (writer) => refToUrl({ tool: 'parallels', profile: writer });
+// "What about Q?" inside Gospel Parallels: /gp/q (#gp-q without a server).
+export const gpQUrl = () => refToUrl({ tool: 'parallels', q: true });
 
 export function refLabel({ book, chapter, from, to }) {
   let s = book.chapters === 1 ? book.name : `${book.name} ${chapter}`;
@@ -142,6 +146,7 @@ export function refToPath(ref) {
     return p;
   }
   if (ref.profile) return `/gp/profile/${WRITER_SLUG[ref.profile]}`;
+  if (ref.tool === 'parallels' && ref.q) return '/gp/q';
   if (ref.tool === 'parallels') {
     let p = '/gp';
     if (ref.passage) p += `/${ref.passage}`;
@@ -165,6 +170,7 @@ export function pathToRef(pathname, hash = '') {
   if (parts[0] === 'books') return { tool: 'text', books: true };
   if (parts[0] === 'word' && /^\d+$/.test(parts[1] ?? '')) return { tool: 'text', word: String(Number(parts[1])) };
   if (parts[0] === 'study') return { tool: 'study', section: studySection(parts[1]), item: parts[1] === 'side-by-side' ? parts[2] ?? null : null };
+  if (parts[0] === 'gp' && parts[1] === 'q') return { tool: 'parallels', q: true };
   if (parts[0] === 'gp' && parts[1] === 'profile' && WRITERS[parts[2]]) return { tool: 'parallels', profile: WRITERS[parts[2]] };
   if (parts[0] === 'gp') {
     const passage = parts[1] && /^[0-9]+[a-z]?$/.test(parts[1]) ? parts[1] : null;

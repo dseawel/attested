@@ -247,6 +247,9 @@ export const BOOK_LINKS = {
   'metzger-canon': 'https://openlibrary.org/isbn/9780198269540',
   'mcdonald': 'https://openlibrary.org/isbn/9780567669339',
   'lost-scriptures': 'https://openlibrary.org/isbn/9780195182507',
+  'case-against-q': 'https://openlibrary.org/isbn/9781563383342',
+  'synoptic-maze': 'https://openlibrary.org/isbn/9780567080561',
+  'critical-q': 'https://openlibrary.org/isbn/9780800631499',
   'throckmorton': 'https://openlibrary.org/isbn/9780840774842',
 };
 
