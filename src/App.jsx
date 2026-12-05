@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import TopBar from './components/TopBar.jsx';
 import FloatHow from './components/FloatHow.jsx';
 import TextBar from './components/TextBar.jsx';
+import Books from './components/Books.jsx';
+import { neighbor } from './data/order.js';
 import ParallelsBar from './components/ParallelsBar.jsx';
 import Parallels from './components/Parallels.jsx';
 import Reader from './components/Reader.jsx';
@@ -128,7 +130,15 @@ export default function App() {
     return () => removeEventListener('keydown', onKey);
   }, [data, selection]);
 
+  // The chapter before or after this one, crossing books in the reader's chosen order.
+  const chapterStep = (dir) => {
+    if (!book) return null;
+    const n = neighbor(book, chNum, dir, prefs.border);
+    return n ? { label: chapterLabel(n.book, n.chapter), go: () => go({ tool: 'text', ...n }) } : null;
+  };
+
   const title = route.about ? 'How it works · Attested'
+    : route.books ? 'The New Testament, in canon or written order · Attested'
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
     : `${parIndex.data?.passages.find((p) => p.n === passageId)?.title ?? 'Gospel Parallels'} · Gospel Parallels · Attested`;
   const closeAbout = useCallback(() => closeExplainer(route.tool ?? 'text'), [route.tool]);
@@ -140,7 +150,7 @@ export default function App() {
     <>
       <TopBar route={route} compact={barFolded}>
         {isText
-          ? <TextBar route={route} go={go} folded={barFolded} onUnfold={() => setBarOpen(true)} onFold={wide && barScrolled ? () => setBarOpen(false) : null} />
+          ? <TextBar route={route} go={go} order={prefs.border} folded={barFolded} onUnfold={() => setBarOpen(true)} onFold={wide && barScrolled ? () => setBarOpen(false) : null} />
           : !wide ? null
           : <ParallelsBar route={route} go={go} prefs={prefs} setPrefs={setPrefs} index={parIndex.data} writer={writer} passageId={passageId}
             folded={barFolded} onUnfold={() => setBarOpen(true)} onFold={barScrolled ? () => setBarOpen(false) : null} />}
@@ -148,7 +158,9 @@ export default function App() {
       {isText && <FirstVisitHint />}
       <FloatHow section={isText ? undefined : 'parallels'} />
       {route.about && catalog.data && <ExplainerDialog catalog={catalog.data} book={book} anchor={route.anchor} onClose={closeAbout} />}
-      {!isText ? (
+      {isText && route.books ? (
+        <Books order={prefs.border} setOrder={(border) => setPrefs({ border })} />
+      ) : !isText ? (
         !wide ? <NeedsWide go={go} /> : <main className="par-wrap">
           {parIndex.error && <Failure what="the list of parallels" />}
           {parIndex.data
@@ -166,12 +178,12 @@ export default function App() {
           <div className="main-col">
             <ChapterHead book={book} chNum={chNum} data={data} catalog={catalog.data} prefs={prefs} setPrefs={setPrefs}
               listen={hasAudio ? { on: listening, playing, toggle: () => setListening((l) => !l) } : null}
-              jump={<TextBar route={route} go={go} idPrefix="jump-" how={false} search={false} />} />
+              jump={<TextBar route={route} go={go} order={prefs.border} idPrefix="jump-" how={false} search={false} />} />
             {chapter.error && <Failure what={chapterLabel(book, chNum)} />}
             {!data && !chapter.error && <p className="loading">Loading {chapterLabel(book, chNum)}…</p>}
             <Pager
-              prev={chNum > 1 ? { label: `${book.name} ${chNum - 1}`, go: () => go({ book, chapter: chNum - 1 }) } : null}
-              next={chNum < book.chapters ? { label: `${book.name} ${chNum + 1}`, go: () => go({ book, chapter: chNum + 1 }) } : null}
+              prev={chapterStep(-1)}
+              next={chapterStep(1)}
             >
               {data && catalog.data && (
                 <Reader
@@ -186,7 +198,7 @@ export default function App() {
                 />
               )}
             </Pager>
-            <ChapterNav book={book} chNum={chNum} go={go} />
+            <ChapterNav prev={chapterStep(-1)} next={chapterStep(1)} />
           </div>
           {data && catalog.data && (
             <EvidencePanel
@@ -351,11 +363,12 @@ function NeedsWide({ go }) {
   );
 }
 
-function ChapterNav({ book, chNum, go }) {
+// The previous/next chapter buttons at the end of the page (they cross into the next book).
+function ChapterNav({ prev, next }) {
   return (
     <nav className="ch-nav" aria-label="Chapters">
-      {chNum > 1 ? <button type="button" onClick={() => go({ book, chapter: chNum - 1 })}>← {book.name} {chNum - 1}</button> : <span />}
-      {chNum < book.chapters ? <button type="button" onClick={() => go({ book, chapter: chNum + 1 })}>{book.name} {chNum + 1} →</button> : <span />}
+      {prev ? <button type="button" onClick={prev.go}>← {prev.label}</button> : <span />}
+      {next ? <button type="button" onClick={next.go}>{next.label} →</button> : <span />}
     </nav>
   );
 }

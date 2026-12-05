@@ -1,0 +1,131 @@
+import { BOOKS } from '../data/books.js';
+import { booksIn, kindOf, KINDS } from '../data/order.js';
+import { bookDate, DATES_SOURCE } from '../data/scholarship.js';
+import { THREADS } from '../data/threads.js';
+import { refLabel, refToUrl } from '../lib/reference.js';
+
+// Every book of the New Testament, in canon order or in the order they were probably written,
+// with threads that follow one question through the books in written order.
+export default function Books({ order, setOrder }) {
+  const written = order === 'written';
+  return (
+    <main className="books">
+      <header className="books-head">
+        <h1>The New Testament</h1>
+        <div className="seg" role="group" aria-label="Book order">
+          <button type="button" aria-pressed={!written} onClick={() => setOrder('canon')}>Canon order</button>
+          <button type="button" aria-pressed={written} onClick={() => setOrder('written')}>Written order</button>
+        </div>
+      </header>
+      <p className="books-sub">
+        {written
+          ? 'Arranged by when each book was probably written. Paul’s letters are the oldest writings here, about twenty years before the first Gospel.'
+          : 'In the order printed in Bibles, which groups the books by kind rather than by date.'}
+        {' '}Your choice also sets the book menu and the next and previous chapter arrows.
+      </p>
+      <Key />
+      {written ? <WrittenOrder /> : <CanonOrder />}
+      <p className="books-src">
+        Dates are estimates from <a href={DATES_SOURCE.url} target="_blank" rel="noopener">Bart Ehrman’s synopsis of each book ↗</a>.
+        Scholars’ dates vary, sometimes by decades, and several authors are disputed.
+      </p>
+      <section className="threads" aria-labelledby="threads-h">
+        <h2 id="threads-h">Threads</h2>
+        <p className="books-sub">Follow one question through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
+        {THREADS.map((t) => <Thread key={t.id} thread={t} />)}
+      </section>
+    </main>
+  );
+}
+
+function Key() {
+  return (
+    <div className="books-key">
+      {Object.entries(KINDS).map(([k, label]) => <span key={k}><i className={`bk-${k}`} />{label}</span>)}
+    </div>
+  );
+}
+
+function Chip({ book }) {
+  const d = bookDate(book.slug);
+  return (
+    <a className={`book-chip bk-${kindOf(book.slug)}`} href={refToUrl({ tool: 'text', book, chapter: 1 })} title={d ? `Author: ${d.author}` : undefined}>
+      <span className="bc-name">{book.name}</span>
+      {d && <span className="bc-date">{d.label}</span>}
+    </a>
+  );
+}
+
+const PERIODS = [
+  [0, 60, 'The 40s and 50s'], [60, 70, 'The 60s'], [70, 80, 'The 70s'], [80, 90, 'The 80s'],
+  [90, 101, 'The 90s'], [101, 999, 'The 100s and after'],
+];
+
+function WrittenOrder() {
+  const list = booksIn('written');
+  return (
+    <ol className="eras">
+      {PERIODS.map(([lo, hi, label]) => {
+        const here = list.filter((b) => { const m = bookDate(b.slug).mid; return m >= lo && m < hi; });
+        if (!here.length) return null;
+        return (
+          <li key={label} className="era">
+            <span className="era-label">{label}</span>
+            <div className="era-books">{here.map((b) => <Chip key={b.slug} book={b} />)}</div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+const SECTIONS = [
+  ['Gospels and Acts', 0, 5], ['Paul’s letters, and letters in his name', 5, 18],
+  ['Hebrews and the other letters', 18, 26], ['Revelation', 26, 27],
+];
+
+function CanonOrder() {
+  return (
+    <div className="canon">
+      {SECTIONS.map(([label, a, b]) => (
+        <section key={label} className="era">
+          <span className="era-label">{label}</span>
+          <div className="era-books">{BOOKS.slice(a, b).map((x) => <Chip key={x.slug} book={x} />)}</div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function Thread({ thread }) {
+  const stops = thread.stops
+    .map((s) => ({ ...s, book: BOOKS.find((b) => b.slug === s.slug), date: bookDate(s.slug) }))
+    .sort((a, b) => a.date.mid - b.date.mid);
+  return (
+    <article className="thread">
+      <h3>{thread.title}</h3>
+      <p>{thread.intro}</p>
+      <ol className="stops">
+        {stops.map((s) => (
+          <li key={`${s.slug}-${s.chapter}-${s.from}`} className={`stop bk-${kindOf(s.slug)}`}>
+            <span className="stop-date">{s.date.label}</span>
+            <a className="stop-ref" href={refToUrl({ tool: 'text', book: s.book, chapter: s.chapter, from: s.from, to: s.to })}>
+              {refLabel({ book: s.book, chapter: s.chapter, from: s.from, to: s.to })}
+            </a>
+            <span className="stop-says">{s.says}</span>
+          </li>
+        ))}
+      </ol>
+      <h4>How scholars read it</h4>
+      <div className="readings">
+        {thread.readings.map((r) => (
+          <div key={r.view} className="reading">
+            <b>{r.view}</b>
+            <p>{r.summary}</p>
+            <ul>{r.sources.map((s) => <li key={s}>{s}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </article>
+  );
+}

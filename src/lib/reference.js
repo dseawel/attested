@@ -65,6 +65,7 @@ const WRITER_SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 
 export function refToHash(ref) {
   if (ref.about) return ref.anchor ? `#${ref.anchor}` : '#about';
+  if (ref.books) return '#books';
   if (ref.tool === 'parallels') {
     let h = '#parallels';
     if (ref.passage) h += `-${ref.passage}`;
@@ -81,6 +82,7 @@ export function refToHash(ref) {
 export function hashToRef(hash) {
   const h = hash.replace(/^#/, '');
   if (h === 'about' || h.startsWith('about-')) return { about: true, anchor: h };
+  if (h === 'books') return { tool: 'text', books: true };
   // Parallels: #parallels, #parallels-11, #parallels-11-luke (passage ids can be like 237a)
   const p = h.match(/^parallels(?:-([0-9]+[a-z]?))?(?:-(matthew|mark|luke))?$/);
   if (p) return { tool: 'parallels', passage: p[1] ?? null, writer: p[2] ? WRITERS[p[2]] : null };
@@ -109,6 +111,7 @@ export function refToPath(ref) {
     const section = ref.anchor && ref.anchor !== 'about' ? ref.anchor.replace(/^about-/, '') : '';
     return section ? `/how-it-works#${section}` : '/how-it-works';
   }
+  if (ref.books) return '/books';
   if (ref.tool === 'parallels') {
     let p = '/gp';
     if (ref.passage) p += `/${ref.passage}`;
@@ -129,6 +132,7 @@ export function pathToRef(pathname, hash = '') {
     const section = hash.replace(/^#/, '');
     return { about: true, anchor: section ? `about-${section}` : 'about' };
   }
+  if (parts[0] === 'books') return { tool: 'text', books: true };
   if (parts[0] === 'gp') {
     const passage = parts[1] && /^[0-9]+[a-z]?$/.test(parts[1]) ? parts[1] : null;
     const writer = WRITERS[parts[2]] ?? null;
@@ -152,3 +156,4 @@ export function locationToRef() {
   if (!PATH_MODE) return hashToRef(location.hash);
   return pathToRef(location.pathname, location.hash);
 }
+export const booksUrl = () => refToUrl({ tool: 'text', books: true });

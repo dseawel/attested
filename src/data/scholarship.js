@@ -89,6 +89,13 @@ const BOOK_DATES = {
   revelation: [90, 95, '90–95 CE', 'an unknown John; traditionally ascribed to Jesus’ disciple John the son of Zebedee'],
 };
 
+// When a book was written, per the source above: { lo, hi, mid, label, author }.
+export function bookDate(slug) {
+  const d = BOOK_DATES[slug];
+  return d ? { lo: d[0], hi: d[1], mid: (d[0] + d[1]) / 2, label: d[2], author: d[3], note: d[4] } : null;
+}
+export const DATES_SOURCE = EHRMAN_SYNOPSIS;
+
 // What the timeline shows for a book: a written-when band, its source, and (for Mark) more voices.
 export function compositionFor(slug, name) {
   if (slug === 'mark') return { ...MARK_COMPOSITION, author: BOOK_DATES.mark[3] };

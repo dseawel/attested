@@ -148,6 +148,14 @@ page({
 });
 urls.push('/how-it-works');
 
+page({
+  path: '/books',
+  title: 'The New Testament, in canon or written order · Attested',
+  description: 'Every book of the New Testament, in the order printed in Bibles or in the order they were probably written, with threads that follow one question through the books.',
+  body: `${nav}<h1>The New Testament</h1><p>Every book, in canon order or in the order they were probably written: Paul’s letters first, then the Gospels.</p><ul>${built.map(([slug, name]) => `<li><a href="/${slug}/1">${esc(name)}</a>: the ${esc(FULL[slug] ?? name)}</li>`).join('')}</ul>`,
+});
+urls.push('/books');
+
 const bookLinks = built.map(([slug, name]) => `<a href="/${slug}/1" title="The ${esc(FULL[slug] ?? name)}">${esc(name)}</a>`).join(' · ');
 page({
   path: '/',

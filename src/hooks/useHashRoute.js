@@ -41,6 +41,7 @@ function read() {
     const base = r.anchor?.startsWith('about-parallels') ? last.parallels : { ...last.text, from: null, to: null };
     return { ...base, ...r };
   }
+  if (r.books) return { ...last.text, from: null, to: null, ...r }; // the book list keeps your place
   last[r.tool] = r;
   save();
   return r;
@@ -76,7 +77,7 @@ if (PATH_MODE) {
   });
 }
 function locationLike(url) {
-  return /^\/(how-it-works|gp)(\/|$)|^\/[a-z0-9-]+\/\d+/.test(url.pathname);
+  return /^\/(how-it-works|gp|books)(\/|$)|^\/[a-z0-9-]+\/\d+/.test(url.pathname);
 }
 
 export function useHashRoute() {
