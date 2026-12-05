@@ -1,7 +1,12 @@
-# Cloudflare Pages redirects.
+# Cloudflare Pages redirects. More specific rules first.
 /GP        /gp        301
 /GP/*      /gp/:splat 301
 /parallels /gp        301
 /about     /how-it-works 301
-/study/tours /study/variants 301
-/study/q     /gp/q          301
+# Study was renamed Origins.
+/study/q     /gp/q             301
+/study/tours /origins/variants 301
+/study       /origins          301
+/study/*     /origins/:splat   301
+/origins/q   /gp/q             301
+/origins/tours /origins/variants 301

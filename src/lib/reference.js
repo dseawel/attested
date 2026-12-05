@@ -64,7 +64,7 @@ const WRITERS = { matthew: 'mt', mark: 'mk', luke: 'lk' };
 // The Study tool's sections, in page order.
 // Page order: the sections of each question in GROUPS (data/study.js), Who, When, Where, What, How.
 export const STUDY_SECTIONS = ['authorship', 'timeline', 'maps', 'threads', 'side-by-side', 'apocalypse', 'canon', 'tours', 'choices'];
-// A section's name in addresses, where it differs from its id: the tours of variants live at /study/variants
+// A section's name in addresses, where it differs from its id: the tours of variants live at /origins/variants
 // (old /study/tours links still work).
 const STUDY_SLUG = { tours: 'variants' };
 const studySection = (x) => { const id = Object.keys(STUDY_SLUG).find((k) => STUDY_SLUG[k] === x) ?? x; return STUDY_SECTIONS.includes(id) ? id : null; };
@@ -75,7 +75,7 @@ export function refToHash(ref) {
   if (ref.books) return '#books';
   if (ref.word) return `#word-${ref.word}`;
   if (ref.tool === 'study') {
-    let h = '#study';
+    let h = '#origins';
     if (ref.section) h += `-${STUDY_SLUG[ref.section] ?? ref.section}`;
     if (ref.section === 'side-by-side' && ref.item) h += `-${ref.item}`;
     return h;
@@ -99,12 +99,13 @@ export function refToHash(ref) {
 export function hashToRef(hash) {
   const h = hash.replace(/^#/, '');
   if (h === 'about' || h.startsWith('about-')) return { about: true, anchor: h };
-  // Study: #study, #study-tours, #study-side-by-side-judas (and the old #books, the timeline)
+  // Origins: #origins, #origins-variants, #study-side-by-side-judas (and the old #books, the timeline)
   if (h === 'books') return { tool: 'text', books: true };
   const wd = h.match(/^word-(\d+)$/);
   if (wd) return { tool: 'text', word: wd[1] };
-  if (h === 'study-q') return { tool: 'parallels', q: true }; // Q moved to Gospel Parallels
-  const st = h.match(/^study(?:-(side-by-side)(?:-([a-z0-9-]+))?|-([a-z-]+))?$/);
+  if (h === 'study-q' || h === 'origins-q') return { tool: 'parallels', q: true }; // Q moved to Gospel Parallels
+  // Origins was once called Study: old #study addresses still open it.
+  const st = h.match(/^(?:origins|study)(?:-(side-by-side)(?:-([a-z0-9-]+))?|-([a-z-]+))?$/);
   if (st) return { tool: 'study', section: st[1] ?? studySection(st[3]), item: st[2] ?? null };
   // A writer's profile: #profile-luke
   if (h === 'gp-q') return { tool: 'parallels', q: true };
@@ -149,7 +150,7 @@ export function refToPath(ref) {
   if (ref.books) return '/books';
   if (ref.word) return `/word/${ref.word}`;
   if (ref.tool === 'study') {
-    let p = '/study';
+    let p = '/origins';
     if (ref.section) p += `/${STUDY_SLUG[ref.section] ?? ref.section}`;
     if (ref.section === 'side-by-side' && ref.item) p += `/${ref.item}`;
     return p;
@@ -179,8 +180,9 @@ export function pathToRef(pathname, hash = '') {
   }
   if (parts[0] === 'books') return { tool: 'text', books: true };
   if (parts[0] === 'word' && /^\d+$/.test(parts[1] ?? '')) return { tool: 'text', word: String(Number(parts[1])) };
-  if (parts[0] === 'study' && parts[1] === 'q') return { tool: 'parallels', q: true }; // Q moved to Gospel Parallels
-  if (parts[0] === 'study') return { tool: 'study', section: studySection(parts[1]), item: parts[1] === 'side-by-side' ? parts[2] ?? null : null };
+  if (parts[0] === 'study' || parts[0] === 'origins') parts[0] = 'origins'; // Origins was once called Study
+  if (parts[0] === 'origins' && parts[1] === 'q') return { tool: 'parallels', q: true }; // Q moved to Gospel Parallels
+  if (parts[0] === 'origins') return { tool: 'study', section: studySection(parts[1]), item: parts[1] === 'side-by-side' ? parts[2] ?? null : null };
   if (parts[0] === 'gp' && parts[1] === 'q') return { tool: 'parallels', q: true };
   if (parts[0] === 'gp' && parts[1] === 'first') return { tool: 'parallels', first: true };
   if (parts[0] === 'gp' && parts[1] === 'profile' && WRITERS[parts[2]]) return { tool: 'parallels', profile: WRITERS[parts[2]] };

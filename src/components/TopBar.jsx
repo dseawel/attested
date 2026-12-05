@@ -8,7 +8,7 @@ import { refToUrl } from '../lib/reference.js';
 const TOOLS = [
   { id: 'text', label: 'New Testament', short: 'NT' },
   { id: 'parallels', label: 'Gospel Parallels', short: 'Parallels' },
-  { id: 'study', label: 'Study' },
+  { id: 'study', label: 'Origins' },
 ];
 
 // Global bar: the brand on the left, pill tool tabs on the right, over a full-width

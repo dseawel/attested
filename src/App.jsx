@@ -257,7 +257,7 @@ export default function App() {
   const title = route.about ? 'How it works · Attested'
     : route.books ? 'The New Testament, in canon or written order · Attested'
     : route.word ? `Word study: Strong’s G${route.word} · Attested`
-    : isStudy ? `${route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side` : STUDY_TITLES[route.section] ?? 'Study'} · Attested`
+    : isStudy ? `${route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side` : STUDY_TITLES[route.section] ?? 'Origins'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
     : isPar && route.q ? 'What about Q? · Gospel Parallels · Attested'
     : isPar && route.first ? 'Which Gospel came first? · Gospel Parallels · Attested'

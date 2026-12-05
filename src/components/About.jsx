@@ -23,14 +23,14 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
         <p className="lede">
           Attested is three ways of reading the New Testament the way historians read it. <b>The New Testament</b> shows,
           word by word, how well the earliest manuscripts support the Greek behind an English Bible. <b>Gospel Parallels</b> shows
-          how the Gospel writers used one another’s work. <b>Study</b> gathers the bigger questions: when the books were written,
-          who wrote them, and how they became one book.
+          how the Gospel writers used one another’s work. <b>Origins</b> gathers the bigger questions: who wrote the books, when and
+          where, and how they became one book.
         </p>
         <nav className="about-toc" aria-label="On this page">
           <a href={aboutUrl('nt')}>The New Testament</a>
           <a href={aboutUrl('score')}>How the score works</a>
           <a href={aboutUrl('parallels')}>Gospel Parallels</a>
-          <a href={aboutUrl('study')}>Study</a>
+          <a href={aboutUrl('study')}>Origins</a>
           <a href={aboutUrl('open')}>Free and open</a>
           <a href={aboutUrl('sources')}>Sources</a>
         </nav>
@@ -136,8 +136,8 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
       </section>
 
       <section id="about-study">
-        <h2>Study</h2>
-        <p>Study gathers the questions that cross the whole New Testament. Each part opens passages in the reader with their manuscript evidence.</p>
+        <h2>Origins</h2>
+        <p>Origins gathers the questions that cross the whole New Testament. Each part opens passages in the reader with their manuscript evidence.</p>
         <dl className="about-study">
           <div><dt><a href={studyUrl('timeline')}>Timeline</a></dt><dd>When each book was probably written, when the surviving copies were made, and what was happening around them, from Jesus’ death to the Council of Carthage. Book dates follow Bart Ehrman’s estimates; mainstream scholarship broadly agrees, though some scholars date certain books earlier. Event dates are the usual historical estimates.</dd></div>
           <div><dt><a href={studyUrl('threads')}>Threads</a></dt><dd>One question followed through the books in the order they were written.</dd></div>

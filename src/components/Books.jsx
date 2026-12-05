@@ -17,9 +17,9 @@ import StudyPin from './StudyPin.jsx';
 import ShareButton from './ShareButton.jsx';
 import { shareUrl } from '../lib/share.js';
 
-// The Study tool: the books on a timeline (in canon or written order), threads that follow one
+// The Origins tool (once called Study): the books on a timeline (in canon or written order), threads that follow one
 // question through them, guided tours of famous variants, conflicting accounts side by side, and
-// translation choices. `section` (and `item`, an account) come from the address: /study/variants.
+// translation choices. `section` (and `item`, an account) come from the address: /origins/variants.
 // With `back` ({ href, label }), it's the timeline alone, opened from the reading header's order
 // control: the heading stays pinned, and its × returns to your chapter.
 export default function Books({ order: readingOrder, setOrder: setReadingOrder, onTour, section, item, lang, back }) {
@@ -45,7 +45,7 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
     <div className={only ? 'books-sheet' : undefined}>
     <main className={`books${only ? '' : ' study'}`}>
       {!only && <StudyPin section={section} order={order} setOrder={setOrder} />}
-      {!only && <h1 className="sr-only">Study the New Testament</h1>}
+      {!only && <h1 className="sr-only">Origins of the New Testament</h1>}
       {!only && (
         <section id="study-authorship" className="threads study-sec" aria-labelledby="authorship-h">
         <p className="study-eyebrow">Who wrote it?</p>

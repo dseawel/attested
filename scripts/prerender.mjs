@@ -44,7 +44,7 @@ function page({ path, title, description, body, canonical = path, jsonld }) {
   writeFileSync(file, html);
 }
 
-const nav = `<nav><a href="/">Attested</a> · <a href="/mark/1">New Testament</a> · <a href="/gp">Gospel Parallels</a> · <a href="/study">Study</a> · <a href="/how-it-works">How it works</a></nav>`;
+const nav = `<nav><a href="/">Attested</a> · <a href="/mark/1">New Testament</a> · <a href="/gp">Gospel Parallels</a> · <a href="/origins">Origins</a> · <a href="/how-it-works">How it works</a></nav>`;
 const urls = [];
 
 // Text: one page per chapter of every book that has data.
@@ -202,7 +202,7 @@ const { ACCOUNTS } = await import('../src/data/accounts.js');
 const colRef = (col) => `${NAMES[col.book] ?? col.book} ${col.ranges.map(rangeLabel).join(', ')}`;
 const accountDesc = (a) => `${a.title} in ${a.cols.map(colRef).join(', ')}, side by side with no commentary. See what the accounts share and where they differ, word by word in the Greek.`;
 const STUDY = [
-  ['', 'Study the New Testament', 'The books on a timeline, threads through them, famous variants, conflicting accounts side by side, and translation choices.'],
+  ['', 'Origins of the New Testament', 'Who wrote the books, when and where, what they said, and how they reached us: authorship, a timeline, maps, threads, conflicting accounts side by side, apocalyptic writing, the canon, famous variants and translation choices.'],
   ['/timeline', 'The New Testament on a timeline', 'Every book of the New Testament, in the order printed in Bibles or in the order they were probably written.'],
   ['/threads', 'Threads through the New Testament', 'Follow one question through the books in the order they were written.'],
   ['/maps', 'Maps of the New Testament: where the books were written, and where the copies survived', 'Where Paul’s letters were sent, where the books were written (when we know), and where the earliest manuscripts were found, from Oxyrhynchus to Sinai.'],
@@ -214,11 +214,11 @@ const STUDY = [
   ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
 ];
 for (const [sub, t, d] of STUDY) {
-  const list = sub === '/side-by-side' ? `<ul>${ACCOUNTS.map((a) => `<li><a href="/study/side-by-side/${a.id}">${esc(a.title)}</a> (${esc(a.cols.map(colRef).join(' · '))})</li>`).join('')}</ul>` : '';
-  page({ path: `/study${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>${list}` });
-  urls.push(`/study${sub}`);
+  const list = sub === '/side-by-side' ? `<ul>${ACCOUNTS.map((a) => `<li><a href="/origins/side-by-side/${a.id}">${esc(a.title)}</a> (${esc(a.cols.map(colRef).join(' · '))})</li>`).join('')}</ul>` : '';
+  page({ path: `/origins${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>${list}` });
+  urls.push(`/origins${sub}`);
 }
-// "What about Q?" lives in Gospel Parallels (it moved there from Study; /study/q redirects).
+// "What about Q?" lives in Gospel Parallels (it moved there from Origins, then called Study; /study/q redirects).
 {
   const q = ['/q', 'What about Q? The case for and against a lost Gospel source', 'Matthew and Luke share dozens of passages Mark lacks. Was there a lost source called Q, or did Luke copy Matthew? The evidence each side points to, including Mark Goodacre’s case against Q.'];
   page({ path: '/gp/q', title: `${q[1]} · Gospel Parallels · Attested`, description: q[2], body: `${nav}<h1>${esc(q[1])}</h1><p>${esc(q[2])}</p>` });
@@ -233,8 +233,8 @@ for (const a of ACCOUNTS) {
   const refs = a.cols.map(colRef);
   const body = `${nav}<h1>${esc(a.title)}, side by side</h1><p>${esc(refs.join(' · '))}. The accounts in columns, with nothing added.</p>`
     + a.cols.map((col) => `<h2>${esc(colRef(col))}</h2><p>${col.ranges.map((r) => versesText(col.book, r, true)).join(' … ')}</p>`).join('');
-  page({ path: `/study/side-by-side/${a.id}`, title: `${a.title}: ${refs.join(' vs. ')} side by side · Attested`, description: accountDesc(a).slice(0, 300), body });
-  urls.push(`/study/side-by-side/${a.id}`);
+  page({ path: `/origins/side-by-side/${a.id}`, title: `${a.title}: ${refs.join(' vs. ')} side by side · Attested`, description: accountDesc(a).slice(0, 300), body });
+  urls.push(`/origins/side-by-side/${a.id}`);
 }
 
 const bookLinks = built.map(([slug, name]) => `<a href="/${slug}/1" title="The ${esc(FULL[slug] ?? name)}">${esc(name)}</a>`).join(' · ');
@@ -242,7 +242,7 @@ page({
   path: '/',
   title: 'Attested: the New Testament and the manuscripts behind every word',
   description: 'Read the New Testament in the Berean Standard Bible and see the Greek behind every word, how well the earliest manuscripts support it, and how the Gospel writers copied each other.',
-  body: `${nav}<h1>Attested</h1><p>Read the New Testament and see the manuscript evidence beneath every word.</p><p>${bookLinks}</p><p><a href="/gp">Gospel Parallels</a>: how Matthew, Mark and Luke used each other. What each author changed: <a href="/gp/profile/matthew">Matthew</a> · <a href="/gp/profile/luke">Luke</a> · <a href="/gp/profile/mark">Mark</a>.</p><p><a href="/study/side-by-side">Conflicting accounts, side by side</a>.</p>`,
+  body: `${nav}<h1>Attested</h1><p>Read the New Testament and see the manuscript evidence beneath every word.</p><p>${bookLinks}</p><p><a href="/gp">Gospel Parallels</a>: how Matthew, Mark and Luke used each other. What each author changed: <a href="/gp/profile/matthew">Matthew</a> · <a href="/gp/profile/luke">Luke</a> · <a href="/gp/profile/mark">Mark</a>.</p><p><a href="/origins/side-by-side">Conflicting accounts, side by side</a>.</p>`,
   canonical: '/',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Attested', url: SITE, description: 'The New Testament with the manuscript evidence beneath every word.' },
 });
