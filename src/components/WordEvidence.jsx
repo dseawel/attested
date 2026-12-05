@@ -68,7 +68,7 @@ export default function WordEvidence({ verse, word, catalog, place, pron = 'eras
         if (!list.length) return null;
         return (
           <div key={cls}>
-            <h5 className="msgroup">{CLASS_LABEL[cls]}{cls > 1 && <span> · count half</span>}</h5>
+            <h4 className="msgroup">{CLASS_LABEL[cls]}{cls > 1 && <span> · count half</span>}</h4>
             <ul className="ms">
               {list.map((w) => <WitnessRow key={w.id} w={w} r={statusFor(word, w.id)} verse={verse} />)}
             </ul>
@@ -120,7 +120,7 @@ function EditionChips({ ed }) {
   const info = all.find((x) => x.id === open);
   return (
     <div className="eds">
-      <h5 className="msgroup">Printed Greek editions</h5>
+      <h4 className="msgroup">Printed Greek editions</h4>
       {summary && <p className="ed-sum">{summary}</p>}
       {EDITION_GROUPS.map((g) => (
         <div className="ed-row" key={g.key}>

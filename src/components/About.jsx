@@ -17,8 +17,8 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
   }, [anchor, scroller]);
 
   return (
-    <main className="about">
-      <header className="about-head">
+    <div className="about">
+      <div className="about-head">
         <h1>How Attested works</h1>
         <p className="lede">
           Attested is three ways of reading the New Testament the way historians read it. <b>The New Testament</b> shows,
@@ -33,7 +33,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
           <a href={aboutUrl('study')}>Study</a>
           <a href={aboutUrl('sources')}>Sources</a>
         </nav>
-      </header>
+      </div>
 
       <section id="about-nt">
         <h2>The New Testament</h2>
@@ -190,7 +190,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
         </ul>
         <p><b>Why “Attested”?</b> In textual criticism a reading is attested when manuscripts support it, and scholars call those manuscripts witnesses. “Attest” and “testament” share a Latin root, <i>testis</i>, a witness. The mark is a Greek capital alpha in the style of the early manuscripts, with their bent crossbar, under the overline scribes drew above sacred names.</p>
       </section>
-    </main>
+    </div>
   );
 }
 

@@ -1,3 +1,4 @@
+import HowLink from './HowLink.jsx';
 import { useEffect, useRef } from 'react';
 import { useSteadyHeader } from '../hooks/useScrolledPast.js';
 import Logo from './Logo.jsx';
@@ -50,6 +51,8 @@ export default function TopBar({ route, compact = false, children }) {
               </a>
             ))}
           </nav>
+          {/* Phones: "How it works" sits up here, leaving the row below to the tool's own controls. */}
+          <HowLink className="top-how" on={route.about} section={tool === 'parallels' ? 'parallels' : tool === 'study' ? 'study' : undefined} />
         </div>
       </div>
       <div className="subbar">

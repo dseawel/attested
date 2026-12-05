@@ -273,7 +273,7 @@ export default function App() {
             : !parIndex.error && <p className="loading">Loading parallels…</p>}
         </main>
       ) : (
-        <div
+        <main
           className={`wrap${panelOpen ? ' with-panel' : ''}`}
           onClick={(e) => {
             // On phones, tapping the text outside any word closes the sheet.
@@ -329,7 +329,7 @@ export default function App() {
               setPron={(pron) => setPrefs({ pron })}
             />
           )}
-        </div>
+        </main>
       )}
       {verseMenu && isText && data && (
         <VerseMenu
@@ -371,7 +371,7 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
           <div className="head-left">
             <HeadMark />
             <h1 lang={greek ? 'grc' : undefined} className={greek ? 'gr-title' : undefined}>
-              <span className="bk" data-tip={greek ? titleTip(book) : undefined}>{greek ? greekName(book) : book.name}</span>{book.chapters > 1 && <> <span className="cn">{chNum}</span></>}
+              <span className="bk" data-tip={greek ? titleTip(book) : undefined}>{greek ? greekName(book) : book.name}</span>{greek && <span className="sr-only"> ({titleTip(book)})</span>}{book.chapters > 1 && <> <span className="cn">{chNum}</span></>}
             </h1>
             <button type="button" className={`jump-toggle${jumpOpen ? ' open' : ''}`} aria-expanded={jumpOpen} aria-controls="jump-panel"
               aria-label={jumpOpen ? 'Hide book and chapter' : 'Go to another chapter or verse'} onClick={() => setJumpOpen((o) => !o)}>

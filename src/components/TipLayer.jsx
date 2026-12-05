@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-// One floating tip for the whole app: any element with data-tip shows it on hover (or tap).
+// One floating tip for the whole app: any element with data-tip shows it on hover, tap or focus.
 // Fixed position, so it isn't clipped by scrolling panels.
 export default function TipLayer() {
   const [tip, setTip] = useState(null);
@@ -17,8 +17,15 @@ export default function TipLayer() {
     };
     const hide = () => { cur.current = null; setTip(null); };
     document.addEventListener('mouseover', show);
+    document.addEventListener('focusin', show); // keyboard users get the same tips
+    document.addEventListener('focusout', hide);
     addEventListener('scroll', hide, true);
-    return () => { document.removeEventListener('mouseover', show); removeEventListener('scroll', hide, true); };
+    return () => {
+      document.removeEventListener('mouseover', show);
+      document.removeEventListener('focusin', show);
+      document.removeEventListener('focusout', hide);
+      removeEventListener('scroll', hide, true);
+    };
   }, []);
   if (!tip) return null;
   return <div className={`tip-layer${tip.below ? ' below' : ''}`} role="tooltip" style={{ left: tip.x, top: tip.y }}>{tip.text}</div>;
