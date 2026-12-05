@@ -4,15 +4,19 @@ import { WRITTEN, FOUND, KEPT } from '../data/places.js';
 import { bookBySlug } from '../data/books.js';
 import { refToUrl } from '../lib/reference.js';
 import { useCatalog } from '../hooks/useData.js';
+import { useMedia } from '../hooks/useMedia.js';
 
 // Study › Maps: where the books were written and sent, and where the copies we read them from were found.
 // One map with two layers. Solid dots: the text (or the find) says so. Hollow: tradition or best guess.
 
 const xy = (lon, lat) => [(lon - BOX.W) * BOX.K * BOX.PX, (BOX.N - lat) * BOX.PX];
 // What each layer shows: the whole eastern Mediterranean, or zoomed to Egypt and Sinai where the copies were found.
-const VIEW = {
-  written: [0, 0, BOX.width, BOX.height],
-  found: (() => { const [x0, y0] = xy(27.2, 33.2); const [x1, y1] = xy(36.4, 25.5); return [x0, y0, x1 - x0, y1 - y0]; })(),
+// Wide, short crops on bigger screens (so the map doesn't push everything below it out of sight);
+// taller ones on phones, where a wide crop would be too small to tap.
+const box = (w, n, e, s) => { const [x0, y0] = xy(w, n); const [x1, y1] = xy(e, s); return [x0, y0, x1 - x0, y1 - y0]; };
+const VIEWS = {
+  wide: { written: box(9.5, 42.8, 38.5, 34.4), found: box(24.5, 31.7, 38.5, 25.6) },
+  narrow: { written: [0, 0, BOX.width, BOX.height], found: box(27.2, 33.2, 36.4, 25.5) },
 };
 
 function Ref({ r }) {
@@ -25,6 +29,7 @@ export default function Maps() {
   const [layer, setLayer] = useState('written');
   const [pick, setPick] = useState(null);
   const catalog = useCatalog();
+  const VIEW = VIEWS[useMedia('(max-width: 600px)') ? 'narrow' : 'wide'];
   const wits = catalog.data?.witnesses ?? [];
   const found = useMemo(() => FOUND.map((p) => ({
     ...p,
@@ -64,7 +69,7 @@ export default function Maps() {
           ? 'Where the books were sent and written. Most of the New Testament is letters, and many name their readers. Where they were written is often a guess.'
           : 'Where the copies survived. Almost all of the earliest come from Egypt, where the dry sand preserved papyrus.'}
       </p>
-      <div className="maps-bar">
+      <div className={`maps-bar ${layer}`}>
         <div className="seg" role="group" aria-label="Map">
           <button type="button" aria-pressed={layer === 'written'} onClick={() => switchTo('written')}>Written and sent</button>
           <button type="button" aria-pressed={layer === 'found'} onClick={() => switchTo('found')}>Where the copies survived</button>
@@ -81,7 +86,7 @@ export default function Maps() {
             return <text key={t} x={x} y={y} className="mp-region">{t}</text>;
           })}
           {layer === 'written'
-            ? <text x={xy(19.5, 34.2)[0]} y={xy(19.5, 34.2)[1]} className="mp-sea-name">MEDITERRANEAN SEA</text>
+            ? <text x={xy(18.4, 35.6)[0]} y={xy(18.4, 35.6)[1]} className="mp-sea-name">MEDITERRANEAN SEA</text>
             : <>
               <text x={xy(29.6, 32.5)[0]} y={xy(29.6, 32.5)[1]} className="mp-sea-name">MEDITERRANEAN</text>
               {[['NILE', 31.6, 27.2], ['SINAI', 33.9, 29.6], ['RED SEA', 34.6, 26.6]].map(([t, lo, la]) => (
