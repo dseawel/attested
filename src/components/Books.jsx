@@ -97,8 +97,8 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       </section>
       <section id="study-threads" className="threads study-sec" aria-labelledby="threads-h">
         <p className="study-eyebrow">What did they say?</p>
-        <h2 id="threads-h">Threads</h2>
-        <p className="books-sub">Follow one question through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
+        <h2 id="threads-h">Themes</h2>
+        <p className="books-sub">Follow one theme through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
         {THREADS.map((t) => <Thread key={t.id} thread={t} />)}
       </section>
       <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
@@ -237,7 +237,7 @@ function Thread({ thread }) {
         <h3>{thread.title}</h3>
         <ShareButton
           label={`Share the thread: ${thread.title}`}
-          get={() => ({ title: `${thread.title} · Attested`, text: `${thread.title} Follow the question through the New Testament, in the order the books were written:`, url: shareUrl({ tool: 'study', section: 'threads' }) })}
+          get={() => ({ title: `${thread.title} · Attested`, text: `${thread.title} Follow the theme through the New Testament, in the order the books were written:`, url: shareUrl({ tool: 'study', section: 'threads' }) })}
         />
       </div>
       <p>{thread.intro}</p>

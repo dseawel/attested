@@ -6,7 +6,9 @@
 # Study was renamed Origins.
 /study/q     /gp/q             301
 /study/tours /origins/variants 301
+/study/threads /origins/themes 301
 /study       /origins          301
 /study/*     /origins/:splat   301
 /origins/q   /gp/q             301
 /origins/tours /origins/variants 301
+/origins/threads /origins/themes 301

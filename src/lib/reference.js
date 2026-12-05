@@ -66,7 +66,7 @@ const WRITERS = { matthew: 'mt', mark: 'mk', luke: 'lk' };
 export const STUDY_SECTIONS = ['authorship', 'timeline', 'maps', 'threads', 'side-by-side', 'apocalypse', 'canon', 'tours', 'choices'];
 // A section's name in addresses, where it differs from its id: the tours of variants live at /origins/variants
 // (old /study/tours links still work).
-const STUDY_SLUG = { tours: 'variants' };
+const STUDY_SLUG = { tours: 'variants', threads: 'themes' }; // old /threads links still work too
 const studySection = (x) => { const id = Object.keys(STUDY_SLUG).find((k) => STUDY_SLUG[k] === x) ?? x; return STUDY_SECTIONS.includes(id) ? id : null; };
 const WRITER_SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 

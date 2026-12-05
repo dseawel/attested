@@ -1,7 +1,7 @@
 // Names for the Study tool's sections: nav labels and page titles.
-export const LABELS = { timeline: 'Timeline', threads: 'Threads', tours: 'Variants', 'side-by-side': 'Side by side', apocalypse: 'Apocalypse', maps: 'Maps', authorship: 'Authorship', canon: 'Canon', choices: 'Translation choices' };
+export const LABELS = { timeline: 'Timeline', threads: 'Themes', tours: 'Variants', 'side-by-side': 'Side by side', apocalypse: 'Apocalypse', maps: 'Maps', authorship: 'Authorship', canon: 'Canon', choices: 'Translation choices' };
 export const STUDY_TITLES = {
-  timeline: 'The New Testament on a timeline', threads: 'Threads', tours: 'Famous variants',
+  timeline: 'The New Testament on a timeline', threads: 'Themes', tours: 'Famous variants',
   'side-by-side': 'Side by side', apocalypse: 'What is an apocalypse?', maps: 'Maps', authorship: 'Who wrote the New Testament?', canon: 'The canon: which books, and when', choices: 'Translation choices',
 };
 

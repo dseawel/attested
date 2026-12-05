@@ -202,9 +202,9 @@ const { ACCOUNTS } = await import('../src/data/accounts.js');
 const colRef = (col) => `${NAMES[col.book] ?? col.book} ${col.ranges.map(rangeLabel).join(', ')}`;
 const accountDesc = (a) => `${a.title} in ${a.cols.map(colRef).join(', ')}, side by side with no commentary. See what the accounts share and where they differ, word by word in the Greek.`;
 const STUDY = [
-  ['', 'Origins of the New Testament', 'Who wrote the books, when and where, what they said, and how they reached us: authorship, a timeline, maps, threads, conflicting accounts side by side, apocalyptic writing, the canon, famous variants and translation choices.'],
+  ['', 'Origins of the New Testament', 'Who wrote the books, when and where, what they said, and how they reached us: authorship, a timeline, maps, themes, conflicting accounts side by side, apocalyptic writing, the canon, famous variants and translation choices.'],
   ['/timeline', 'The New Testament on a timeline', 'Every book of the New Testament, in the order printed in Bibles or in the order they were probably written.'],
-  ['/threads', 'Threads through the New Testament', 'Follow one question through the books in the order they were written.'],
+  ['/themes', 'Themes through the New Testament', 'Follow one theme through the books in the order they were written.'],
   ['/maps', 'Maps of the New Testament: where the books were written, and where the copies survived', 'Where Paul’s letters were sent, where the books were written (when we know), and where the earliest manuscripts were found, from Oxyrhynchus to Sinai.'],
   ['/variants', 'Famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
   ['/side-by-side', 'Side by side: conflicting accounts', 'Accounts of the same event, in columns, with no commentary.'],

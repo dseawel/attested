@@ -140,7 +140,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
         <p>Origins gathers the questions that cross the whole New Testament. Each part opens passages in the reader with their manuscript evidence.</p>
         <dl className="about-study">
           <div><dt><a href={studyUrl('timeline')}>Timeline</a></dt><dd>When each book was probably written, when the surviving copies were made, and what was happening around them, from Jesus’ death to the Council of Carthage. Book dates follow Bart Ehrman’s estimates; mainstream scholarship broadly agrees, though some scholars date certain books earlier. Event dates are the usual historical estimates.</dd></div>
-          <div><dt><a href={studyUrl('threads')}>Threads</a></dt><dd>One question followed through the books in the order they were written.</dd></div>
+          <div><dt><a href={studyUrl('threads')}>Themes</a></dt><dd>One theme followed through the books in the order they were written.</dd></div>
           <div><dt><a href={studyUrl('tours')}>Variants</a></dt><dd>The best-known places where the manuscripts disagree, in sets you can step through one verse at a time, each with its evidence open.</dd></div>
           <div><dt><a href={studyUrl('side-by-side')}>Side by side</a></dt><dd>Accounts of the same event set in columns, without commentary, so the differences speak for themselves.</dd></div>
           <div><dt><a href={studyUrl('apocalypse')}>Apocalypse</a></dt><dd>The kind of writing behind Daniel, Mark 13 and Revelation: how to recognize it, who it was written for, whether Jesus was an apocalyptic prophet, and the main ways Revelation has been read. The genre’s traits follow John J. Collins’s definition.</dd></div>
