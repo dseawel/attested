@@ -1419,3 +1419,57 @@ main.books.profile, main.gp-sources { --bg: var(--rose); --soft: light-dark(#fff
 .pin-q { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
 .pin-q b { width: 100%; font: 600 13px var(--sans); }
 .pin-q a { font-size: 13px; padding: 6px 10px; }
+
+/* ---------- Study › Maps ---------- */
+:root { --sea: light-dark(#e4edf2, #17212a); --land: light-dark(#f5f0e5, #26241f); --coast: light-dark(#c9c2b2, #3d3a33); }
+.maps-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 12px 0 10px; }
+.maps-key { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); }
+.maps-key .mk-dot + .mk-dot, .maps-key .mk-dot:nth-of-type(2) { margin-left: 8px; }
+.mk-dot { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid var(--pin, var(--tool)); background: var(--bg); }
+.mk-dot.sure { background: var(--pin, var(--tool)); }
+.maps-frame { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; --pin: var(--tool); }
+.maps-frame.found { --pin: var(--pap); }
+.maps-frame svg { display: block; width: 100%; height: auto; }
+.mp-sea { fill: var(--sea); }
+.mp-land { fill: var(--land); stroke: var(--coast); stroke-width: 0.8; stroke-linejoin: round; }
+.mp-nile { fill: none; stroke: color-mix(in srgb, var(--sea) 60%, #6b97b3); stroke-width: 1.6; stroke-linecap: round; }
+.mp-region { font: 600 11px var(--sans); letter-spacing: 0.18em; fill: var(--mute); opacity: 0.6; text-anchor: middle; }
+.mp-sea-name { font: italic 500 14px var(--serif); letter-spacing: 0.3em; fill: color-mix(in srgb, var(--sea) 40%, #5f7f94); text-anchor: middle; }
+.mp-pin { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.mp-pin i { width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid var(--pin); background: var(--bg); box-shadow: 0 0 0 2px var(--bg); transition: transform 0.15s; }
+.mp-pin.sure i { background: var(--pin); }
+.mp-pin.minor i { width: 9px; height: 9px; border-width: 2px; }
+.mp-pin:hover i, .mp-pin.on i { transform: scale(1.35); }
+.mp-pin.on i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--pin); }
+.mp-pin span { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 600 12.5px var(--sans); color: var(--ink);
+  text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 3px var(--bg); pointer-events: none; }
+.mp-pin.lbl-right span, .mp-pin.lbl-none span { left: 24px; }
+.mp-pin.lbl-left span { right: 24px; }
+.mp-pin.on span { color: var(--pin); }
+.maps-info { min-height: 3em; margin: 12px 2px 0; }
+.maps-info h3 { font: 600 19px/1.25 var(--serif); margin: 0 0 6px; }
+.maps-info h3 small { font: 400 13px var(--sans); color: var(--mute); }
+.maps-info ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.maps-info li { display: flex; gap: 10px; align-items: baseline; line-height: 1.5; }
+.maps-info li .mk-dot { transform: translateY(1px); }
+.maps-hint { color: var(--mute); margin: 0; }
+.maps-count { margin: 8px 0 6px; font-size: 14px; color: var(--mute); }
+.maps-wits { display: flex !important; flex-wrap: wrap; gap: 6px !important; }
+.maps-wits li { display: inline-flex !important; gap: 6px !important; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.maps-wits li span { color: var(--mute); }
+.maps-note { margin-top: 12px; }
+.maps-kept { display: grid; gap: 8px; margin: 6px 0 0; }
+.maps-kept dt { font-weight: 600; }
+.maps-kept dd { margin: 0; color: var(--mute); line-height: 1.5; }
+@media (max-width: 600px) {
+  .mp-pin span { font-size: 11px; }
+  .mp-region { font-size: 14px; }
+  .mp-pin.lbl-left span, .mp-pin.lbl-right span, .mp-pin.lbl-none span { display: none; }
+  .mp-pin.on span { display: block; }
+}
+/* The copies layer is zoomed about 3×, so its lines and lettering are drawn smaller to match. */
+.maps-frame.found .mp-land { stroke-width: 0.3; }
+.maps-frame.found .mp-nile { stroke-width: 0.7; }
+.maps-frame.found .mp-region { font-size: 4px; letter-spacing: 0.18em; }
+.maps-frame.found .mp-sea-name { font-size: 5px; }
+@media (max-width: 600px) { .maps-frame.found .mp-region { font-size: 5.5px; } }

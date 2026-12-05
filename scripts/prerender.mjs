@@ -205,6 +205,7 @@ const STUDY = [
   ['', 'Study the New Testament', 'The books on a timeline, threads through them, famous variants, conflicting accounts side by side, and translation choices.'],
   ['/timeline', 'The New Testament on a timeline', 'Every book of the New Testament, in the order printed in Bibles or in the order they were probably written.'],
   ['/threads', 'Threads through the New Testament', 'Follow one question through the books in the order they were written.'],
+  ['/maps', 'Maps of the New Testament: where the books were written, and where the copies survived', 'Where Paul’s letters were sent, where the books were written (when we know), and where the earliest manuscripts were found, from Oxyrhynchus to Sinai.'],
   ['/variants', 'Famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
   ['/side-by-side', 'Side by side: conflicting accounts', 'Accounts of the same event, in columns, with no commentary.'],
   ['/q', 'What about Q? The case for and against a lost Gospel source', 'Matthew and Luke share dozens of passages Mark lacks. Was there a lost source called Q, or did Luke copy Matthew? The evidence each side points to, including Mark Goodacre’s case against Q.'],

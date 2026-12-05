@@ -10,6 +10,7 @@ import { useScrolledPast } from '../hooks/useScrolledPast.js';
 import SideBySide from './SideBySide.jsx';
 import Authorship from './Authorship.jsx';
 import QSource from './QSource.jsx';
+import Maps from './Maps.jsx';
 import Canon from './Canon.jsx';
 import BigTimeline from './BigTimeline.jsx';
 import StudyPin from './StudyPin.jsx';
@@ -91,6 +92,9 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       )}
       </section>
       {!only && <>
+      <section id="study-maps" className="threads study-sec" aria-labelledby="maps-h">
+        <Maps />
+      </section>
       <section id="study-threads" className="threads study-sec" aria-labelledby="threads-h">
         <p className="study-eyebrow">What did they say?</p>
         <h2 id="threads-h">Threads</h2>

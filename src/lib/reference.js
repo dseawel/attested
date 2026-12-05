@@ -62,8 +62,8 @@ export function parseReference(input) {
 
 const WRITERS = { matthew: 'mt', mark: 'mk', luke: 'lk' };
 // The Study tool's sections, in page order.
-// Page order: the sections of each question in GROUPS (data/study.js), Who, When, What, How.
-export const STUDY_SECTIONS = ['authorship', 'timeline', 'threads', 'side-by-side', 'q', 'canon', 'tours', 'choices'];
+// Page order: the sections of each question in GROUPS (data/study.js), Who, When, Where, What, How.
+export const STUDY_SECTIONS = ['authorship', 'timeline', 'maps', 'threads', 'side-by-side', 'q', 'canon', 'tours', 'choices'];
 // A section's name in addresses, where it differs from its id: the tours of variants live at /study/variants
 // (old /study/tours links still work).
 const STUDY_SLUG = { tours: 'variants' };
