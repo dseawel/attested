@@ -430,7 +430,7 @@ a { color: var(--sel); }
 .par-col.page .par-text { font-size: 20px; line-height: 1.9; }
 .par-col.page .par-text.greek { font-size: 22px; }
 .par-col.page .par-col-head h2 { font-size: 24px; }
-.par-col.book { --pl: 30px; --pr: 22px; position: relative; background: var(--book); color: var(--book-ink); font-family: var(--book-serif); padding: 22px var(--pr) 28px var(--pl); margin-right: 8px; border-radius: 2px 5px 5px 2px;
+.par-col.book { --pl: 20px; --pr: 14px; position: relative; background: var(--book); color: var(--book-ink); font-family: var(--book-serif); padding: 22px var(--pr) 28px var(--pl); margin-right: 8px; border-radius: 2px 5px 5px 2px;
   /* the spine's shadow on the left, a few page edges on the right */
   box-shadow: inset 12px 0 14px -10px rgb(0 0 0 / 0.22), 1px 0 0 var(--book-edge), 3px 1px 0 -1px var(--book), 4px 1px 0 -1px var(--book-edge), 6px 2px 0 -2px var(--book), 7px 2px 0 -2px var(--book-edge), 0 8px 22px rgb(0 0 0 / 0.10); }
 .par-col.book .par-col-head h2 { font-family: var(--book-serif); font-variant: small-caps; letter-spacing: 0.04em; font-weight: 600; }
