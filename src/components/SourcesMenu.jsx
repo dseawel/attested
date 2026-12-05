@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { gpQUrl, profileUrl } from '../lib/reference.js';
+import { gpFirstUrl, gpQUrl, profileUrl } from '../lib/reference.js';
 
 const NAME = { mk: 'Mark', mt: 'Matthew', lk: 'Luke' };
 
@@ -15,16 +15,17 @@ export default function SourcesMenu({ writer, route }) {
     document.addEventListener('keydown', esc);
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
   }, [open]);
-  const here = route.profile ? 'profile' : route.q ? 'q' : null;
+  const here = route.profile ? 'profile' : route.q ? 'q' : route.first ? 'first' : null;
   const items = [
     NAME[writer] && { id: 'profile', href: profileUrl(writer), title: 'Author’s choices', sub: `What ${NAME[writer]} kept, cut and changed` },
+    { id: 'first', href: gpFirstUrl(), title: 'Which Gospel came first?', sub: 'The orders of authorship, and why scholars hold them' },
     { id: 'q', href: gpQUrl(), title: 'What about Q?', sub: 'A lost source, or did Luke copy Matthew?' },
   ].filter(Boolean);
   return (
     <div className="src-menu" ref={box}>
       <button type="button" className={`src-btn${here ? ' on' : ''}`} aria-expanded={open} aria-controls="src-menu-list" onClick={() => setOpen((o) => !o)}>
-        Go deeper
-        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <span>Go deeper</span>
+        <svg className="op-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       {open && (
         <ul id="src-menu-list" className="src-list">

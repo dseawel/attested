@@ -222,6 +222,10 @@ for (const [sub, t, d] of STUDY) {
   const q = STUDY.find(([sub]) => sub === '/q');
   page({ path: '/gp/q', canonical: '/study/q', title: `${q[1]} · Gospel Parallels · Attested`, description: q[2], body: `${nav}<h1>${esc(q[1])}</h1><p>${esc(q[2])}</p>` });
 }
+page({ path: '/gp/first', title: 'Which Gospel came first? Markan priority, Griesbach, Farrer and more · Gospel Parallels · Attested',
+  description: 'Mark first, Matthew first or Luke first? The orders of authorship scholars have proposed for the first three Gospels, the evidence each rests on, and the replies.',
+  body: `${nav}<h1>Which Gospel came first?</h1><p>Mark first (Markan priority, the Farrer and Wilke views), Matthew first (Augustine’s order and Griesbach’s), and Luke first (Lindsey): the arguments and the replies.</p>` });
+urls.push('/gp/first');
 // Each account: its columns in full.
 for (const a of ACCOUNTS) {
   const refs = a.cols.map(colRef);

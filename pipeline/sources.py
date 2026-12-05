@@ -51,10 +51,22 @@ def main():
                 overlap.append({**row, "withMark": min(mkmt, mklk)})
             elif hits:
                 minor.append({**row, "words": [M[a]["g"] for a, _ in hits]})
+    # Mark's favourite connective: εὐθύς / εὐθέως, "immediately" (not the adjective "straight").
+    imm = {}
+    for g, book in (("mt", "matthew"), ("mk", "mark"), ("lk", "luke")):
+        n = words_ = 0
+        for f in sorted(glob.glob(os.path.join(HERE, "..", "public", "data", f"{book}-[0-9][0-9].json"))):
+            for v in json.load(open(f, encoding="utf-8"))["verses"]:
+                for w in v.get("words", []):
+                    words_ += 1
+                    if w["s"] in ("G2117", "G2112") and "straight" not in w["e"].lower():
+                        n += 1
+        imm[g] = {"n": n, "words": words_}
     total = sum(d["words"] for d in double)
     same = sum(d["same"] for d in double)
     out = {"double": double, "doubleWords": total, "doublePct": round(100 * same / max(total, 1)),
-           "overlap": overlap, "minor": minor, "minorWords": sum(m["agree"] for m in minor)}
+           "overlap": overlap, "minor": minor, "minorWords": sum(m["agree"] for m in minor),
+           "immediately": imm}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(double)} double-tradition passages ({out['doublePct']}% word for word), "
           f"{len(overlap)} Mark-Q overlaps, {len(minor)} passages with minor agreements ({out['minorWords']} words)")

@@ -8,6 +8,8 @@ import { STUDY_TITLES } from './data/study.js';
 import { accountById } from './data/accounts.js';
 import WriterProfile from './components/WriterProfile.jsx';
 import QSource from './components/QSource.jsx';
+import Priority from './components/Priority.jsx';
+import GpPage from './components/GpPage.jsx';
 import TourCard from './components/TourCard.jsx';
 import TipLayer from './components/TipLayer.jsx';
 import IlinToggle from './components/IlinToggle.jsx';
@@ -81,6 +83,9 @@ export default function App() {
   const parIndex = useParallelIndex(route.tool === 'parallels');
   const writer = route.writer ?? prefs.pwriter ?? 'lk';
   const passageId = route.tool === 'parallels' ? (route.passage ?? defaultPassage(parIndex.data, writer)) : null;
+  // Where the × on a Go deeper page returns: the passage you were reading.
+  const gpBack = passageId ? { href: refToUrl({ tool: 'parallels', passage: passageId, writer }),
+    label: parIndex.data?.passages.find((x) => x.n === passageId)?.title ?? 'the passage' } : null;
   const data = chapter.data;
 
   // selection: { vi, ci } (English phrase) | { vi, gi } (Greek word) | { omitted: verseNumber }
@@ -165,7 +170,7 @@ export default function App() {
   // A new chapter or passage starts at the top (verse 1), unless the link points at a verse.
   useEffect(() => {
     if (!route.from && route.tool !== 'study') window.scrollTo({ top: 0, behavior: 'instant' }); // Study scrolls to its own sections
-  }, [book?.slug, chNum, passageId, route.tool, !!route.books, route.word, route.profile, route.q]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [book?.slug, chNum, passageId, route.tool, !!route.books, route.word, route.profile, route.q, route.first]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A shared link can open one word's evidence: /mark/8/34?w=12
   const opened = useRef(false);
@@ -235,6 +240,7 @@ export default function App() {
     : isStudy ? `${route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side` : STUDY_TITLES[route.section] ?? 'Study'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
     : isPar && route.q ? 'What about Q? · Gospel Parallels · Attested'
+    : isPar && route.first ? 'Which Gospel came first? · Gospel Parallels · Attested'
     : route.profile ? `Author’s choices: the Gospel of ${{ mk: 'Mark', mt: 'Matthew', lk: 'Luke' }[route.profile]} · Gospel Parallels · Attested`
     : `${parIndex.data?.passages.find((p) => p.n === passageId)?.title ?? 'Gospel Parallels'} · Gospel Parallels · Attested`;
   const closeAbout = useCallback(() => closeExplainer(route.tool ?? 'text'), [route.tool]);
@@ -267,11 +273,16 @@ export default function App() {
         <Books order={prefs.border} setOrder={(border) => setPrefs({ border })} onTour={goStop}
           section={route.section} item={route.item} lang={prefs.lang} />
       ) : isPar && route.q ? (
-        <main className="books gp-sources">
-          {passageId && <a className="close books-close gp-sources-close" href={refToUrl({ tool: 'parallels', passage: passageId, writer })}
-            aria-label="Close and return to the passage" title="Back to the passage">×</a>}
-          <section className="threads" aria-labelledby="q-h"><QSource /></section>
-        </main>
+        <GpPage id="q-h" title="What about Q?" back={gpBack}
+          share={{ title: 'What about Q? · Attested', text: 'Did Matthew and Luke share a lost source, or did Luke copy Matthew? The evidence for and against Q, measured in the Greek:', url: shareUrl({ tool: 'parallels', q: true }) }}>
+          <QSource heading={false} />
+        </GpPage>
+      ) : isPar && route.first ? (
+        <GpPage id="first-h" title="Which Gospel came first?" back={gpBack}
+          share={{ title: 'Which Gospel came first? · Attested', text: 'Mark first, Matthew first or Luke first? The orders scholars have proposed for the first three Gospels, and why:', url: shareUrl({ tool: 'parallels', first: true }) }}>
+          <Priority heading={false} current={prefs.porder}
+            onTry={(porder) => { setPrefs({ porder }); go({ tool: 'parallels', passage: passageId ?? '6', writer }); }} />
+        </GpPage>
       ) : isPar && route.profile ? (
         <WriterProfile writer={route.profile} index={parIndex.data}
           back={passageId ? { href: refToUrl({ tool: 'parallels', passage: passageId, writer }), label: parIndex.data?.passages.find((x) => x.n === passageId)?.title ?? 'the passage' } : null} />

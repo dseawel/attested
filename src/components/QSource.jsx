@@ -16,11 +16,11 @@ function verse(slug, c, f, t) {
   return <a href={refToUrl({ tool: 'text', book: b, chapter: c, from: f, to: t ?? f })}>{b.name} {c}:{f}{t && t > f ? `–${t}` : ''}</a>;
 }
 
-export default function QSource() {
+export default function QSource({ heading = true }) {
   const { data, error } = useJson('sources.json');
   return (
     <>
-      <h2 id="q-h">What about Q?</h2>
+      {heading && <h2 id="q-h">What about Q?</h2>}
       <p className="books-sub">
         Matthew and Luke share dozens of passages that Mark doesn’t have, some of them almost word for word. Where did that
         material come from? Most scholars say a lost source they call Q (from the German <i>Quelle</i>, “source”). Others,

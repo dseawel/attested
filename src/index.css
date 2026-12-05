@@ -1344,10 +1344,14 @@ mark.sbs-shared, .sbs-key i.sbs-shared { background: light-dark(#c7ecdf, #1f4d40
 
 /* ---------- Gospel Parallels: the Sources menu, and "What about Q?" inside GP ---------- */
 .src-menu { position: relative; flex: none; }
-.src-btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid transparent; background: none; color: var(--tool); font: 500 14px/1.3 var(--sans); padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-.src-btn:hover, .src-btn[aria-expanded="true"] { border-color: color-mix(in srgb, var(--tool) 45%, transparent); }
-.src-btn.on { background: color-mix(in srgb, var(--tool) 12%, transparent); }
-.src-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* Styled like NT's "Canonical order ⌄": a dotted-underlined label with a chevron. */
+.src-btn { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 2px; border: 0; background: none; color: var(--ink); font: 400 14.5px/1.3 var(--sans); cursor: pointer; white-space: nowrap; transition: color 0.15s; }
+.src-btn > span { border-bottom: 1.5px dotted var(--mute); padding-bottom: 1px; transition: border-color 0.15s; }
+.src-btn:hover, .src-btn.on, .src-btn[aria-expanded="true"] { color: var(--tool); }
+.src-btn:hover > span, .src-btn[aria-expanded="true"] > span { border-bottom: 1.5px solid var(--tool); }
+.src-btn.on > span { border-bottom: 2px solid var(--tool); }
+.src-btn[aria-expanded="true"] .op-chev { transform: rotate(180deg); }
+.topbar.folded .src-btn, .text-fold ~ .src-menu .src-btn { height: auto; font-size: 13.5px; }
 .src-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; list-style: none; margin: 0; padding: 6px; width: 290px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
 .src-list a { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 8px; color: var(--ink); text-decoration: none; }
 .src-list a:hover, .src-list a:focus-visible { background: var(--soft); }
@@ -1369,3 +1373,17 @@ mark.sbs-shared, .sbs-key i.sbs-shared { background: light-dark(#c7ecdf, #1f4d40
 :root { --rose: light-dark(#fbf0f3, #231a1e); }
 html:has(main.books.profile, main.gp-sources) body { background-color: var(--rose); }
 main.books.profile, main.gp-sources { --bg: var(--rose); --soft: light-dark(#fffafb, #2c2226); }
+
+/* Which Gospel came first? */
+.fld-link { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.fld-link:hover { color: var(--tool); border-bottom-style: solid; }
+.pr-try { display: flex; width: fit-content; margin: 12px 0 0; border: 1px solid color-mix(in srgb, var(--tool) 45%, transparent); background: none; color: var(--tool); font: 500 14px/1.3 var(--sans); padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+.pr-try:hover { background: color-mix(in srgb, var(--tool) 10%, transparent); }
+.pr-try.on { border-color: transparent; background: color-mix(in srgb, var(--tool) 12%, transparent); cursor: default; }
+.pr-orders { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0 0; }
+.pr-order { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--soft); }
+.pr-order b { font: 600 18px/1.25 var(--serif); }
+.pr-order span { line-height: 1.5; }
+.pr-order .pr-try { align-self: flex-start; }
+/* Go deeper pages: the sticky header carries the title, so the body starts with the intro. */
+.gp-page-body { margin-top: 4px; }

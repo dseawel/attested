@@ -2,6 +2,7 @@ import { GOSPELS, ORDERS, orderById } from '../data/gospels.js';
 import PassagePicker from './PassagePicker.jsx';
 import { passagesFor } from '../lib/parallels.js';
 import SourcesMenu from './SourcesMenu.jsx';
+import { gpFirstUrl } from '../lib/reference.js';
 import HowLink from './HowLink.jsx';
 import BsbLink from './BsbLink.jsx';
 
@@ -53,7 +54,7 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
     <>
       <nav className="nav labelled" aria-label="Choose a parallel passage">
         <label className="fld">
-          <span>Order of authorship</span>
+          <span>Order of authorship · <a className="fld-link" href={gpFirstUrl()}>Which came first?</a></span>
           <select id="par-order" value={prefs.porder} onChange={(e) => toOrder(e.target.value)}>
             {ORDERS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
           </select>
