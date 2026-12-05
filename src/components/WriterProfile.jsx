@@ -3,6 +3,7 @@ import { useScrolledPast } from '../hooks/useScrolledPast.js';
 import { bookBySlug } from '../data/books.js';
 import { WRITERS, WRITERS_SOURCE, writersNames } from '../data/writers.js';
 import { profileUrl, refToUrl } from '../lib/reference.js';
+import TellingEdits from './TellingEdits.jsx';
 
 const BOOK = { mk: 'mark', mt: 'matthew', lk: 'luke' };
 const NAME = { mk: 'Mark', mt: 'Matthew', lk: 'Luke' };
@@ -36,14 +37,14 @@ export default function WriterProfile({ writer, index, back }) {
   return (
     <main className="books profile">
       <header className={`books-head${stuck ? ' stuck' : ''}`}>
-        <h1>{him}’s choices</h1>
+        <h1>Author’s choices</h1>
         <div className="books-actions">
-          <div className="seg" role="group" aria-label="Writer">
+          <div className="seg" role="group" aria-label="Gospel">
             {['mk', 'mt', 'lk'].map((w) => (
               <a key={w} href={profileUrl(w)} aria-current={w === writer ? 'page' : undefined} className="seg-link">{NAME[w]}</a>
             ))}
           </div>
-          {back && <a className="close books-close" href={back.href} aria-label={`Close ${him}’s choices and return to ${back.label}`} title={`Back to ${back.label}`}>×</a>}
+          {back && <a className="close books-close" href={back.href} aria-label={`Close the author’s choices and return to ${back.label}`} title={`Back to ${back.label}`}>×</a>}
         </div>
       </header>
 
@@ -57,6 +58,8 @@ export default function WriterProfile({ writer, index, back }) {
         ))}
       </ul>
       <p className="profile-note">{writersNames(him)} {WRITERS_SOURCE}</p>
+
+      {writer !== 'mk' && <TellingEdits writer={writer} index={index} />}
 
       {data.error && <p className="failure">Couldn’t load the measurements. Check your connection and reload the page.</p>}
       {!data.data && !data.error && <p className="loading">Measuring…</p>}

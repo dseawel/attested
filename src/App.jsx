@@ -232,6 +232,7 @@ export default function App() {
     : route.word ? `Word study: Strong’s G${route.word} · Attested`
     : isStudy ? `${route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side` : STUDY_TITLES[route.section] ?? 'Study'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
+    : route.profile ? `Author’s choices: the Gospel of ${{ mk: 'Mark', mt: 'Matthew', lk: 'Luke' }[route.profile]} · Gospel Parallels · Attested`
     : `${parIndex.data?.passages.find((p) => p.n === passageId)?.title ?? 'Gospel Parallels'} · Gospel Parallels · Attested`;
   const closeAbout = useCallback(() => closeExplainer(route.tool ?? 'text'), [route.tool]);
   useEffect(() => { document.title = title; }, [title]);

@@ -1234,3 +1234,16 @@ td .cn-m.s-Y { background: color-mix(in srgb, var(--tool) 9%, transparent); }
 .sbs-caveat { flex-basis: 100%; font-size: 12.5px; }
 mark.sbs-only, .sbs-key i.sbs-only { background: light-dark(#fde68a, #6b5513); color: inherit; border-radius: 3px; padding: 0 1px; }
 mark.sbs-shared, .sbs-key i.sbs-shared { background: light-dark(#c7ecdf, #1f4d40); color: inherit; border-radius: 3px; padding: 0 1px; }
+/* Telling edits */
+.te-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 22px; }
+.te h3 { font: 600 17px/1.3 var(--serif); margin: 0 0 8px; }
+.te-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.te-side { background: var(--soft); border-radius: 10px; padding: 10px 14px; }
+.te-side p { font: 400 16px/1.6 var(--serif); margin: 4px 0 0; }
+.te-ref { font: 600 12.5px/1.3 var(--sans); color: var(--tool); text-decoration: none; }
+.te-ref:hover { text-decoration: underline; }
+.te-side.from mark { background: light-dark(#fde2e0, #5a2724); color: inherit; border-radius: 3px; padding: 0 2px; }
+.te-side.to mark { background: light-dark(#d4f0e2, #1f4d3b); color: inherit; border-radius: 3px; padding: 0 2px; }
+.te-note { font-size: 14.5px; color: var(--mute); margin: 8px 0 0; line-height: 1.5; }
+.te-note a { color: var(--tool); white-space: nowrap; }
+@media (max-width: 600px) { .te-pair { grid-template-columns: 1fr; } }

@@ -44,7 +44,7 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
           {cur && <button type="button" onClick={() => onUnfold('passage-picker')} aria-label="Choose another passage"><span className="bf-k">Passage</span> {cur.refs[writer]} · {cur.title}</button>}
         </div>
         <HowLink section="parallels" on={route.about} />
-        {WRITERS[writer] && <a className={`profile-link${route.profile ? ' on' : ''}`} href={profileUrl(writer)}>{GOSPELS[writer].name}’s choices</a>}
+        {WRITERS[writer] && <a className={`profile-link${route.profile ? ' on' : ''}`} href={profileUrl(writer)} title={`What the author(s) of the Gospel of ${GOSPELS[writer].name} kept, cut and changed`}>Author’s choices</a>}
         <BsbLink className="bar-bsb" />
       </>
     );
@@ -73,7 +73,7 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
       <HowLink section="parallels" on={route.about} />
       {/* The writer's profile: what they kept, left out, added and reworded. */}
       {WRITERS[writer] && (
-        <a className={`profile-link${route.profile ? ' on' : ''}`} href={profileUrl(writer)}>{GOSPELS[writer].name}’s choices</a>
+        <a className={`profile-link${route.profile ? ' on' : ''}`} href={profileUrl(writer)} title={`What the author(s) of the Gospel of ${GOSPELS[writer].name} kept, cut and changed`}>Author’s choices</a>
       )}
       <BsbLink className="bar-bsb" />
     </>
