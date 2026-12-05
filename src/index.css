@@ -1262,3 +1262,29 @@ mark.sbs-shared, .sbs-key i.sbs-shared { background: light-dark(#c7ecdf, #1f4d40
 .strip-pap + .strip { margin-top: 2px; }
 .pap-key { display: inline-block; width: 14px; height: 3px; background: var(--pap); vertical-align: middle; margin: 0 5px 0 2px; border-radius: 2px; }
 .tl-dot.pap { background: var(--pap); border: 0; }
+
+/* Long book names shorten on phones ("Philippians" → "Phil") in the header and chapter buttons. */
+.nm-short { display: none; text-decoration: none; }
+@media (max-width: 760px) {
+  .nm-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nm-short { display: inline; }
+}
+
+/* ---------- Study on phones: a slim pinned bar with the section name and a chevron menu ---------- */
+.study-pin { display: none; }
+@media (max-width: 760px) {
+  .study-pin { display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 45; background: var(--bg); border-bottom: 1px solid var(--line);
+    padding: 8px max(5vw, 16px); transform: translateY(-100%); visibility: hidden; transition: transform 0.18s ease, visibility 0s 0.18s; }
+  .study-pin.show { transform: none; visibility: visible; transition: transform 0.18s ease; }
+  .study-pin-row { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+  .study-pin .head-mark { display: inline-flex; }
+  .study-pin .jump-toggle { display: inline-grid; }
+  .study-pin-title { font: 600 22px/1.1 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .study-pin .seg { margin-left: auto; flex: none; }
+  .study-pin .seg button { min-height: 30px; font-size: 13px; padding: 0 10px; }
+  .study-pin-menu { flex-wrap: wrap; padding: 8px 0 2px; margin: 0; }
+  /* The pinned bar names the section, so the page's own headings scroll normally under it. */
+  .study .books-head, .study .study-sec > h2 { position: static; }
+  .study-sec { scroll-margin-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .study-pin, .study-pin.show { transition: none; } }

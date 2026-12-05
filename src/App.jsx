@@ -19,6 +19,7 @@ import Parallels from './components/Parallels.jsx';
 import Reader from './components/Reader.jsx';
 import Pager from './components/Pager.jsx';
 import HeadMark from './components/HeadMark.jsx';
+import BookName from './components/BookName.jsx';
 import Narrator from './components/Narrator.jsx';
 import ShareButton, { Toaster } from './components/ShareButton.jsx';
 import { quote, share, shareUrl, verseText } from './lib/share.js';
@@ -224,7 +225,7 @@ export default function App() {
   const chapterStep = (dir) => {
     if (!book) return null;
     const n = neighbor(book, chNum, dir, prefs.border);
-    return n ? { label: chapterLabel(n.book, n.chapter), go: () => go({ tool: 'text', ...n }) } : null;
+    return n ? { label: chapterLabel(n.book, n.chapter), book: n.book, chapter: n.chapter, go: () => go({ tool: 'text', ...n }) } : null;
   };
 
   const title = route.about ? 'How it works · Attested'
@@ -372,7 +373,7 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
           <div className="head-left">
             <HeadMark />
             <h1 lang={greek ? 'grc' : undefined} className={greek ? 'gr-title' : undefined}>
-              <span className="bk" data-tip={greek ? titleTip(book) : undefined}>{greek ? greekName(book) : book.name}</span>{greek && <span className="sr-only"> ({titleTip(book)})</span>}{book.chapters > 1 && <> <span className="cn">{chNum}</span></>}
+              <span className="bk" data-tip={greek ? titleTip(book) : undefined}>{greek ? greekName(book) : <BookName book={book} />}</span>{greek && <span className="sr-only"> ({titleTip(book)})</span>}{book.chapters > 1 && <> <span className="cn">{chNum}</span></>}
             </h1>
             <button type="button" className={`jump-toggle${jumpOpen ? ' open' : ''}`} aria-expanded={jumpOpen} aria-controls="jump-panel"
               aria-label={jumpOpen ? 'Hide book and chapter' : 'Go to another chapter or verse'} onClick={() => setJumpOpen((o) => !o)}>
@@ -486,10 +487,14 @@ function NeedsWide({ go }) {
 function ChapterNav({ prev, next }) {
   return (
     <nav className="ch-nav" aria-label="Chapters">
-      {prev ? <button type="button" onClick={prev.go}>← {prev.label}</button> : <span />}
-      {next ? <button type="button" onClick={next.go}>{next.label} →</button> : <span />}
+      {prev ? <button type="button" aria-label={`Previous: ${prev.label}`} onClick={prev.go}>← <NavLabel {...prev} /></button> : <span />}
+      {next ? <button type="button" aria-label={`Next: ${next.label}`} onClick={next.go}><NavLabel {...next} /> →</button> : <span />}
     </nav>
   );
+}
+
+function NavLabel({ book, chapter }) {
+  return <span aria-hidden="true"><BookName book={book} />{book.chapters > 1 && ` ${chapter}`}</span>;
 }
 
 function FirstVisitHint() {

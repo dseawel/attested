@@ -3,7 +3,8 @@ import { STUDY_SECTIONS, studyUrl } from '../lib/reference.js';
 import { LABELS } from '../data/study.js';
 
 // The Study tool's section links, pinned in the header. The one you're reading is marked.
-export default function StudyNav({ section }) {
+// Which Study section you're reading: the last one whose top has scrolled under the header.
+export function useStudySection(section) {
   const [here, setHere] = useState(section ?? 'timeline');
   useEffect(() => {
     const els = STUDY_SECTIONS.map((s) => document.getElementById(`study-${s}`)).filter(Boolean);
@@ -20,11 +21,20 @@ export default function StudyNav({ section }) {
     addEventListener('scroll', onScroll, { passive: true });
     return () => removeEventListener('scroll', onScroll);
   }, [section]);
+  return here;
+}
+
+export function SectionLinks({ here, onPick }) {
+  return STUDY_SECTIONS.map((s) => (
+    <a key={s} href={studyUrl(s)} aria-current={here === s ? 'true' : undefined} onClick={onPick}>{LABELS[s]}</a>
+  ));
+}
+
+export default function StudyNav({ section }) {
+  const here = useStudySection(section);
   return (
     <nav className="study-nav" aria-label="Study sections">
-      {STUDY_SECTIONS.map((s) => (
-        <a key={s} href={studyUrl(s)} aria-current={here === s ? 'true' : undefined}>{LABELS[s]}</a>
-      ))}
+      <SectionLinks here={here} />
     </nav>
   );
 }

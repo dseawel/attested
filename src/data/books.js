@@ -70,4 +70,12 @@ export const greekName = (book) => GREEK[book.slug] ?? book.name;
 export const chapterLabel = (book, chapter, name = book.name) => (book.chapters === 1 ? name : `${name} ${chapter}`);
 export const verseLabel = (book, chapter, verse, name = book.name) => (book.chapters === 1 ? `${name} ${verse}` : `${name} ${chapter}:${verse}`);
 
+// Short forms for names too long for a phone's header and chapter buttons (over 8 letters).
+const SHORT = {
+  '1-corinthians': '1 Cor', '2-corinthians': '2 Cor', galatians: 'Gal', ephesians: 'Eph', philippians: 'Phil',
+  colossians: 'Col', '1-thessalonians': '1 Thess', '2-thessalonians': '2 Thess', '1-timothy': '1 Tim', '2-timothy': '2 Tim',
+  revelation: 'Rev',
+};
+export const shortName = (book) => SHORT[book.slug] ?? null;
+
 export const bookBySlug = (slug) => BOOKS.find((b) => b.slug === slug);

@@ -11,6 +11,7 @@ import SideBySide from './SideBySide.jsx';
 import Authorship from './Authorship.jsx';
 import Canon from './Canon.jsx';
 import BigTimeline from './BigTimeline.jsx';
+import StudyPin from './StudyPin.jsx';
 import ShareButton from './ShareButton.jsx';
 import { shareUrl } from '../lib/share.js';
 
@@ -41,7 +42,10 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
   return (
     <div className={only ? 'books-sheet' : undefined}>
     <main className={`books${only ? '' : ' study'}`}>
+      {!only && <StudyPin section={section} order={order} setOrder={setOrder} />}
       <section id="study-timeline" className="study-sec" aria-labelledby="timeline-h">
+      {/* The order switch stays pinned only while the book list is on screen. */}
+      <div className="books-order">
       <header className={`books-head${only && stuck ? ' stuck' : ''}`}>
         <h1 id="timeline-h">The New Testament</h1>
         <div className="books-actions">
@@ -64,6 +68,7 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
         Dates are estimates from <a href={DATES_SOURCE.url} target="_blank" rel="noopener">Bart Ehrman’s synopsis of each book ↗</a>.
         Scholars’ dates vary, sometimes by decades, and several authors are disputed.
       </p>
+      </div>
       {!only && (
         <>
           <h3 className="cn-h3">The first five centuries</h3>
