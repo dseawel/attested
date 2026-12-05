@@ -62,7 +62,7 @@ export function parseReference(input) {
 
 const WRITERS = { matthew: 'mt', mark: 'mk', luke: 'lk' };
 // The Study tool's sections, in page order.
-export const STUDY_SECTIONS = ['timeline', 'threads', 'tours', 'side-by-side', 'authorship', 'choices'];
+export const STUDY_SECTIONS = ['timeline', 'threads', 'tours', 'side-by-side', 'authorship', 'canon', 'choices'];
 const studySection = (x) => (STUDY_SECTIONS.includes(x) ? x : null);
 const WRITER_SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 

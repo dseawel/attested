@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import { useScrolledPast } from '../hooks/useScrolledPast.js';
 import SideBySide from './SideBySide.jsx';
 import Authorship from './Authorship.jsx';
+import Canon from './Canon.jsx';
 
 // The Study tool: the books on a timeline (in canon or written order), threads that follow one
 // question through them, guided tours of famous variants, conflicting accounts side by side, and
@@ -97,6 +98,9 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       </section>
       <section id="study-authorship" className="threads study-sec" aria-labelledby="authorship-h">
         <Authorship />
+      </section>
+      <section id="study-canon" className="threads study-sec" aria-labelledby="canon-h">
+        <Canon />
       </section>
       <section id="study-choices" className="threads study-sec" aria-labelledby="choices-h">
         <h2 id="choices-h">Translation choices</h2>
