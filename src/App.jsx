@@ -9,6 +9,7 @@ import { accountById } from './data/accounts.js';
 import WriterProfile from './components/WriterProfile.jsx';
 import QSource from './components/QSource.jsx';
 import Priority from './components/Priority.jsx';
+import { orderById } from './data/gospels.js';
 import GpPage from './components/GpPage.jsx';
 import TourCard from './components/TourCard.jsx';
 import TipLayer from './components/TipLayer.jsx';
@@ -281,7 +282,13 @@ export default function App() {
         <GpPage id="first-h" title="Which Gospel came first?" back={gpBack}
           share={{ title: 'Which Gospel came first? · Attested', text: 'Mark first, Matthew first or Luke first? The orders scholars have proposed for the first three Gospels, and why:', url: shareUrl({ tool: 'parallels', first: true }) }}>
           <Priority heading={false} current={prefs.porder}
-            onTry={(porder) => { setPrefs({ porder }); go({ tool: 'parallels', passage: passageId ?? '6', writer }); }} />
+            onTry={(porder) => {
+              // Like the order selector: you author the Gospel written last in the new order.
+              const last = orderById(porder).order.at(-1);
+              setPrefs({ porder, pwriter: last });
+              const here = parIndex.data?.passages.find((x) => x.n === passageId);
+              go({ tool: 'parallels', passage: here?.refs[last] ? passageId : null, writer: last });
+            }} />
         </GpPage>
       ) : isPar && route.profile ? (
         <WriterProfile writer={route.profile} index={parIndex.data}
