@@ -9,7 +9,7 @@ import { shareUrl } from '../lib/share.js';
 import { useTooltip } from '../hooks/useTooltip.js';
 import { usePassage } from '../hooks/useData.js';
 import { GOSPELS, orderById } from '../data/gospels.js';
-import { analyze, chunkMatch, pct, sourcesFor, wordMatch } from '../lib/parallels.js';
+import { analyze, chunkMatch, pct, sourcesFor, wordMatch, passagesFor } from '../lib/parallels.js';
 import { bookBySlug, greekName } from '../data/books.js';
 
 const SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
@@ -28,7 +28,7 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
   const [tab, setTab] = useState(writer); // which column shows on phones
   useEffect(() => setTab(writer), [writer, passageId]);
 
-  const list = index.passages.filter((p) => p.refs[writer]);
+  const list = passagesFor(index, writer);
   const i = list.findIndex((p) => p.n === passageId);
   const prev = list[i - 1], next = list[i + 1];
 

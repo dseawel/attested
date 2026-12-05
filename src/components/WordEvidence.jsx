@@ -88,7 +88,7 @@ function WitnessRow({ w, r, verse }) {
     <li>
       <div className="mh">
         <b>{w.sig}</b>
-        <span>{w.name}</span>
+        <WitnessName w={w} />
         <span className="d">{w.date}</span>
         <span className={`st ${s.tone}`}>
           {s.label}
@@ -187,5 +187,32 @@ function Translation({ word, english, choice }) {
         </p>
       )}
     </div>
+  );
+}
+
+// The manuscript's name links to a readable write-up (Wikipedia: its history, where it's kept, why
+// it matters). Wikipedia's search with go=Go opens the article when one exists, else the results.
+// (Photos and transcription have their own link under each row.)
+const ABOUT_TITLE = {
+  Barn: 'Epistle of Barnabas', ClmP: 'Second Epistle of Clement', ClmR: 'First Epistle of Clement',
+  ClmA: 'Clement of Alexandria', AthA: 'Athanasius of Alexandria', MrcA: 'Marcellus of Ancyra',
+  TheA: 'Theophilus of Alexandria',
+};
+function aboutTitle(w) {
+  if (ABOUT_TITLE[w.id]) return ABOUT_TITLE[w.id];
+  const n = w.name.replace(/\s*\(.*\)$/, '').trim();
+  if (/^(Papyrus|Uncial) \S+$/.test(n) || n.startsWith('Codex ')) return n;
+  for (const [k, t] of [['Irenaeus', 'Irenaeus'], ['Melito', 'Melito of Sardis'], ['Origen', 'Origen'], ['Theonas', 'Theonas of Alexandria'], ['Dura', 'Dura-Europos church'], ['Chester Beatty', 'Chester Beatty Papyri'], ['Fayum', 'Fayum Fragment']]) {
+    if (w.name.startsWith(k)) return t;
+  }
+  return null;
+}
+export function WitnessName({ w }) {
+  const t = aboutTitle(w);
+  if (!t) return <span>{w.name}</span>;
+  return (
+    <a className="ms-link" href={`https://en.wikipedia.org/wiki/Special:Search?go=Go&search=${encodeURIComponent(t)}`} target="_blank" rel="noopener" title={`About ${w.name} on Wikipedia (opens a new tab)`}>
+      {w.name}<span className="ms-ext" aria-hidden="true"> ↗</span>
+    </a>
   );
 }

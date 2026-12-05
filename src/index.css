@@ -701,7 +701,7 @@ a { color: var(--sel); }
 .bk-other { --bk: light-dark(#e7e4da, #45443f); --bk-ink: light-dark(#444441, #e7e4da); }
 .eras { list-style: none; margin: 10px 0 0; padding: 0; border-left: 2px solid var(--line); }
 .canon .era, .eras .era { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 8px 16px; align-items: start; padding: 12px 0 12px 16px; position: relative; }
-.eras .era::before { content: ''; position: absolute; left: -6px; top: 20px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--tool); }
+.eras .era::before { content: ''; position: absolute; left: -8px; top: 18px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: var(--bg); border: 2px solid var(--tool); }
 .canon { margin-top: 10px; }
 .canon .era { padding-left: 0; border-top: 1px solid var(--line); }
 .era-label { font: 600 14px/1.3 var(--sans); padding-top: 9px; }
@@ -808,3 +808,61 @@ a { color: var(--sel); }
 .qc-also summary { cursor: pointer; font-size: 14px; margin: 4px 0 10px; }
 .qc-more { border: 0; background: none; padding: 6px 0 0 12px; color: var(--sel, var(--tool)); font-size: 13.5px; cursor: pointer; }
 .qc-more:hover { text-decoration: underline; }
+
+/* ---------- "Canonical order ⌄" (opens the timeline) ----------
+   No box: a dotted underline, like the app's other tappable terms. Blue with a solid line when open. */
+.order-wrap { display: inline-flex; align-items: center; gap: 6px; }
+@media (min-width: 601px) { .nav .order-wrap { margin-left: auto; } }
+.order-pill { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 2px; text-decoration: none; color: var(--ink); font-size: 14.5px; white-space: nowrap; transition: color 0.15s; }
+.order-pill > span { border-bottom: 1.5px dotted var(--mute); padding-bottom: 1px; transition: border-color 0.15s; }
+.order-pill:hover, .order-pill.on { color: var(--tool); }
+.order-pill:hover > span { border-bottom: 1.5px solid var(--tool); }
+.order-pill.on > span { border-bottom: 2px solid var(--tool); }
+.op-chev { transition: transform 0.2s ease; }
+.order-pill.on .op-chev { transform: rotate(180deg); }
+.order-pill > span.op-short { display: none; }
+@media (max-width: 600px) {
+  .order-pill > span.op-long { display: none; }
+  .order-pill > span.op-short { display: inline; }
+  .order-wrap { flex: none; margin-left: auto; }
+  .order-pill { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .op-chev, .order-pill, .order-pill > span { transition: none; } }
+@media (max-width: 600px) {
+  .nav { flex-wrap: nowrap; }
+  .nav select { flex: 1 1 0; min-width: 0; }
+  .nav select + .sr-only + select { flex: 1.25 1 0; }
+}
+@media (max-width: 600px) {
+  .nav { gap: 6px; }
+  .nav select { padding: 0 24px 0 9px; background-position: right 8px center; }
+}
+@media (max-width: 600px) {
+  .nav select + .sr-only + select { flex: 0 0 74px; }
+}
+
+/* ---------- timeline page: pinned heading with a close × ---------- */
+.books { padding-top: 16px; }
+.books-head { position: sticky; top: var(--top, 0px); z-index: 20; background: var(--bg); padding: 12px 0; box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); flex-wrap: nowrap; }
+.books-head.stuck::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); box-shadow: 0 0 0 100vmax var(--line); clip-path: inset(0 -100vmax); }
+.books-head h1 { transition: font-size 0.2s ease; }
+.books-head.stuck h1 { font-size: clamp(22px, 3vw, 28px); }
+.books-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.books-close { display: inline-grid; place-items: center; text-decoration: none; margin-right: -8px; }
+@media (max-width: 600px) {
+  .books-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'title close' 'seg seg'; gap: 8px 8px; align-items: center; }
+  .books-head h1 { grid-area: title; font-size: 26px; }
+  .books-actions { display: contents; }
+  .books-head .seg { grid-area: seg; justify-self: start; }
+  .books-close { grid-area: close; }
+  /* Pinned on a phone: just the switch and the ×. */
+  .books-head.stuck { grid-template-areas: 'seg close'; padding: 8px 0; }
+  .books-head.stuck h1 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .books-head h1 { transition: none; } }
+
+/* Manuscript names link to their catalog entry. */
+.mh .ms-link { color: inherit; text-decoration: underline dotted var(--mute); text-underline-offset: 3px; }
+.mh .ms-link:hover { color: var(--tool); text-decoration: underline solid var(--tool); }
+.ms-ext { font-size: 0.85em; color: var(--mute); }
+.mh .ms-link:hover .ms-ext { color: var(--tool); }

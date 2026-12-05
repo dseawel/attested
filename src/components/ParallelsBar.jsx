@@ -1,5 +1,6 @@
 import { GOSPELS, ORDERS, orderById } from '../data/gospels.js';
 import PassagePicker from './PassagePicker.jsx';
+import { passagesFor } from '../lib/parallels.js';
 import HowLink from './HowLink.jsx';
 import BsbLink from './BsbLink.jsx';
 
@@ -7,7 +8,7 @@ import BsbLink from './BsbLink.jsx';
 // which passage, and the tool's explainer.
 // After you scroll, the dropdowns fold into one line of small text with a chevron to open them again.
 export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer, passageId, folded, onUnfold, onFold }) {
-  const passages = (index?.passages ?? []).filter((p) => p.refs[writer]);
+  const passages = passagesFor(index, writer);
   const toPassage = (p, w = writer) => go({ tool: 'parallels', passage: p.n, writer: w });
   // Switch who's writing, staying on this passage if that Gospel has it.
   const toWriter = (w) => {

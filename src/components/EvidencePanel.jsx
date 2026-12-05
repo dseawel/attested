@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import WordEvidence from './WordEvidence.jsx';
+import WordEvidence, { WitnessName } from './WordEvidence.jsx';
 import ManuscriptLine from './ManuscriptLine.jsx';
 import { chunkWords } from '../lib/evidence.js';
 import { notesFor } from '../data/scholarship.js';
@@ -184,7 +184,7 @@ function OmittedVerse({ verse, catalog }) {
           return (
             <li key={w.id}>
               <div className="mh">
-                <b>{w.sig}</b><span>{w.name}</span><span className="d">{w.date}</span>
+                <b>{w.sig}</b><WitnessName w={w} /><span className="d">{w.date}</span>
                 <span className={`st ${toks ? 'agree' : 'differ'}`}>{toks ? 'Has this verse' : 'Doesn’t have it'}</span>
               </div>
               {toks && <ManuscriptLine tokens={toks} />}

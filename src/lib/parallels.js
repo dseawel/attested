@@ -58,3 +58,24 @@ export const wordMatch = (verse, gi, map) => {
 export const sourcesFor = (order, writer) => order.order.slice(0, order.order.indexOf(writer));
 
 export const pct = (n, d) => (d ? Math.round((100 * n) / d) : 0);
+
+// The passages one Gospel has, in that Gospel's own order (chapter, then verse), so the passage
+// menu and the next/previous arrows read through the authoring Gospel from start to finish.
+const _sorted = new WeakMap();
+export function passagesFor(index, writer) {
+  if (!index) return [];
+  let byWriter = _sorted.get(index);
+  if (!byWriter) _sorted.set(index, (byWriter = {}));
+  if (!byWriter[writer]) {
+    const key = (p) => p.span?.[writer] ?? [Infinity, Infinity, Infinity, Infinity];
+    byWriter[writer] = index.passages
+      .filter((p) => p.refs[writer])
+      .map((p, i) => [p, i])
+      .sort(([a, i], [b, j]) => {
+        const x = key(a), y = key(b);
+        return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || x[3] - y[3] || i - j;
+      })
+      .map(([p]) => p);
+  }
+  return byWriter[writer];
+}

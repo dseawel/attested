@@ -5,6 +5,7 @@ import { BOOKS, AVAILABLE } from '../data/books.js';
 import { booksIn } from '../data/order.js';
 import { bookDate } from '../data/scholarship.js';
 import { booksUrl, refToUrl } from '../lib/reference.js';
+import { useMedia } from '../hooks/useMedia.js';
 
 // The Text tool's controls: book, chapter, reference search, and its explainer.
 // After you scroll (wider screens), the controls fold into one line with a chevron to open them.
@@ -14,6 +15,8 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
     const b = BOOKS.find((x) => x.slug === e.target.value);
     if (b && AVAILABLE.has(b.slug)) go({ tool: 'text', book: b, chapter: 1 });
   };
+  // Phones: "Ch. 3", to leave room for the order pill.
+  const narrow = useMedia('(max-width: 600px)');
   if (folded) {
     return (
       <>
@@ -34,29 +37,28 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
         <select id={`${idPrefix}book`} value={book.slug} onChange={onBook}>
           {booksIn(order).map((b) => (
             <option key={b.slug} value={b.slug} disabled={!AVAILABLE.has(b.slug)}>
-              {b.name}{order === 'written' ? ` · ${bookDate(b.slug)?.label ?? ''}` : ''}{AVAILABLE.has(b.slug) ? '' : ' (coming soon)'}
+              {b.name}{order === 'written' && !narrow ? ` · ${bookDate(b.slug)?.label ?? ''}` : ''}{AVAILABLE.has(b.slug) ? '' : ' (coming soon)'}
             </option>
           ))}
         </select>
         <label className="sr-only" htmlFor={`${idPrefix}chapter`}>Chapter</label>
         <select id={`${idPrefix}chapter`} value={route.chapter ?? 1} onChange={(e) => go({ tool: 'text', book, chapter: Number(e.target.value) })}>
-          {Array.from({ length: book.chapters }, (_, i) => <option key={i} value={i + 1}>Chapter {i + 1}</option>)}
+          {Array.from({ length: book.chapters }, (_, i) => <option key={i} value={i + 1}>{narrow ? 'Ch.' : 'Chapter'} {i + 1}</option>)}
         </select>
         {search && <ReferenceSearch go={go} compact />}
-        {/* A toggle: it opens the timeline, and on the timeline it takes you back to your chapter. */}
-        <a className={`books-link${route.books ? ' on' : ''}`}
-          href={route.books ? refToUrl({ tool: 'text', book, chapter: route.chapter ?? 1 }) : booksUrl()}
-          aria-pressed={!!route.books} role="button"
-          title={route.books ? `Back to ${book.name} ${route.chapter ?? 1}` : 'The books on a timeline, with threads and translation choices'}
-          aria-label={route.books ? `Close the timeline and return to ${book.name} ${route.chapter ?? 1}` : 'Timeline'}>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <path d="M2 12h20M5 9V4M12 15v5M19 9V4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            <circle cx="5" cy="12" r="2.4" fill="currentColor" />
-            <circle cx="12" cy="12" r="2.4" fill="currentColor" />
-            <circle cx="19" cy="12" r="2.4" fill="currentColor" />
-          </svg>
-          <span className="books-link-text">Timeline</span>
-        </a>
+        {/* "Canonical order ⌄". A toggle that looks like a menu: it opens the timeline, where the order
+            is chosen (same words on its switch), and on the timeline it takes you back to your chapter. */}
+        <span className="order-wrap">
+          <a className={`order-pill${route.books ? ' on' : ''}`}
+            href={route.books ? refToUrl({ tool: 'text', book, chapter: route.chapter ?? 1 }) : booksUrl()}
+            aria-pressed={!!route.books} role="button"
+            title={route.books ? `Back to ${book.name} ${route.chapter ?? 1}` : 'Change the book order on the timeline'}
+            aria-label={route.books ? `Close the timeline and return to ${book.name} ${route.chapter ?? 1}` : `${order === 'written' ? 'Written' : 'Canonical'} order. Open the timeline to change it`}>
+            <span className="op-long">{order === 'written' ? 'Written order' : 'Canonical order'}</span>
+            <span className="op-short">{order === 'written' ? 'Written' : 'Canonical'}</span>
+            <svg className="op-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </a>
+        </span>
       </nav>
       {onFold && (
         <button type="button" className="bar-unfold" onClick={onFold} aria-expanded="true" aria-label="Hide the controls">

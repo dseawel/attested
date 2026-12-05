@@ -4,18 +4,25 @@ import { bookDate, DATES_SOURCE } from '../data/scholarship.js';
 import { THREADS } from '../data/threads.js';
 import { CHOICES, exampleOf } from '../data/choices.js';
 import { refLabel, refToUrl } from '../lib/reference.js';
+import { useScrolledPast } from '../hooks/useScrolledPast.js';
 
 // Every book of the New Testament, in canon order or in the order they were probably written,
 // with threads that follow one question through the books in written order.
-export default function Books({ order, setOrder }) {
+// `back`: { href, label } of the chapter you came from; the × returns there without changing anything.
+export default function Books({ order, setOrder, back }) {
   const written = order === 'written';
+  // The heading stays pinned under the top bar; once the page scrolls it gets a dividing line.
+  const stuck = useScrolledPast(40);
   return (
     <main className="books">
-      <header className="books-head">
+      <header className={`books-head${stuck ? ' stuck' : ''}`}>
         <h1>The New Testament</h1>
-        <div className="seg" role="group" aria-label="Book order">
-          <button type="button" aria-pressed={!written} onClick={() => setOrder('canon')}>Canonical order</button>
-          <button type="button" aria-pressed={written} onClick={() => setOrder('written')}>Written order</button>
+        <div className="books-actions">
+          <div className="seg" role="group" aria-label="Book order">
+            <button type="button" aria-pressed={!written} onClick={() => setOrder('canon')}>Canonical order</button>
+            <button type="button" aria-pressed={written} onClick={() => setOrder('written')}>Written order</button>
+          </div>
+          {back && <a className="close books-close" href={back.href} aria-label={`Close the timeline and return to ${back.label}`} title={`Back to ${back.label}`}>×</a>}
         </div>
       </header>
       <p className="books-sub">

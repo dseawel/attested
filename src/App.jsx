@@ -21,7 +21,8 @@ import ExplainerDialog from './components/ExplainerDialog.jsx';
 import { useHashRoute, lastPlace, closeExplainer } from './hooks/useHashRoute.js';
 import { useCatalog, useChapter, prefetchChapter, useParallelIndex, useJson } from './hooks/useData.js';
 import { usePrefs } from './hooks/usePrefs.js';
-import { refLabel, aboutUrl } from './lib/reference.js';
+import { refLabel, aboutUrl, refToUrl } from './lib/reference.js';
+import { passagesFor } from './lib/parallels.js';
 import { AUDIO, chapterLabel, fullName, greekName, verseLabel } from './data/books.js';
 import { setPronunciation } from './lib/pronounce.js';
 
@@ -163,7 +164,8 @@ export default function App() {
       <FloatHow section={isText ? undefined : 'parallels'} />
       {route.about && catalog.data && <ExplainerDialog catalog={catalog.data} book={book} anchor={route.anchor} onClose={closeAbout} />}
       {isText && route.books ? (
-        <Books order={prefs.border} setOrder={(border) => setPrefs({ border })} />
+        <Books order={prefs.border} setOrder={(border) => setPrefs({ border })}
+          back={book ? { href: refToUrl({ tool: 'text', book, chapter: chNum }), label: chapterLabel(book, chNum) } : null} />
       ) : !isText ? (
         !wide ? <NeedsWide go={go} /> : <main className="par-wrap">
           {parIndex.error && <Failure what="the list of parallels" />}
@@ -407,7 +409,7 @@ function Failure({ what }) {
 const HOME_PASSAGE = '6';
 function defaultPassage(index, writer) {
   if (!index) return null;
-  const ps = index.passages.filter((p) => p.refs[writer]);
+  const ps = passagesFor(index, writer);
   return (ps.find((p) => p.n === HOME_PASSAGE) ?? ps[0])?.n ?? null;
 }
 
