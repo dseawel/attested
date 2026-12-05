@@ -9,6 +9,7 @@ import { accountById } from './data/accounts.js';
 import WriterProfile from './components/WriterProfile.jsx';
 import TourCard from './components/TourCard.jsx';
 import TipLayer from './components/TipLayer.jsx';
+import IlinToggle from './components/IlinToggle.jsx';
 import { titleTip } from './lib/greekTips.js';
 import WordStudy from './components/WordStudy.jsx';
 import { tourById } from './data/tours.js';
@@ -236,7 +237,8 @@ export default function App() {
       <TopBar route={route} compact={barFolded}>
         {isStudy ? <StudyNav section={route.section} />
           : isText
-          ? <TextBar route={route} go={go} order={prefs.border} folded={barFolded} />
+          ? <TextBar route={route} go={go} order={prefs.border} folded={barFolded}
+            interlinear={prefs.lang === 'gr' ? !!prefs.interlinear : null} setInterlinear={(interlinear) => setPrefs({ interlinear })} />
           : !wide ? null
           : <ParallelsBar route={route} go={go} prefs={prefs} setPrefs={setPrefs} index={parIndex.data} writer={writer} passageId={passageId}
             folded={barFolded} onUnfold={unfold} />}
@@ -392,20 +394,15 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
                   : <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>}
               </button>
             )}
-            <a className="pill bsb" href={aboutUrl('bsb')} title="Berean Standard Bible: what it is and why Attested uses it" aria-label="About the Berean Standard Bible">BSB<span className="q-sm" aria-hidden="true">?</span></a>
+            {!greek && <a className="pill bsb" href={aboutUrl('bsb')} title="Berean Standard Bible: what it is and why Attested uses it" aria-label="About the Berean Standard Bible">BSB<span className="q-sm" aria-hidden="true">?</span></a>}
           </div>
         </div>
         {jumpOpen && <div id="jump-panel" className="jump-panel">{jump}</div>}
         {prefs.lang !== 'gr' && (
           <p className="translation">Berean Standard Bible · <a href={aboutUrl('bsb')}>Why this translation?</a></p>
         )}
-        {/* Inside the sticky header, so it stays in reach (smaller) after scrolling. */}
-        {greek && (
-          <label className="ilin-tog">
-            <input type="checkbox" checked={prefs.interlinear} onChange={(e) => setPrefs({ interlinear: e.target.checked })} />
-            English under each word
-          </label>
-        )}
+        {/* Phones: under the title (the tool bar's BSB spot is too tight there). */}
+        {greek && <IlinToggle className="under-title" checked={prefs.interlinear} onChange={(interlinear) => setPrefs({ interlinear })} />}
       </header>
       {(
         <div id="evidence-tools" className="evidence-tools">

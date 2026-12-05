@@ -26,6 +26,8 @@ def plain(s):
 
 
 def sound(s):
+    # Scribes spelled by ear, and an augment may be missing: fold those together for a second try.
+    s = s.replace('ηυ', 'ευ')
     for a, b in (('ει', 'ι'), ('οι', 'ι'), ('υι', 'ι'), ('η', 'ι'), ('υ', 'ι'), ('αι', 'ε'), ('ω', 'ο'), ('μμ', 'μ'), ('νν', 'ν'), ('λλ', 'λ')):
         s = s.replace(a, b)
     return re.sub(r'ν$', '', s)

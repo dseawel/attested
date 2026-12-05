@@ -21,7 +21,8 @@ export default function TopBar({ route, compact = false, children }) {
     const el = ref.current;
     const set = () => {
       const sticky = getComputedStyle(el).position === 'sticky';
-      document.documentElement.style.setProperty('--top', `${sticky ? el.offsetHeight : 0}px`);
+      // Rounded down, so pinned headers tuck a hair under the bar instead of leaving a sliver of page showing.
+      document.documentElement.style.setProperty('--top', `${sticky ? Math.floor(el.getBoundingClientRect().height) : 0}px`);
     };
     const ro = new ResizeObserver(set);
     ro.observe(el);

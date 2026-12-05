@@ -1,6 +1,7 @@
 import ReferenceSearch from './ReferenceSearch.jsx';
 import HowLink from './HowLink.jsx';
 import BsbLink from './BsbLink.jsx';
+import IlinToggle from './IlinToggle.jsx';
 import { BOOKS, AVAILABLE } from '../data/books.js';
 import { booksIn } from '../data/order.js';
 import { bookDate } from '../data/scholarship.js';
@@ -9,7 +10,7 @@ import { useMedia } from '../hooks/useMedia.js';
 
 // The Text tool's controls: book, chapter, reference search, and its explainer.
 // After you scroll (wider screens), the controls fold into one line with a chevron to open them.
-export default function TextBar({ route, go, order = 'canon', idPrefix = '', how = true, search = true, folded = false }) {
+export default function TextBar({ route, go, order = 'canon', idPrefix = '', how = true, search = true, folded = false, interlinear = null, setInterlinear }) {
   const book = route.book ?? BOOKS[1];
   const onBook = (e) => {
     const b = BOOKS.find((x) => x.slug === e.target.value);
@@ -35,7 +36,9 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
         </div>
         <OrderLink route={route} book={book} order={order} />
         {how && <HowLink on={route.about} />}
-        {how && <BsbLink className="bar-bsb" />}
+        {how && (interlinear != null
+          ? <IlinToggle className="bar-bsb" checked={interlinear} onChange={setInterlinear} />
+          : <BsbLink className="bar-bsb" />)}
       </>
     );
   }
@@ -55,10 +58,14 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
           {Array.from({ length: book.chapters }, (_, i) => <option key={i} value={i + 1}>{narrow ? 'Ch.' : 'Chapter'} {i + 1}</option>)}
         </select>
         {search && <ReferenceSearch go={go} compact />}
+        {/* Mid widths, reading Greek: order and the English toggle drop to their own row. */}
+        <span className="bar-break" aria-hidden="true" />
         <OrderLink route={route} book={book} order={order} />
       </nav>
       {how && <HowLink on={route.about} />}
-      {how && <BsbLink className="bar-bsb" />}
+      {how && (interlinear != null
+          ? <IlinToggle className="bar-bsb" checked={interlinear} onChange={setInterlinear} />
+          : <BsbLink className="bar-bsb" />)}
     </>
   );
 }

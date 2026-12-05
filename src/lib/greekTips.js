@@ -26,11 +26,14 @@ export function msTip(lex, raw) {
   if (sacred) {
     const hit = SACRED.find(([re]) => re.test(p));
     tip = hit ? `${hit[1]} · “${hit[2]}” (abbreviated sacred name)` : 'An abbreviated sacred name';
-  } else if (lex) {
+  } else if (lex && p) {
     const i = lex.forms[p];
     if (i != null) {
       const [lemma, gloss] = lex.lemmas[i];
       tip = gloss ? `${lemma} · “${gloss}”` : lemma;
+    } else {
+      // Usually an unusual spelling, a scribal slip or a damaged word.
+      tip = 'No definition found for this spelling';
     }
   }
   if (supplied) tip = tip ? `${tip}. Lost to damage, supplied by editors` : 'Lost to damage, supplied by editors';

@@ -1165,14 +1165,28 @@ td .cn-m.s-Y { background: color-mix(in srgb, var(--tool) 9%, transparent); }
 .about-study dt { font-weight: 600; font-size: 15px; }
 .about-study dd { margin: 0; font-size: 14.5px; }
 @media (max-width: 600px) { .about-study div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
-/* "English under each word": under the title, inside the sticky header. */
-.ilin-tog { display: flex; width: max-content; align-items: center; gap: 8px; margin-top: 10px; font: 500 14.5px/1.2 var(--sans); color: var(--ink); cursor: pointer; }
-.ilin-tog input { width: 17px; height: 17px; margin: 0; accent-color: var(--sel); }
-.ch-head.compact .ilin-tog { margin-top: 3px; font-size: 12.5px; gap: 6px; }
-.ch-head.compact .ilin-tog input { width: 14px; height: 14px; }
+/* "English under each word": in the BSB link's place while reading the Greek. */
+.ilin-tog { display: inline-flex; align-items: center; gap: 7px; font: 500 13.5px/1.2 var(--sans); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.ilin-tog input { width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--sel); }
+.ilin-tog.bar-bsb { margin-left: 22px; }
+.ilin-tog.under-title { display: none; }
+@media (max-width: 700px) {
+  .ilin-tog.bar-bsb { display: none; }
+  .ch-head .ilin-tog.under-title { display: flex; width: max-content; margin-top: 10px; }
+  .ch-head.compact .ilin-tog.under-title { margin-top: 3px; font-size: 12.5px; gap: 6px; }
+  .ch-head.compact .ilin-tog.under-title input { width: 14px; height: 14px; }
+}
 
 /* ---------- Greek hover tips ---------- */
 [data-tip] { cursor: help; }
 .tip-layer { position: fixed; z-index: 1000; transform: translate(-50%, -100%); max-width: 260px; width: max-content; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 7px; padding: 6px 10px; font: 500 13px/1.35 var(--sans); box-shadow: 0 4px 14px rgb(0 0 0 / 0.18); }
 .tip-layer.below { transform: translate(-50%, 0); }
 .line [data-tip]:hover, .st [data-tip]:hover, .note [data-tip]:hover { background: color-mix(in srgb, var(--sel) 16%, transparent); border-radius: 3px; }
+.bar-break { display: none; }
+@media (min-width: 701px) and (max-width: 900px) {
+  .topbar:not(.folded) .subbar-in:has(.ilin-tog.bar-bsb) { row-gap: 6px; }
+  .topbar:not(.folded) .subbar-in:has(.ilin-tog.bar-bsb) > .nav { display: contents; }
+  .topbar:not(.folded) .subbar-in:has(.ilin-tog.bar-bsb) .bar-break { display: block; flex-basis: 100%; height: 0; }
+  .topbar:not(.folded) .subbar-in:has(.ilin-tog.bar-bsb) .order-wrap { margin-left: 0; }
+  .topbar:not(.folded) .subbar-in:has(.ilin-tog.bar-bsb) .ilin-tog.bar-bsb { margin-left: 0; }
+}
