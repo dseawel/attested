@@ -12,6 +12,7 @@ import { GOSPELS, orderById } from '../data/gospels.js';
 import { analyze, chunkMatch, pct, sourcesFor, wordMatch, passagesFor } from '../lib/parallels.js';
 import { bookBySlug, greekName } from '../data/books.js';
 import { titleTip } from '../lib/greekTips.js';
+import BookLink from './BookLink.jsx';
 
 const SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 // The Gospel's name, as the Greek manuscripts title it when reading in Greek (Κατὰ Μᾶρκον).
@@ -109,7 +110,7 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
         </div>
         <p className="translation">
           {prefs.lang !== 'gr' && <>Berean Standard Bible · <a href={aboutUrl('bsb')}>Why this translation?</a><br /></>}
-          Passage divisions after Burton H. Throckmorton Jr., <i>Gospel Parallels</i> (Thomas Nelson, 1992) · <a href={aboutUrl('parallels')}>How it works</a>
+          Passage divisions after Burton H. Throckmorton Jr., <BookLink id="throckmorton">Gospel Parallels</BookLink> (Thomas Nelson, 1992) · <a href={aboutUrl('parallels')}>How it works</a>
         </p>
         <Summary result={result} writer={writer} sources={sources} allSources={allSources} meta={meta} order={order} />
       </header>

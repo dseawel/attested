@@ -3,6 +3,7 @@ import { aboutUrl, refToUrl, studyUrl } from '../lib/reference.js';
 import { bookBySlug } from '../data/books.js';
 import { SUGGEST_URL } from '../config.js';
 import Timeline from './Timeline.jsx';
+import BookLink from './BookLink.jsx';
 import { useChapter } from '../hooks/useData.js';
 import { EDITION_GROUPS, STATUS, statusFor } from '../lib/evidence.js';
 import { DATES_SOURCE, FURTHER_READING, GOSPEL_DATES } from '../data/scholarship.js';
@@ -130,7 +131,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
         <p>Each Gospel has a page of its author’s choices: what they kept from Mark, what they left out, what they wrote themselves, and how they reworded what they kept. What a writer chose not to copy says as much about their aims as what they added.</p>
         <p className="small">The counts come from the word-by-word comparison, section by section (the BSB’s headings), not from which stories the synopsis pairs: a section of Mark counts as kept when a writer reproduces at least a fifth of its words, and as partly kept from a tenth. Stories Matthew and Luke share without Mark, the material usually assigned to Q, are found by the phrases they share. The summaries of each writer’s themes are drafts of common scholarly readings, and every point links to its verses.</p>
         <p className="small">The comparison is computed, not hand-checked, and it only sees the order of words, so material that was moved around may show as the writer’s own. Shared wording shows a literary relationship, not by itself who copied whom. The authors are named by tradition; the Gospels themselves are anonymous.</p>
-        <p className="small"><b>Credit.</b> The table of parallel passages is adapted from Burton H. Throckmorton Jr., <i>Gospel Parallels: A Comparison of the Synoptic Gospels</i>, 5th ed. (Nashville: Thomas Nelson, 1992), a classic synopsis first published in 1949. The English shown here is the BSB, not the NRSV used in that book, and the word-level comparison is our own, computed from the Greek.</p>
+        <p className="small"><b>Credit.</b> The table of parallel passages is adapted from Burton H. Throckmorton Jr., <BookLink id="throckmorton">Gospel Parallels: A Comparison of the Synoptic Gospels</BookLink>, 5th ed. (Nashville: Thomas Nelson, 1992), a classic synopsis first published in 1949. The English shown here is the BSB, not the NRSV used in that book, and the word-level comparison is our own, computed from the Greek.</p>
       </section>
 
       <section id="about-study">
@@ -142,7 +143,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
           <div><dt><a href={studyUrl('tours')}>Tours</a></dt><dd>Guided walks through the best-known variants, one stop at a time, each with its evidence open.</dd></div>
           <div><dt><a href={studyUrl('side-by-side')}>Side by side</a></dt><dd>Accounts of the same event set in columns, without commentary, so the differences speak for themselves.</dd></div>
           <div><dt><a href={studyUrl('authorship')}>Authorship</a></dt><dd>Evidence on the six letters in Paul’s name whose authorship is disputed. The main measure is new vocabulary: many random 600-word samples of each letter, counting the words that appear nowhere in Paul’s undisputed letters. Equal samples matter, because long letters naturally use more rare words. Letters nobody thinks Paul wrote (Hebrews, James, 1 Peter, 1 John) give the baseline. Rates of marker words scholars point to are shown too. The standard style test on common words can’t separate Paul from those letters at these lengths, so it is reported only as a caution.</dd></div>
-          <div><dt><a href={studyUrl('canon')}>Canon</a></dt><dd>Which early lists and Bibles included which books, and which books were debated, from Marcion to the Syriac Peshitta, as summarized in Bruce Metzger’s <i>The Canon of the New Testament</i>, Lee McDonald’s <i>The Formation of the Biblical Canon</i> and Bart Ehrman’s <i>Lost Scriptures</i>.</dd></div>
+          <div><dt><a href={studyUrl('canon')}>Canon</a></dt><dd>Which early lists and Bibles included which books, and which books were debated, from Marcion to the Syriac Peshitta, as summarized in Bruce Metzger’s <BookLink id="metzger-canon">The Canon of the New Testament</BookLink>, Lee McDonald’s <BookLink id="mcdonald">The Formation of the Biblical Canon</BookLink> and Bart Ehrman’s <BookLink id="lost-scriptures">Lost Scriptures</BookLink>.</dd></div>
           <div><dt><a href={studyUrl('choices')}>Translation choices</a></dt><dd>Words where turning the Greek into English takes a judgment call that shapes belief or practice, marked ◆ in the text.</dd></div>
         </dl>
       </section>
@@ -183,8 +184,8 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
           <li>Manuscript dates: the CNTR’s own catalog (<a href="https://greekcntr.org/manuscripts/">greekcntr.org/manuscripts</a>), which draws on the INTF list and Trismegistos. Manuscript detail pages: the INTF’s <a href="https://ntvmr.uni-muenster.de" target="_blank" rel="noopener">New Testament Virtual Manuscript Room</a>.</li>
           <li>Meanings of manuscripts’ different words: glosses from STEPBible’s Translators Brief lexicon (TBESG), by Tyndale House Cambridge, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; word forms matched using CNTR’s Statistical Restoration.</li>
           <li>Dates of the books: <a href={DATES_SOURCE.url} target="_blank" rel="noopener">Bart Ehrman’s synopsis of each book ↗</a>; for the Gospels, <a href={GOSPEL_DATES.url} target="_blank" rel="noopener">{GOSPEL_DATES.source} ↗</a>.</li>
-          <li>Early canon lists: Bruce Metzger, <i>The Canon of the New Testament</i>; Lee McDonald, <i>The Formation of the Biblical Canon</i>; Bart Ehrman, <i>Lost Scriptures</i>.</li>
-          <li>Parallel passages: adapted from Burton H. Throckmorton Jr., <i>Gospel Parallels</i>, 5th ed. (Thomas Nelson, 1992).</li>
+          <li>Early canon lists: Bruce Metzger, <BookLink id="metzger-canon">The Canon of the New Testament</BookLink>; Lee McDonald, <BookLink id="mcdonald">The Formation of the Biblical Canon</BookLink>; Bart Ehrman, <BookLink id="lost-scriptures">Lost Scriptures</BookLink>.</li>
+          <li>Parallel passages: adapted from Burton H. Throckmorton Jr., <BookLink id="throckmorton">Gospel Parallels</BookLink>, 5th ed. (Thomas Nelson, 1992).</li>
           <li>Audio: the Berean Standard Bible read by Bob Souer, from <a href="https://biblehub.com/downloads.htm">Bible Hub</a>; the narration is dedicated to the public domain. Verse timings are our own, computed from the recording.</li>
         </ul>
         <p><b>Why “Attested”?</b> In textual criticism a reading is attested when manuscripts support it, and scholars call those manuscripts witnesses. “Attest” and “testament” share a Latin root, <i>testis</i>, a witness. The mark is a Greek capital alpha in the style of the early manuscripts, with their bent crossbar, under the overline scribes drew above sacred names.</p>

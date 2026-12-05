@@ -232,11 +232,29 @@ export const NOTES = [
 export const notesFor = (bookSlug, chapter, verse) =>
   NOTES.filter((n) => n.book === bookSlug && n.chapter === chapter && verse >= n.from && verse <= n.to);
 
+// Books cited in the app, linked to Open Library by ISBN: a nonprofit catalog that lists every edition,
+// nearby library copies and where to buy, and doesn't depend on which country a reader is in.
+export const BOOK_LINKS = {
+  'misquoting': 'https://openlibrary.org/isbn/9780060738174',
+  'ehrman-intro': 'https://openlibrary.org/isbn/9780197754023',
+  'martin': 'https://openlibrary.org/isbn/9780300182194',
+  'brown': 'https://openlibrary.org/isbn/9780300140163',
+  'pervo': 'https://openlibrary.org/isbn/9780944344736',
+  'fredriksen': 'https://openlibrary.org/isbn/9780300225884',
+  'text-nt': 'https://openlibrary.org/isbn/9780195161229',
+  'parker': 'https://openlibrary.org/isbn/9780521719896',
+  'nongbri': 'https://openlibrary.org/isbn/9780300215410',
+  'metzger-canon': 'https://openlibrary.org/isbn/9780198269540',
+  'mcdonald': 'https://openlibrary.org/isbn/9780567669339',
+  'lost-scriptures': 'https://openlibrary.org/isbn/9780195182507',
+  'throckmorton': 'https://openlibrary.org/isbn/9780840774842',
+};
+
 export const FURTHER_READING = [
   {
     group: 'Start here',
     items: [
-      { who: 'Bart Ehrman', what: 'Misquoting Jesus (2005)', why: 'The popular book about exactly what Attested shows: how scribes changed the text, and how scholars can tell.' },
+      { who: 'Bart Ehrman', what: 'Misquoting Jesus (2005)', url: 'https://openlibrary.org/isbn/9780060738174', why: 'The popular book about exactly what Attested shows: how scribes changed the text, and how scholars can tell.' },
       { who: 'Dale B. Martin', what: 'Introduction to the New Testament (Yale, free online)', why: 'A full university course in video and transcript, strictly historical.', url: 'https://oyc.yale.edu/religious-studies/rlst-152' },
       { who: 'Bart Ehrman', what: 'Misquoting Jesus Podcast, ep. 163', why: 'Scribal changes in Mark: 1:1, 1:41, 6:3 and the ending.', url: 'https://www.bartehrman.com/?p=26834' },
     ],
@@ -244,21 +262,21 @@ export const FURTHER_READING = [
   {
     group: 'When the books were written',
     items: [
-      { who: 'Bart Ehrman', what: 'The New Testament: A Historical Introduction to the Early Christian Writings', why: 'The standard university textbook, written from a consistently historical perspective.' },
-      { who: 'Dale B. Martin', what: 'New Testament History and Literature (Yale, 2012)', why: 'The book of his Yale course. Readable and non-confessional.' },
+      { who: 'Bart Ehrman', what: 'The New Testament: A Historical Introduction to the Early Christian Writings', url: 'https://openlibrary.org/isbn/9780197754023', why: 'The standard university textbook, written from a consistently historical perspective.' },
+      { who: 'Dale B. Martin', what: 'New Testament History and Literature (Yale, 2012)', url: 'https://openlibrary.org/isbn/9780300182194', why: 'The book of his Yale course. Readable and non-confessional.' },
       { who: 'Helmut Koester', what: 'Introduction to the New Testament (2 vols.)', why: 'A Harvard landmark of historical-critical scholarship.', url: 'https://archive.org/details/introductiontone0000koes' },
-      { who: 'Raymond E. Brown', what: 'An Introduction to the New Testament (1997)', why: 'Long the standard reference for mainstream scholarly views on each book.' },
+      { who: 'Raymond E. Brown', what: 'An Introduction to the New Testament (1997)', url: 'https://openlibrary.org/isbn/9780300140163', why: 'Long the standard reference for mainstream scholarly views on each book.' },
       { who: 'Mark Goodacre', what: 'The Case Against Q; Thomas and the Gospels', why: 'On how the Gospels relate to one another and the order they were written in.', url: 'http://markgoodacre.org' },
-      { who: 'Richard Pervo', what: 'Dating Acts (2006)', why: 'A respected argument for a later date for Acts.' },
-      { who: 'Paula Fredriksen', what: 'Paul: The Pagans’ Apostle', why: 'Paul’s letters in their historical setting.' },
+      { who: 'Richard Pervo', what: 'Dating Acts (2006)', url: 'https://openlibrary.org/isbn/9780944344736', why: 'A respected argument for a later date for Acts.' },
+      { who: 'Paula Fredriksen', what: 'Paul: The Pagans’ Apostle', url: 'https://openlibrary.org/isbn/9780300225884', why: 'Paul’s letters in their historical setting.' },
     ],
   },
   {
     group: 'Manuscripts and textual criticism',
     items: [
-      { who: 'Bruce Metzger & Bart Ehrman', what: 'The Text of the New Testament', why: 'The classic handbook of the field.' },
-      { who: 'David Parker', what: 'An Introduction to the New Testament Manuscripts and Their Texts', why: 'A leading textual critic on how the manuscripts were made and studied.' },
-      { who: 'Brent Nongbri', what: 'God’s Library (2018)', why: 'Argues that many early papyri have been dated too confidently. A good reason to read every date as a range.' },
+      { who: 'Bruce Metzger & Bart Ehrman', what: 'The Text of the New Testament', url: 'https://openlibrary.org/isbn/9780195161229', why: 'The classic handbook of the field.' },
+      { who: 'David Parker', what: 'An Introduction to the New Testament Manuscripts and Their Texts', url: 'https://openlibrary.org/isbn/9780521719896', why: 'A leading textual critic on how the manuscripts were made and studied.' },
+      { who: 'Brent Nongbri', what: 'God’s Library (2018)', url: 'https://openlibrary.org/isbn/9780300215410', why: 'Argues that many early papyri have been dated too confidently. A good reason to read every date as a range.' },
       { who: 'Kipp Davis', what: 'YouTube channel', why: 'Ancient manuscripts, forgeries, and the Jewish background, from a Dead Sea Scrolls specialist.', url: 'https://www.youtube.com/@DrKippDavis' },
       { who: 'Alan Bunning', what: 'Center for New Testament Restoration', why: 'The open transcriptions behind this app.', url: 'https://greekcntr.org' },
     ],

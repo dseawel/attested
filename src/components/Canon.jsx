@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { bookBySlug } from '../data/books.js';
 import { LISTS, GROUPS, DEBATED } from '../data/canon.js';
 import { refToUrl } from '../lib/reference.js';
+import BookLink from './BookLink.jsx';
 
 const MARK = {
   Y: ['✓', 'included'], D: ['?', 'disputed or doubted'], N: ['✕', 'rejected, or not for church reading'],
@@ -83,7 +84,7 @@ export default function Canon() {
           );
         })}
       </div>
-      <p className="au-src">Summarized from the lists themselves, as given in standard references (Bruce Metzger, <i>The Canon of the New Testament</i>; Lee McDonald, <i>The Formation of the Biblical Canon</i>). Dates for several lists are debated.</p>
+      <p className="au-src">Summarized from the lists themselves, as given in standard references (Bruce Metzger, <BookLink id="metzger-canon">The Canon of the New Testament</BookLink>; Lee McDonald, <BookLink id="mcdonald">The Formation of the Biblical Canon</BookLink>). Dates for several lists are debated.</p>
     </>
   );
 }
