@@ -107,8 +107,8 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
           </div>
         </div>
         <p className="translation">
-          {prefs.lang === 'gr' ? 'Greek text behind the Berean Standard Bible' : 'Berean Standard Bible'} · <a href={aboutUrl('bsb')}>Why this translation?</a>
-          <br />Passage divisions after Burton H. Throckmorton Jr., <i>Gospel Parallels</i> (Thomas Nelson, 1992) · <a href={aboutUrl('parallels')}>How it works</a>
+          {prefs.lang !== 'gr' && <>Berean Standard Bible · <a href={aboutUrl('bsb')}>Why this translation?</a><br /></>}
+          Passage divisions after Burton H. Throckmorton Jr., <i>Gospel Parallels</i> (Thomas Nelson, 1992) · <a href={aboutUrl('parallels')}>How it works</a>
         </p>
         <Summary result={result} writer={writer} sources={sources} allSources={allSources} meta={meta} order={order} />
       </header>

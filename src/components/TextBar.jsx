@@ -20,11 +20,13 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
   if (folded) {
     return (
       <>
-        <button type="button" className="bar-fold text-fold" onClick={onUnfold} aria-expanded="false" aria-label="Show the book, chapter and search controls">
-          <span><span className="bf-k">Book</span> {book.name}</span>
-          <span><span className="bf-k">Chapter</span> {route.chapter ?? 1}</span>
-          <svg className="bf-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
+        <div className="bar-fold text-fold">
+          <button type="button" onClick={() => onUnfold(`${idPrefix}book`)} aria-label={`Book: ${book.name}. Change it`}><span className="bf-k">Book</span> {book.name}</button>
+          <button type="button" onClick={() => onUnfold(`${idPrefix}chapter`)} aria-label={`Chapter ${route.chapter ?? 1}. Change it`}><span className="bf-k">Chapter</span> {route.chapter ?? 1}</button>
+          <button type="button" className="bf-more" onClick={() => onUnfold()} aria-expanded="false" aria-label="Show the book, chapter and search controls">
+            <svg className="bf-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+        </div>
         {how && <HowLink on={route.about} />}
         {how && <BsbLink className="bar-bsb" />}
       </>

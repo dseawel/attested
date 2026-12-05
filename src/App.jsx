@@ -3,6 +3,7 @@ import TopBar from './components/TopBar.jsx';
 import FloatHow from './components/FloatHow.jsx';
 import TextBar from './components/TextBar.jsx';
 import Books from './components/Books.jsx';
+import WriterProfile from './components/WriterProfile.jsx';
 import { neighbor } from './data/order.js';
 import ParallelsBar from './components/ParallelsBar.jsx';
 import Parallels from './components/Parallels.jsx';
@@ -52,6 +53,17 @@ export default function App() {
   const [barOpen, setBarOpen] = useState(false);
   useEffect(() => { if (!barScrolled) setBarOpen(false); }, [barScrolled]);
   const barFolded = wide && barScrolled && !barOpen;
+  // Clicking a value in the folded bar unfolds it and opens that control (its menu or picker).
+  const [openTarget, setOpenTarget] = useState(null);
+  const unfold = useCallback((target) => { setBarOpen(true); setOpenTarget(target ?? null); }, []);
+  useEffect(() => {
+    if (barFolded || !openTarget) return;
+    const el = document.getElementById(openTarget);
+    setOpenTarget(null);
+    if (!el) return;
+    el.focus();
+    try { el.showPicker?.(); } catch { /* some browsers only open menus on a direct click */ }
+  }, [barFolded, openTarget]);
   const chapter = useChapter(!isText ? null : book?.slug, chNum);
   const parIndex = useParallelIndex(route.tool === 'parallels');
   const writer = route.writer ?? prefs.pwriter ?? 'lk';
@@ -68,8 +80,26 @@ export default function App() {
   const hasAudio = isText && !!book && AUDIO.has(book.slug);
   const panelOpen = selection != null;
 
-  // A new chapter (or language) starts as a plain reading page.
+  // A new chapter starts as a plain reading page. Switching language keeps the evidence open:
+  // the selected English phrase becomes its main Greek word, and a Greek word its English phrase.
+  const seenData = useRef(data);
   useEffect(() => {
+    const sameChapter = seenData.current === data;
+    seenData.current = data;
+    if (sameChapter && data) {
+      setSelection((sel) => {
+        if (!sel || sel.omitted || sel.quote) return sel;
+        const v = data.verses[sel.vi];
+        if (!v?.chunks) return null;
+        if (prefs.lang === 'gr' && sel.ci != null) return { vi: sel.vi, gi: v.chunks[sel.ci]?.m ?? 0 };
+        if (prefs.lang !== 'gr' && sel.gi != null) {
+          const ci = v.chunks.findIndex((c) => c.m === sel.gi || c.g?.includes(sel.gi));
+          return ci >= 0 ? { vi: sel.vi, ci } : null;
+        }
+        return sel;
+      });
+      return;
+    }
     setSelection(null);
     if (!data || !book) return;
     if (chNum > 1) prefetchChapter(book.slug, chNum - 1);
@@ -79,7 +109,7 @@ export default function App() {
   // A new chapter or passage starts at the top (verse 1), unless the link points at a verse.
   useEffect(() => {
     if (!route.from) window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [book?.slug, chNum, passageId, route.tool]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [book?.slug, chNum, passageId, route.tool, !!route.books, route.profile]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A shared link can open one word's evidence: /mark/8/34?w=12
   const opened = useRef(false);
@@ -155,10 +185,10 @@ export default function App() {
     <>
       <TopBar route={route} compact={barFolded}>
         {isText
-          ? <TextBar route={route} go={go} order={prefs.border} folded={barFolded} onUnfold={() => setBarOpen(true)} onFold={wide && barScrolled ? () => setBarOpen(false) : null} />
+          ? <TextBar route={route} go={go} order={prefs.border} folded={barFolded} onUnfold={unfold} onFold={wide && barScrolled ? () => setBarOpen(false) : null} />
           : !wide ? null
           : <ParallelsBar route={route} go={go} prefs={prefs} setPrefs={setPrefs} index={parIndex.data} writer={writer} passageId={passageId}
-            folded={barFolded} onUnfold={() => setBarOpen(true)} onFold={barScrolled ? () => setBarOpen(false) : null} />}
+            folded={barFolded} onUnfold={unfold} onFold={barScrolled ? () => setBarOpen(false) : null} />}
       </TopBar>
       {isText && <FirstVisitHint />}
       <FloatHow section={isText ? undefined : 'parallels'} />
@@ -166,6 +196,9 @@ export default function App() {
       {isText && route.books ? (
         <Books order={prefs.border} setOrder={(border) => setPrefs({ border })}
           back={book ? { href: refToUrl({ tool: 'text', book, chapter: chNum }), label: chapterLabel(book, chNum) } : null} />
+      ) : !isText && route.profile ? (
+        <WriterProfile writer={route.profile} index={parIndex.data}
+          back={passageId ? { href: refToUrl({ tool: 'parallels', passage: passageId, writer }), label: parIndex.data?.passages.find((x) => x.n === passageId)?.title ?? 'the passage' } : null} />
       ) : !isText ? (
         !wide ? <NeedsWide go={go} /> : <main className="par-wrap">
           {parIndex.error && <Failure what="the list of parallels" />}
@@ -300,9 +333,9 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
           </div>
         </div>
         {jumpOpen && <div id="jump-panel" className="jump-panel">{jump}</div>}
-        <p className="translation">
-          {prefs.lang === 'gr' ? 'Greek text behind the Berean Standard Bible' : 'Berean Standard Bible'} · <a href={aboutUrl('bsb')}>Why this translation?</a>
-        </p>
+        {prefs.lang !== 'gr' && (
+          <p className="translation">Berean Standard Bible · <a href={aboutUrl('bsb')}>Why this translation?</a></p>
+        )}
       </header>
       {prefs.lang === 'gr' && (
         <label className="tog small">

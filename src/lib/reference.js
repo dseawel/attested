@@ -66,6 +66,7 @@ const WRITER_SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 export function refToHash(ref) {
   if (ref.about) return ref.anchor ? `#${ref.anchor}` : '#about';
   if (ref.books) return '#books';
+  if (ref.profile) return `#profile-${WRITER_SLUG[ref.profile]}`;
   if (ref.tool === 'parallels') {
     let h = '#parallels';
     if (ref.passage) h += `-${ref.passage}`;
@@ -83,6 +84,9 @@ export function hashToRef(hash) {
   const h = hash.replace(/^#/, '');
   if (h === 'about' || h.startsWith('about-')) return { about: true, anchor: h };
   if (h === 'books') return { tool: 'text', books: true };
+  // A writer's profile: #profile-luke
+  const w = h.match(/^profile-(matthew|mark|luke)$/);
+  if (w) return { tool: 'parallels', profile: WRITERS[w[1]] };
   // Parallels: #parallels, #parallels-11, #parallels-11-luke (passage ids can be like 237a)
   const p = h.match(/^parallels(?:-([0-9]+[a-z]?))?(?:-(matthew|mark|luke))?$/);
   if (p) return { tool: 'parallels', passage: p[1] ?? null, writer: p[2] ? WRITERS[p[2]] : null };
@@ -93,6 +97,9 @@ export function hashToRef(hash) {
   const from = m[3] ? Number(m[3]) : null;
   return { tool: 'text', book, chapter: Number(m[2]), from, to: m[4] ? Number(m[4]) : from };
 }
+
+// A writer's profile page: /gp/profile/luke (#profile-luke without a server).
+export const profileUrl = (writer) => refToUrl({ tool: 'parallels', profile: writer });
 
 export function refLabel({ book, chapter, from, to }) {
   let s = book.chapters === 1 ? book.name : `${book.name} ${chapter}`;
@@ -112,6 +119,7 @@ export function refToPath(ref) {
     return section ? `/how-it-works#${section}` : '/how-it-works';
   }
   if (ref.books) return '/books';
+  if (ref.profile) return `/gp/profile/${WRITER_SLUG[ref.profile]}`;
   if (ref.tool === 'parallels') {
     let p = '/gp';
     if (ref.passage) p += `/${ref.passage}`;
@@ -133,6 +141,7 @@ export function pathToRef(pathname, hash = '') {
     return { about: true, anchor: section ? `about-${section}` : 'about' };
   }
   if (parts[0] === 'books') return { tool: 'text', books: true };
+  if (parts[0] === 'gp' && parts[1] === 'profile' && WRITERS[parts[2]]) return { tool: 'parallels', profile: WRITERS[parts[2]] };
   if (parts[0] === 'gp') {
     const passage = parts[1] && /^[0-9]+[a-z]?$/.test(parts[1]) ? parts[1] : null;
     const writer = WRITERS[parts[2]] ?? null;

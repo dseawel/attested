@@ -42,6 +42,7 @@ function read() {
     return { ...base, ...r };
   }
   if (r.books) return { ...last.text, from: null, to: null, ...r }; // the book list keeps your place
+  if (r.profile) return { ...last.parallels, ...r };                // so does a writer's profile
   last[r.tool] = r;
   save();
   return r;
