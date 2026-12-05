@@ -180,7 +180,8 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
       <section id="about-open">
         <h2>Free and open</h2>
         <p>
-          Attested is free to use, with no ads and no accounts, and it’s meant to stay that way. It’s an open-source project:
+          Attested is free to use, with no ads and no accounts, and it’s meant to stay that way. To see which parts people find
+          useful, it counts visits anonymously, with no cookies and no personal tracking. It’s an open-source project:
           the code is public on <a href={SOURCE_URL} target="_blank" rel="noopener">GitHub ↗</a>, so anyone can check how every
           number on this site is worked out, suggest a fix, or build on it.
         </p>
