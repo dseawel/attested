@@ -35,7 +35,7 @@ export const BOOKS = [
 export const AVAILABLE = new Set(BOOKS.map((b) => b.slug));
 
 // Books with the narrated BSB (Bob Souer) and verse timings in public/audio and public/data/audio.
-export const AUDIO = new Set(['mark']);
+export const AUDIO = new Set(BOOKS.map((b) => b.slug));
 
 // Book titles as the Greek manuscripts give them (the inscriptions printed in NA28).
 const GREEK = {

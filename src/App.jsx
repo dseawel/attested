@@ -46,7 +46,7 @@ export default function App() {
 
   // selection: { vi, ci } (English phrase) | { vi, gi } (Greek word) | { omitted: verseNumber }
   const [selection, setSelection] = useState(null);
-  // The audio reader (Mark only, for now).
+  // The audio reader (Bob Souer's BSB narration, every book).
   const [listening, setListening] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [seek, setSeek] = useState(null); // { v, n }: ask the player to start at verse v

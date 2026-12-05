@@ -68,12 +68,12 @@ Each `mark-NN.json` has `verses`. A verse is either `{ v, omitted: true, wd }` (
 
 ## Audio
 
-Mark is read by Bob Souer (public-domain BSB narration from Bible Hub). To add or refresh a book:
-put the chapter MP3s somewhere, convert each to 16 kHz mono raw audio, run `pipeline/audio_asr.py`
-on each (PocketSphinx speech recognition with word times; `pip install pocketsphinx`), then
-`python3 pipeline/audio_align.py <asr folder>`, which lines the recognized words up with the BSB text
-and writes `public/data/audio/mark-NN.json`. Re-encode the MP3s for the web with
-`ffmpeg -i in.mp3 -ac 1 -ar 24000 -b:a 48k public/audio/mark-NN.mp3`.
+Every book is read by Bob Souer (public-domain BSB narration from Bible Hub). To refresh a book:
+convert each chapter MP3 to 16 kHz mono raw audio, run `pipeline/audio_asr.py` on each (PocketSphinx
+speech recognition with word times; `pip install pocketsphinx`), then
+`python3 pipeline/audio_align.py <asr folder> <slug> '<file pattern, e.g. 40-mat-{ch:02d}.json>'`,
+which lines the recognized words up with the BSB text and writes `public/data/audio/<slug>-NN.json`.
+Re-encode the MP3s for the web with `ffmpeg -i in.mp3 -ac 1 -ar 24000 -b:a 48k public/audio/<slug>-NN.mp3`.
 
 ## Logo
 
