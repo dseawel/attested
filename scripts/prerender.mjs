@@ -202,10 +202,10 @@ const { ACCOUNTS } = await import('../src/data/accounts.js');
 const colRef = (col) => `${NAMES[col.book] ?? col.book} ${col.ranges.map(rangeLabel).join(', ')}`;
 const accountDesc = (a) => `${a.title} in ${a.cols.map(colRef).join(', ')}, side by side with no commentary. See what the accounts share and where they differ, word by word in the Greek.`;
 const STUDY = [
-  ['', 'Study the New Testament', 'The books on a timeline, threads through them, guided tours of famous variants, conflicting accounts side by side, and translation choices.'],
+  ['', 'Study the New Testament', 'The books on a timeline, threads through them, famous variants, conflicting accounts side by side, and translation choices.'],
   ['/timeline', 'The New Testament on a timeline', 'Every book of the New Testament, in the order printed in Bibles or in the order they were probably written.'],
   ['/threads', 'Threads through the New Testament', 'Follow one question through the books in the order they were written.'],
-  ['/tours', 'Guided tours of famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
+  ['/variants', 'Famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
   ['/side-by-side', 'Side by side: conflicting accounts', 'Accounts of the same event, in columns, with no commentary.'],
   ['/q', 'What about Q? The case for and against a lost Gospel source', 'Matthew and Luke share dozens of passages Mark lacks. Was there a lost source called Q, or did Luke copy Matthew? The evidence each side points to, including Mark Goodacre’s case against Q.'],
   ['/authorship', 'Who wrote Paul’s letters? Authorship evidence for the disputed letters', 'What the Greek can measure about Ephesians, Colossians, 2 Thessalonians and the Pastoral Letters, with the case for and against Paul.'],

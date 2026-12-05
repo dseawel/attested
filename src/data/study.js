@@ -1,6 +1,16 @@
 // Names for the Study tool's sections: nav labels and page titles.
-export const LABELS = { timeline: 'Timeline', threads: 'Threads', tours: 'Tours', 'side-by-side': 'Side by side', q: 'What about Q?', authorship: 'Authorship', canon: 'Canon', choices: 'Translation choices' };
+export const LABELS = { timeline: 'Timeline', threads: 'Threads', tours: 'Variants', 'side-by-side': 'Side by side', q: 'What about Q?', authorship: 'Authorship', canon: 'Canon', choices: 'Translation choices' };
 export const STUDY_TITLES = {
-  timeline: 'The New Testament on a timeline', threads: 'Threads', tours: 'Guided tours of famous variants',
+  timeline: 'The New Testament on a timeline', threads: 'Threads', tours: 'Famous variants',
   'side-by-side': 'Side by side', q: 'What about Q?', authorship: 'Who wrote Paul’s letters?', canon: 'The canon: which books, and when', choices: 'Translation choices',
 };
+
+// Study is organized by the questions people bring to the New Testament. Each question holds its sections,
+// in page order. ("Where?" joins once there's a map to put in it.)
+export const GROUPS = [
+  { id: 'who', label: 'Who wrote it?', short: 'Who', sections: ['authorship'] },
+  { id: 'when', label: 'When?', short: 'When', sections: ['timeline'] },
+  { id: 'what', label: 'What did they say?', short: 'What', sections: ['threads', 'side-by-side', 'q'] },
+  { id: 'how', label: 'How did it reach us?', short: 'How', sections: ['canon', 'tours', 'choices'] },
+];
+export const groupOf = (section) => GROUPS.find((g) => g.sections.includes(section)) ?? GROUPS[0];

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { bookBySlug } from '../data/books.js';
 import { LISTS, GROUPS, DEBATED } from '../data/canon.js';
 import { refToUrl } from '../lib/reference.js';
@@ -11,7 +11,29 @@ const MARK = {
 
 // Which early lists and Bibles included which books. Tap a cell for what the source says.
 export default function Canon() {
-  const [pick, setPick] = useState(null); // { list, row, status, note }
+  const [pick, setPick] = useState(null); // { list, row, status, note, at: the tapped button's box }
+  const pop = useRef(null);
+  const choose = (e, p) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setPick((cur) => (cur && cur.list.id === p.list.id && cur.row?.name === p.row?.name ? null : { ...p, at: r }));
+  };
+  // The popup closes on a tap elsewhere, Escape, or scrolling (it's pinned to where the mark was).
+  useEffect(() => {
+    if (!pick) return undefined;
+    const away = (e) => { if (!pop.current?.contains(e.target) && !e.target.closest?.('.cn-m, .cn-head')) setPick(null); };
+    const esc = (e) => { if (e.key === 'Escape') setPick(null); };
+    // Close once you really scroll; tapping a mark can nudge the page a few pixels.
+    const y0 = scrollY, wrap = document.querySelector('.cn-wrap'), x0 = wrap?.scrollLeft ?? 0;
+    const gone = () => { if (Math.abs(scrollY - y0) > 40 || Math.abs((wrap?.scrollLeft ?? 0) - x0) > 40) setPick(null); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    addEventListener('scroll', gone, { passive: true, capture: true });
+    addEventListener('resize', () => setPick(null), { once: true });
+    return () => {
+      document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc);
+      removeEventListener('scroll', gone, { capture: true });
+    };
+  }, [pick]);
   return (
     <>
       <h2 id="canon-h">The canon</h2>
@@ -28,8 +50,8 @@ export default function Canon() {
             <tr>
               <th className="cn-book" scope="col"><span className="sr-only">Book</span></th>
               {LISTS.map((l) => (
-                <th key={l.id} scope="col" title={l.about}>
-                  <button type="button" className="cn-head" onClick={() => setPick({ list: l, row: null, status: null, note: l.about })}>
+                <th key={l.id} scope="col">
+                  <button type="button" className="cn-head" aria-expanded={pick?.list.id === l.id && !pick?.row} onClick={(e) => choose(e, { list: l, row: null, status: null, note: l.about })}>
                     <span>{l.name}</span><small>{l.date}</small>
                   </button>
                 </th>
@@ -50,8 +72,8 @@ export default function Canon() {
                     const on = pick?.list.id === l.id && pick?.row?.name === r.name;
                     return (
                       <td key={l.id} className={`${note ? 'has-note' : ''}${on ? ' on' : ''}`}>
-                        <button type="button" className={`cn-m s-${st || 'none'}`} title={`${l.name} (${l.date}): ${r.name}, ${MARK[st][1]}${note ? `. ${note}` : ''}`}
-                          aria-label={`${l.name}, ${r.name}: ${MARK[st][1]}`} onClick={() => setPick({ list: l, row: r, status: st, note })}>
+                        <button type="button" className={`cn-m s-${st || 'none'}`} aria-expanded={on}
+                          aria-label={`${l.name}, ${r.name}: ${MARK[st][1]}`} onClick={(e) => choose(e, { list: l, row: r, status: st, note })}>
                           {MARK[st][0]}
                         </button>
                       </td>
@@ -63,13 +85,14 @@ export default function Canon() {
           ))}
         </table>
       </div>
-      <p className="cn-note" aria-live="polite">
-        {pick ? (
-          pick.row
+      {pick && (
+        <div ref={pop} className="cn-pop" role="status" aria-live="polite"
+          style={{ top: Math.min(pick.at.bottom + 8, innerHeight - 160), left: Math.max(12, Math.min(pick.at.left + pick.at.width / 2 - 150, innerWidth - 312)) }}>
+          {pick.row
             ? <><b>{pick.list.name}</b> ({pick.list.date}) on <b>{pick.row.name}</b>: {MARK[pick.status][1]}.{pick.note && <> {pick.note}</>}</>
-            : <><b>{pick.list.name}</b> ({pick.list.date}). {pick.note}</>
-        ) : 'Tap any mark or list name for details.'}
-      </p>
+            : <><b>{pick.list.name}</b> ({pick.list.date}). {pick.note}</>}
+        </div>
+      )}
 
       <h3 className="cn-h3">The books debated longest</h3>
       <div className="cn-debated">

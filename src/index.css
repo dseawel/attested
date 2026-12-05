@@ -1066,7 +1066,7 @@ i.cn-m { display: inline-grid; place-items: center; width: 22px; min-height: 22p
 .cn-m.s-P { color: var(--tool); opacity: 0.6; font-size: 12px; }
 .cn-m.s-L { color: var(--mute); }
 td .cn-m.s-Y { background: color-mix(in srgb, var(--tool) 9%, transparent); }
-.cn-note { min-height: 2.6em; font-size: 14px; margin: 10px 2px 0; color: var(--ink); line-height: 1.5; }
+.cn-pop { position: fixed; z-index: 70; width: 300px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.14); font-size: 14px; line-height: 1.5; color: var(--ink); }
 .cn-h3 { font: 600 20px/1.2 var(--serif); margin: 26px 0 10px; }
 .cn-debated { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 22px; }
 .cn-debated h4 { font: 600 15px/1.3 var(--sans); margin: 0 0 3px; }
@@ -1400,3 +1400,22 @@ main.books.profile, main.gp-sources { --bg: var(--rose); --soft: light-dark(#fff
 @media (max-width: 760px) {
   .ch-head.compact h1 .bk { padding-bottom: 0.18em; margin-bottom: -0.18em; }
 }
+
+/* ---------- Study by question: one row, each question a small label before its sections ---------- */
+.study-row { align-items: center; }
+.sr-group { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px; flex: none; }
+.sr-next { border-left: 1px solid var(--line); padding-left: 12px; margin-left: 8px; }
+/* Who / When / What / How in small green capitals, placed like the labels over the other tools' menus. */
+.sr-q { font: 600 11px/1.2 var(--sans); color: var(--tool); letter-spacing: 0.08em; text-transform: uppercase; padding-left: 14px; white-space: nowrap; }
+.sr-links { display: inline-flex; gap: 2px; }
+/* A fade at whichever edge has more to scroll to. */
+.study-row.more-r { mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+.study-row.more-l { mask-image: linear-gradient(90deg, transparent, #000 40px); }
+.study-row.more-l.more-r { mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+.study-eyebrow { margin: 0 0 4px; color: var(--tool); font: 600 12.5px/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.study-sec > .study-eyebrow { padding-top: 14px; }
+.study-pin-title small { font: 600 12.5px var(--sans); color: var(--tool); letter-spacing: 0.02em; vertical-align: 0.2em; }
+.study-pin-menu { display: grid; gap: 8px; }
+.pin-q { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.pin-q b { width: 100%; font: 600 13px var(--sans); }
+.pin-q a { font-size: 13px; padding: 6px 10px; }

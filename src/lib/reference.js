@@ -62,10 +62,12 @@ export function parseReference(input) {
 
 const WRITERS = { matthew: 'mt', mark: 'mk', luke: 'lk' };
 // The Study tool's sections, in page order.
-// In the order of the text's life: written, by whom, how the Gospels used each other, how ideas grew,
-// how scribes changed it, which books made it in, and how it reaches English.
-export const STUDY_SECTIONS = ['timeline', 'authorship', 'side-by-side', 'q', 'threads', 'tours', 'canon', 'choices'];
-const studySection = (x) => (STUDY_SECTIONS.includes(x) ? x : null);
+// Page order: the sections of each question in GROUPS (data/study.js), Who, When, What, How.
+export const STUDY_SECTIONS = ['authorship', 'timeline', 'threads', 'side-by-side', 'q', 'canon', 'tours', 'choices'];
+// A section's name in addresses, where it differs from its id: the tours of variants live at /study/variants
+// (old /study/tours links still work).
+const STUDY_SLUG = { tours: 'variants' };
+const studySection = (x) => { const id = Object.keys(STUDY_SLUG).find((k) => STUDY_SLUG[k] === x) ?? x; return STUDY_SECTIONS.includes(id) ? id : null; };
 const WRITER_SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 
 export function refToHash(ref) {
@@ -74,7 +76,7 @@ export function refToHash(ref) {
   if (ref.word) return `#word-${ref.word}`;
   if (ref.tool === 'study') {
     let h = '#study';
-    if (ref.section) h += `-${ref.section}`;
+    if (ref.section) h += `-${STUDY_SLUG[ref.section] ?? ref.section}`;
     if (ref.section === 'side-by-side' && ref.item) h += `-${ref.item}`;
     return h;
   }
@@ -147,7 +149,7 @@ export function refToPath(ref) {
   if (ref.word) return `/word/${ref.word}`;
   if (ref.tool === 'study') {
     let p = '/study';
-    if (ref.section) p += `/${ref.section}`;
+    if (ref.section) p += `/${STUDY_SLUG[ref.section] ?? ref.section}`;
     if (ref.section === 'side-by-side' && ref.item) p += `/${ref.item}`;
     return p;
   }

@@ -18,7 +18,7 @@ import { shareUrl } from '../lib/share.js';
 
 // The Study tool: the books on a timeline (in canon or written order), threads that follow one
 // question through them, guided tours of famous variants, conflicting accounts side by side, and
-// translation choices. `section` (and `item`, an account) come from the address: /study/tours.
+// translation choices. `section` (and `item`, an account) come from the address: /study/variants.
 // With `back` ({ href, label }), it's the timeline alone, opened from the reading header's order
 // control: the heading stays pinned, and its × returns to your chapter.
 export default function Books({ order: readingOrder, setOrder: setReadingOrder, onTour, section, item, lang, back }) {
@@ -44,13 +44,21 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
     <div className={only ? 'books-sheet' : undefined}>
     <main className={`books${only ? '' : ' study'}`}>
       {!only && <StudyPin section={section} order={order} setOrder={setOrder} />}
+      {!only && <h1 className="sr-only">Study the New Testament</h1>}
+      {!only && (
+        <section id="study-authorship" className="threads study-sec" aria-labelledby="authorship-h">
+        <p className="study-eyebrow">Who wrote it?</p>
+        <Authorship />
+        </section>
+      )}
       <section id="study-timeline" className="study-sec" aria-labelledby="timeline-h">
       {/* The order switch stays pinned only while the book list is on screen. */}
       <div className="books-order">
       {/* In Study the section is "Timeline", with the book list and the five-centuries chart as its two parts,
           and the order switch beside the part it reorders. Opened from the New Testament's order control,
           it's just the book list, under "The New Testament". */}
-      {!only && <h1 id="timeline-h" className="study-h1">Timeline</h1>}
+      {!only && <p className="study-eyebrow">When?</p>}
+      {!only && <h2 id="timeline-h" className="study-h1">Timeline</h2>}
       <header className={`books-head${only && stuck ? ' stuck' : ''}${only ? '' : ' books-subhead'}`}>
         {only ? <h1 id="timeline-h">The New Testament</h1> : <h3 className="cn-h3">The books of the New Testament</h3>}
         <div className="books-actions">
@@ -83,8 +91,11 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       )}
       </section>
       {!only && <>
-      <section id="study-authorship" className="threads study-sec" aria-labelledby="authorship-h">
-        <Authorship />
+      <section id="study-threads" className="threads study-sec" aria-labelledby="threads-h">
+        <p className="study-eyebrow">What did they say?</p>
+        <h2 id="threads-h">Threads</h2>
+        <p className="books-sub">Follow one question through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
+        {THREADS.map((t) => <Thread key={t.id} thread={t} />)}
       </section>
       <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
         <SideBySide item={item} lang={lang} />
@@ -92,24 +103,23 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       <section id="study-q" className="threads study-sec" aria-labelledby="q-h">
         <QSource />
       </section>
-      <section id="study-threads" className="threads study-sec" aria-labelledby="threads-h">
-        <h2 id="threads-h">Threads</h2>
-        <p className="books-sub">Follow one question through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
-        {THREADS.map((t) => <Thread key={t.id} thread={t} />)}
+      <section id="study-canon" className="threads study-sec" aria-labelledby="canon-h">
+        <p className="study-eyebrow">How did it reach us?</p>
+        <Canon />
       </section>
       {onTour && (
         <section id="study-tours" className="threads study-sec" aria-labelledby="tours-h">
-          <h2 id="tours-h">Guided tours of famous variants</h2>
-          <p className="books-sub">Walk through the places where the manuscripts famously disagree. Each stop opens the verse with the evidence showing.</p>
+          <h2 id="tours-h">Famous variants</h2>
+          <p className="books-sub">Places where the manuscripts famously disagree, in sets you can step through one verse at a time, with the evidence showing.</p>
           {TOURS.map((t) => (
             <article key={t.id} className="thread tour">
               <div className="tour-head">
                 <h3>{t.title}</h3>
                 <ShareButton
-                  label={`Share the tour: ${t.title}`}
-                  get={() => ({ title: `${t.title}: a guided tour · Attested`, text: `A guided tour of the manuscripts, “${t.title}”. ${t.blurb}`, url: shareUrl({ tool: 'study', section: 'tours' }) })}
+                  label={`Share: ${t.title}`}
+                  get={() => ({ title: `${t.title}: famous variants · Attested`, text: `Famous variants in the manuscripts, “${t.title}”. ${t.blurb}`, url: shareUrl({ tool: 'study', section: 'tours' }) })}
                 />
-                <button type="button" className="btn tour-start" onClick={() => onTour(t.id, 0)}>Start the tour →</button>
+                <button type="button" className="btn tour-start" onClick={() => onTour(t.id, 0)}>Step through →</button>
               </div>
               <p>{t.blurb}</p>
               <ol className="tour-stops">
@@ -129,9 +139,6 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
           ))}
         </section>
       )}
-      <section id="study-canon" className="threads study-sec" aria-labelledby="canon-h">
-        <Canon />
-      </section>
       <section id="study-choices" className="threads study-sec" aria-labelledby="choices-h">
         <h2 id="choices-h">Translation choices</h2>
         <p className="books-sub">Words where turning the Greek into English takes a judgment call that shapes belief or practice. In the text they’re marked <span className="tc-inline">◆</span>; select one to see the choice.</p>
