@@ -99,6 +99,11 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
         <p className="study-eyebrow">What did they say?</p>
         <h2 id="threads-h">Themes</h2>
         <p className="books-sub">Follow one theme through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
+        <nav className="aw-jump" aria-label="Themes">
+          {THREADS.map((t) => (
+            <a key={t.id} href={`#theme-${t.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`theme-${t.id}`)?.scrollIntoView({ behavior: 'smooth' }); }}>{t.short ?? t.title}</a>
+          ))}
+        </nav>
         {THREADS.map((t) => <Thread key={t.id} thread={t} />)}
       </section>
       <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
@@ -232,11 +237,11 @@ function Thread({ thread }) {
     .map((s) => ({ ...s, book: BOOKS.find((b) => b.slug === s.slug), date: bookDate(s.slug) }))
     .sort((a, b) => a.date.mid - b.date.mid);
   return (
-    <article className="thread">
+    <article className="thread" id={`theme-${thread.id}`}>
       <div className="thread-head">
         <h3>{thread.title}</h3>
         <ShareButton
-          label={`Share the thread: ${thread.title}`}
+          label={`Share the theme: ${thread.title}`}
           get={() => ({ title: `${thread.title} · Attested`, text: `${thread.title} Follow the theme through the New Testament, in the order the books were written:`, url: shareUrl({ tool: 'study', section: 'threads' }) })}
         />
       </div>

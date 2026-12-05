@@ -1581,3 +1581,4 @@ button.pk[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
 .pk.off { opacity: 0.4; }
 .mp-route.off { opacity: 0.08; }
 .maps-frame.paul .mp-pin.minor { z-index: 0; }
+.thread[id^='theme-'] { scroll-margin-top: calc(var(--top, 0px) + 72px); }
