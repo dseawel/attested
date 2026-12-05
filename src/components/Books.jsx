@@ -83,6 +83,15 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       )}
       </section>
       {!only && <>
+      <section id="study-authorship" className="threads study-sec" aria-labelledby="authorship-h">
+        <Authorship />
+      </section>
+      <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
+        <SideBySide item={item} lang={lang} />
+      </section>
+      <section id="study-q" className="threads study-sec" aria-labelledby="q-h">
+        <QSource />
+      </section>
       <section id="study-threads" className="threads study-sec" aria-labelledby="threads-h">
         <h2 id="threads-h">Threads</h2>
         <p className="books-sub">Follow one question through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
@@ -120,15 +129,6 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
           ))}
         </section>
       )}
-      <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
-        <SideBySide item={item} lang={lang} />
-      </section>
-      <section id="study-q" className="threads study-sec" aria-labelledby="q-h">
-        <QSource />
-      </section>
-      <section id="study-authorship" className="threads study-sec" aria-labelledby="authorship-h">
-        <Authorship />
-      </section>
       <section id="study-canon" className="threads study-sec" aria-labelledby="canon-h">
         <Canon />
       </section>
