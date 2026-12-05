@@ -676,7 +676,9 @@ a { color: var(--sel); }
 
 /* ---------- all books: canon or written order ---------- */
 .books-link { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 14.5px; white-space: nowrap; }
-.books-link:hover, .books-link.on { border-color: var(--tool); color: var(--tool); }
+.books-link:hover { border-color: var(--tool); color: var(--tool); }
+.books-link.on { background: var(--tool); border-color: var(--tool); color: light-dark(#ffffff, #0f1114); }
+.books-link.on:hover { filter: brightness(1.08); color: light-dark(#ffffff, #0f1114); }
 @media (min-width: 601px) { .nav .books-link { margin-left: auto; } }
 @media (max-width: 600px) {
   .books-link { padding: 0 10px; flex: none; }

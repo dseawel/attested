@@ -13,14 +13,10 @@ export default function Books({ order, setOrder }) {
     <main className="books">
       <header className="books-head">
         <h1>The New Testament</h1>
-        <label className="sort-by">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h11M4 12h8M4 18h5M18 5v14m0 0-3-3m3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          <span>Order by</span>
-          <select value={order} onChange={(e) => setOrder(e.target.value)}>
-            <option value="canon">Bible order</option>
-            <option value="written">Date written</option>
-          </select>
-        </label>
+        <div className="seg" role="group" aria-label="Book order">
+          <button type="button" aria-pressed={!written} onClick={() => setOrder('canon')}>Canonical order</button>
+          <button type="button" aria-pressed={written} onClick={() => setOrder('written')}>Written order</button>
+        </div>
       </header>
       <p className="books-sub">
         {written
