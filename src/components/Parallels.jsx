@@ -22,6 +22,11 @@ import { pronounce } from '../lib/pronounce.js';
 
 // One parallel passage, seen from the desk of the Gospel writer you choose:
 // your sources on the left, your Gospel on the right, with the words you took highlighted.
+// The ← → buttons under the columns open the next passage at its columns, not at the top of the page,
+// so the books stay in view as you step through. App's scroll-to-top asks here first.
+let toBooks = false;
+export const takeToBooks = () => { const t = toBooks; toBooks = false; return t; };
+
 export default function Parallels({ index, passageId, writer, prefs, setPrefs, go }) {
   const meta = index.passages.find((p) => p.n === passageId);
   const { data: passage, error } = usePassage(meta);
@@ -164,8 +169,8 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
       </div>
       </div>
         <nav className="ch-nav" aria-label="Passages">
-          {prev ? <button type="button" onClick={() => go({ tool: 'parallels', passage: prev.n, writer })}>← {prev.title}</button> : <span />}
-          {next ? <button type="button" onClick={() => go({ tool: 'parallels', passage: next.n, writer })}>{next.title} →</button> : <span />}
+          {prev ? <button type="button" onClick={() => { toBooks = true; go({ tool: 'parallels', passage: prev.n, writer }); }}>← {prev.title}</button> : <span />}
+          {next ? <button type="button" onClick={() => { toBooks = true; go({ tool: 'parallels', passage: next.n, writer }); }}>{next.title} →</button> : <span />}
         </nav>
       </Pager>
 

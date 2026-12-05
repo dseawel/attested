@@ -19,7 +19,7 @@ import WordStudy from './components/WordStudy.jsx';
 import { tourById } from './data/tours.js';
 import { neighbor } from './data/order.js';
 import ParallelsBar from './components/ParallelsBar.jsx';
-import Parallels from './components/Parallels.jsx';
+import Parallels, { takeToBooks } from './components/Parallels.jsx';
 import Reader from './components/Reader.jsx';
 import Pager from './components/Pager.jsx';
 import HeadMark from './components/HeadMark.jsx';
@@ -170,6 +170,25 @@ export default function App() {
 
   // A new chapter or passage starts at the top (verse 1), unless the link points at a verse.
   useEffect(() => {
+    if (route.tool === 'parallels' && passageId && takeToBooks()) {
+      // From the buttons under the columns: land on the new passage's columns, just under the pinned headers.
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const el = [...document.querySelectorAll('.par-tabs, .desk')].find((e) => e.offsetParent);
+        const head = document.querySelector('.par-head');
+        if (!el) return;
+        const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 0;
+        window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - top - 72), behavior: 'instant' });
+        // The passage header shrinks once scrolled; then line the columns up right under it.
+        setTimeout(() => {
+          // (On short screens the passage header isn't pinned; then just clear the top bar.)
+          const hb = head ? head.getBoundingClientRect().bottom : 0;
+          const under = hb > 0 ? hb : top;
+          window.scrollBy({ top: el.getBoundingClientRect().top - under - 10, behavior: 'instant' });
+        }, 260);
+      }));
+      return;
+    }
     if (!route.from && route.tool !== 'study') window.scrollTo({ top: 0, behavior: 'instant' }); // Study scrolls to its own sections
   }, [book?.slug, chNum, passageId, route.tool, !!route.books, route.word, route.profile, route.q, route.first]); // eslint-disable-line react-hooks/exhaustive-deps
 
