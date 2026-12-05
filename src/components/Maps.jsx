@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BOX, LAND, NILE } from '../data/basemap.js';
 import { WRITTEN, FOUND, KEPT } from '../data/places.js';
 import { bookBySlug } from '../data/books.js';
@@ -35,6 +35,25 @@ export default function Maps() {
     : found;
   const cur = places.find((p) => p.id === pick);
   const switchTo = (l) => { setLayer(l); setPick(null); };
+  // The popup sits at the tapped place, kept inside the map, above the dot when it's low on the map.
+  const frame = useRef(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return undefined;
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!pick) return undefined;
+    const away = (e) => { if (!e.target.closest?.('.mp-pop, .mp-pin')) setPick(null); };
+    const esc = (e) => { if (e.key === 'Escape') setPick(null); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [pick]);
+  const at = (p) => { const [x, y] = xy(p.lon, p.lat); const v = VIEW[layer]; return [(x - v[0]) / v[2], (y - v[1]) / v[3]]; };
 
   return (
     <>
@@ -52,7 +71,7 @@ export default function Maps() {
         </div>
         <span className="maps-key"><i className="mk-dot sure" /> stated in the text{layer === 'found' ? ' or documented' : ''} <i className="mk-dot" /> tradition or best guess</span>
       </div>
-      <div className={`maps-frame ${layer}`}>
+      <div className={`maps-frame ${layer}`} ref={frame}>
         <svg viewBox={VIEW[layer].join(' ')} role="img" aria-label={layer === 'written' ? 'Map of the eastern Mediterranean' : 'Map of Egypt and Sinai'}>
           <rect width={BOX.width} height={BOX.height} className="mp-sea" />
           <path d={LAND} className="mp-land" />
@@ -71,53 +90,63 @@ export default function Maps() {
             </>}
         </svg>
         {places.map((p) => {
-          const [x, y] = xy(p.lon, p.lat);
+          const [fx, fy] = at(p);
           const on = pick === p.id;
           return (
             <button key={p.id} type="button" className={`mp-pin${p.sure ? ' sure' : ''}${p.minor ? ' minor' : ''}${on ? ' on' : ''} lbl-${p.label ?? 'none'}`}
-              style={{ left: `${(100 * (x - VIEW[layer][0])) / VIEW[layer][2]}%`, top: `${(100 * (y - VIEW[layer][1])) / VIEW[layer][3]}%` }}
+              style={{ left: `${100 * fx}%`, top: `${100 * fy}%` }}
               aria-pressed={on} aria-label={p.name} onClick={() => setPick(on ? null : p.id)}>
               <i aria-hidden="true" />
               {(!p.minor || on) && <span>{p.short ?? p.name}</span>}
             </button>
           );
         })}
-      </div>
-      <div className="maps-info" aria-live="polite">
-        {!cur && <p className="maps-hint">Tap a place to see what happened there{layer === 'found' ? ' and which copies came from it' : ''}.</p>}
-        {cur && layer === 'written' && (
-          <>
-            <h3>{cur.name}</h3>
-            <ul>
-              {cur.items.map((it) => (
-                <li key={it.text} className={it.sure ? 'sure' : undefined}>
-                  <i className={`mk-dot${it.sure ? ' sure' : ''}`} aria-label={it.sure ? 'Stated in the text' : 'Tradition or best guess'} />
-                  <span>{it.text} <Ref r={it.ref} /></span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        {cur && layer === 'found' && (
-          <>
-            <h3>{cur.name}{!cur.sure && <small> · by the most accepted account</small>}</h3>
-            <p>{cur.text}</p>
-            {cur.wits.length > 0 && (
+        {cur && (() => {
+          const [fx, fy] = at(cur);
+          const w = Math.min(320, size.w - 16);
+          const left = Math.max(8, Math.min(fx * size.w - w / 2, size.w - w - 8));
+          const below = fy < 0.55;
+          const style = below ? { left, width: w, top: fy * size.h + 18 } : { left, width: w, bottom: (1 - fy) * size.h + 18 };
+          return (
+            <div className={`mp-pop${below ? '' : ' up'}`} style={style} role="dialog" aria-label={cur.name}>
+              <button type="button" className="close mp-pop-x" aria-label="Close" onClick={() => setPick(null)}>×</button>
+            {cur && layer === 'written' && (
               <>
-                <p className="maps-count">{cur.wits.length === 1 ? 'One manuscript' : `${cur.wits.length} manuscripts`} in Attested {cur.wits.length === 1 ? 'comes' : 'come'} from here:</p>
-                <ul className="maps-wits">
-                  {cur.wits.map((w) => (
-                    <li key={w.id}>
-                      {w.link ? <a href={w.link} target="_blank" rel="noopener">{w.sig}</a> : <b>{w.sig}</b>}
-                      <span>{w.date}</span>
+                <h3>{cur.name}</h3>
+                <ul>
+                  {cur.items.map((it) => (
+                    <li key={it.text} className={it.sure ? 'sure' : undefined}>
+                      <i className={`mk-dot${it.sure ? ' sure' : ''}`} aria-label={it.sure ? 'Stated in the text' : 'Tradition or best guess'} />
+                      <span>{it.text} <Ref r={it.ref} /></span>
                     </li>
                   ))}
                 </ul>
               </>
             )}
-          </>
-        )}
+            {cur && layer === 'found' && (
+              <>
+                <h3>{cur.name}{!cur.sure && <small> · by the most accepted account</small>}</h3>
+                <p>{cur.text}</p>
+                {cur.wits.length > 0 && (
+                  <>
+                    <p className="maps-count">{cur.wits.length === 1 ? 'One manuscript' : `${cur.wits.length} manuscripts`} in Attested {cur.wits.length === 1 ? 'comes' : 'come'} from here:</p>
+                    <ul className="maps-wits">
+                      {cur.wits.map((w) => (
+                        <li key={w.id}>
+                          {w.link ? <a href={w.link} target="_blank" rel="noopener">{w.sig}</a> : <b>{w.sig}</b>}
+                          <span>{w.date}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </>
+            )}
+            </div>
+          );
+        })()}
       </div>
+      <p className="maps-hint">Tap a place to see what happened there{layer === 'found' ? ' and which copies came from it' : ''}.</p>
       {layer === 'found' && (
         <>
           <p className="books-sub maps-note">Most other early papyri were bought from dealers in Egypt, so exactly where they were found is unknown.</p>
