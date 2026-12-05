@@ -6,7 +6,7 @@ const DEFAULT = { tool: 'text', book: bookBySlug('mark'), chapter: 1, from: null
 
 // The URL is the single source of truth for "where am I" (see lib/reference.js for its forms).
 // We also remember the last place in each tool, so the tabs return you there.
-const last = { text: DEFAULT, parallels: { tool: 'parallels', passage: null, writer: null } };
+const last = { text: DEFAULT, parallels: { tool: 'parallels', passage: null, writer: null }, study: { tool: 'study', section: null, item: null } };
 
 // ...and keep them between visits, so the Text tab still opens on your chapter after a reload.
 const SAVED = 'attested:last';
@@ -41,8 +41,8 @@ function read() {
     const base = r.anchor?.startsWith('about-parallels') ? last.parallels : { ...last.text, from: null, to: null };
     return { ...base, ...r };
   }
-  if (r.books) return { ...last.text, from: null, to: null, ...r }; // the book list keeps your place
   if (r.profile) return { ...last.parallels, ...r };                // so does a writer's profile
+  if (r.books) return { ...last.text, from: null, to: null, ...r }; // the timeline keeps your place
   last[r.tool] = r;
   save();
   return r;
@@ -78,7 +78,7 @@ if (PATH_MODE) {
   });
 }
 function locationLike(url) {
-  return /^\/(how-it-works|gp|books)(\/|$)|^\/[a-z0-9-]+\/\d+/.test(url.pathname);
+  return /^\/(how-it-works|gp|books|study)(\/|$)|^\/[a-z0-9-]+\/\d+/.test(url.pathname);
 }
 
 export function useHashRoute() {

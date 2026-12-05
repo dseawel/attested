@@ -5,19 +5,37 @@ import { THREADS } from '../data/threads.js';
 import { TOURS } from '../data/tours.js';
 import { CHOICES, exampleOf } from '../data/choices.js';
 import { refLabel, refToUrl } from '../lib/reference.js';
+import { useEffect, useState } from 'react';
 import { useScrolledPast } from '../hooks/useScrolledPast.js';
+import SideBySide from './SideBySide.jsx';
 
-// Every book of the New Testament, in canon order or in the order they were probably written,
-// with threads that follow one question through the books in written order.
-// `back`: { href, label } of the chapter you came from; the × returns there without changing anything.
-export default function Books({ order, setOrder, back, onTour }) {
+// The Study tool: the books on a timeline (in canon or written order), threads that follow one
+// question through them, guided tours of famous variants, conflicting accounts side by side, and
+// translation choices. `section` (and `item`, an account) come from the address: /study/tours.
+// With `back` ({ href, label }), it's the timeline alone, opened from the reading header's order
+// control: the heading stays pinned, and its × returns to your chapter.
+export default function Books({ order: readingOrder, setOrder: setReadingOrder, onTour, section, item, lang, back }) {
+  const only = !!back;
+  // In Study the switch only changes how the timeline is shown; under the New Testament header it
+  // sets the reading order (the book menu and the chapter arrows).
+  const [shown, setShown] = useState(readingOrder);
+  const order = only ? readingOrder : shown;
+  const setOrder = only ? setReadingOrder : setShown;
   const written = order === 'written';
-  // The heading stays pinned under the top bar; once the page scrolls it gets a dividing line.
   const stuck = useScrolledPast(40);
+  // Opening a section scrolls to it; an account opens in place of the list.
+  useEffect(() => {
+    if (only) return undefined;
+    if (!section) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    // A moment later, once the pinned header has published its height (--top) for scroll-margin.
+    const t = setTimeout(() => document.getElementById(`study-${section}`)?.scrollIntoView({ block: 'start', behavior: 'instant' }), 60);
+    return () => clearTimeout(t);
+  }, [section, item, only]);
   return (
-    <main className="books">
-      <header className={`books-head${stuck ? ' stuck' : ''}`}>
-        <h1>The New Testament</h1>
+    <main className={`books${only ? '' : ' study'}`}>
+      <section id="study-timeline" className="study-sec" aria-labelledby="timeline-h">
+      <header className={`books-head${only && stuck ? ' stuck' : ''}`}>
+        <h1 id="timeline-h">The New Testament</h1>
         <div className="books-actions">
           <div className="seg" role="group" aria-label="Book order">
             <button type="button" aria-pressed={!written} onClick={() => setOrder('canon')}>Canonical order</button>
@@ -30,7 +48,7 @@ export default function Books({ order, setOrder, back, onTour }) {
         {written
           ? 'Arranged by when each book was probably written. Paul’s letters are the oldest writings here, about twenty years before the first Gospel.'
           : 'In the order printed in Bibles, which groups the books by kind rather than by date.'}
-        {' '}Your choice also sets the book menu and the next and previous chapter arrows.
+        {only && ' Your choice also sets the book menu and the next and previous chapter arrows.'}
       </p>
       <Key />
       {written ? <WrittenOrder /> : <CanonOrder />}
@@ -38,13 +56,15 @@ export default function Books({ order, setOrder, back, onTour }) {
         Dates are estimates from <a href={DATES_SOURCE.url} target="_blank" rel="noopener">Bart Ehrman’s synopsis of each book ↗</a>.
         Scholars’ dates vary, sometimes by decades, and several authors are disputed.
       </p>
-      <section className="threads" aria-labelledby="threads-h">
+      </section>
+      {!only && <>
+      <section id="study-threads" className="threads study-sec" aria-labelledby="threads-h">
         <h2 id="threads-h">Threads</h2>
         <p className="books-sub">Follow one question through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
         {THREADS.map((t) => <Thread key={t.id} thread={t} />)}
       </section>
       {onTour && (
-        <section className="threads" aria-labelledby="tours-h">
+        <section id="study-tours" className="threads study-sec" aria-labelledby="tours-h">
           <h2 id="tours-h">Guided tours of famous variants</h2>
           <p className="books-sub">Walk through the places where the manuscripts famously disagree. Each stop opens the verse with the evidence showing.</p>
           {TOURS.map((t) => (
@@ -71,7 +91,10 @@ export default function Books({ order, setOrder, back, onTour }) {
           ))}
         </section>
       )}
-      <section className="threads" aria-labelledby="choices-h">
+      <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
+        <SideBySide item={item} lang={lang} />
+      </section>
+      <section id="study-choices" className="threads study-sec" aria-labelledby="choices-h">
         <h2 id="choices-h">Translation choices</h2>
         <p className="books-sub">Words where turning the Greek into English takes a judgment call that shapes belief or practice. In the text they’re marked <span className="tc-inline">◆</span>; select one to see the choice.</p>
         <ul className="choices">
@@ -90,6 +113,7 @@ export default function Books({ order, setOrder, back, onTour }) {
           })}
         </ul>
       </section>
+      </>}
     </main>
   );
 }

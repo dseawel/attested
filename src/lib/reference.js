@@ -61,11 +61,20 @@ export function parseReference(input) {
 }
 
 const WRITERS = { matthew: 'mt', mark: 'mk', luke: 'lk' };
+// The Study tool's sections, in page order.
+export const STUDY_SECTIONS = ['timeline', 'threads', 'tours', 'side-by-side', 'choices'];
+const studySection = (x) => (STUDY_SECTIONS.includes(x) ? x : null);
 const WRITER_SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 
 export function refToHash(ref) {
   if (ref.about) return ref.anchor ? `#${ref.anchor}` : '#about';
   if (ref.books) return '#books';
+  if (ref.tool === 'study') {
+    let h = '#study';
+    if (ref.section) h += `-${ref.section}`;
+    if (ref.section === 'side-by-side' && ref.item) h += `-${ref.item}`;
+    return h;
+  }
   if (ref.profile) return `#profile-${WRITER_SLUG[ref.profile]}`;
   if (ref.tool === 'parallels') {
     let h = '#parallels';
@@ -83,7 +92,10 @@ export function refToHash(ref) {
 export function hashToRef(hash) {
   const h = hash.replace(/^#/, '');
   if (h === 'about' || h.startsWith('about-')) return { about: true, anchor: h };
+  // Study: #study, #study-tours, #study-side-by-side-judas (and the old #books, the timeline)
   if (h === 'books') return { tool: 'text', books: true };
+  const st = h.match(/^study(?:-(side-by-side)(?:-([a-z0-9-]+))?|-([a-z-]+))?$/);
+  if (st) return { tool: 'study', section: st[1] ?? studySection(st[3]), item: st[2] ?? null };
   // A writer's profile: #profile-luke
   const w = h.match(/^profile-(matthew|mark|luke)$/);
   if (w) return { tool: 'parallels', profile: WRITERS[w[1]] };
@@ -119,6 +131,12 @@ export function refToPath(ref) {
     return section ? `/how-it-works#${section}` : '/how-it-works';
   }
   if (ref.books) return '/books';
+  if (ref.tool === 'study') {
+    let p = '/study';
+    if (ref.section) p += `/${ref.section}`;
+    if (ref.section === 'side-by-side' && ref.item) p += `/${ref.item}`;
+    return p;
+  }
   if (ref.profile) return `/gp/profile/${WRITER_SLUG[ref.profile]}`;
   if (ref.tool === 'parallels') {
     let p = '/gp';
@@ -141,6 +159,7 @@ export function pathToRef(pathname, hash = '') {
     return { about: true, anchor: section ? `about-${section}` : 'about' };
   }
   if (parts[0] === 'books') return { tool: 'text', books: true };
+  if (parts[0] === 'study') return { tool: 'study', section: studySection(parts[1]), item: parts[1] === 'side-by-side' ? parts[2] ?? null : null };
   if (parts[0] === 'gp' && parts[1] === 'profile' && WRITERS[parts[2]]) return { tool: 'parallels', profile: WRITERS[parts[2]] };
   if (parts[0] === 'gp') {
     const passage = parts[1] && /^[0-9]+[a-z]?$/.test(parts[1]) ? parts[1] : null;
@@ -165,4 +184,6 @@ export function locationToRef() {
   if (!PATH_MODE) return hashToRef(location.hash);
   return pathToRef(location.pathname, location.hash);
 }
+// The timeline on its own, under the New Testament header (from the order control).
 export const booksUrl = () => refToUrl({ tool: 'text', books: true });
+export const studyUrl = (section = null, item = null) => refToUrl({ tool: 'study', section, item });

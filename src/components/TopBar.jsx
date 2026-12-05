@@ -7,6 +7,7 @@ import { refToUrl } from '../lib/reference.js';
 const TOOLS = [
   { id: 'text', label: 'New Testament', short: 'NT' },
   { id: 'parallels', label: 'Gospel Parallels', short: 'Parallels' },
+  { id: 'study', label: 'Study' },
 ];
 
 // Global bar: the brand on the left, pill tool tabs on the right, over a full-width
@@ -31,6 +32,7 @@ export default function TopBar({ route, compact = false, children }) {
   useEffect(() => { document.documentElement.dataset.tool = tool; }, [tool]);
   const href = (id) => (id === 'text'
     ? refToUrl({ ...lastPlace('text'), from: null, to: null })
+    : id === 'study' ? refToUrl({ tool: 'study', section: null })
     : refToUrl(lastPlace('parallels')));
   return (
     <header className={`topbar${compact ? ' folded' : ''}`} data-tool={tool} ref={ref}>

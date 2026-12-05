@@ -3,6 +3,9 @@ import TopBar from './components/TopBar.jsx';
 import FloatHow from './components/FloatHow.jsx';
 import TextBar from './components/TextBar.jsx';
 import Books from './components/Books.jsx';
+import StudyNav from './components/StudyNav.jsx';
+import { STUDY_TITLES } from './data/study.js';
+import { accountById } from './data/accounts.js';
 import WriterProfile from './components/WriterProfile.jsx';
 import TourCard from './components/TourCard.jsx';
 import { tourById } from './data/tours.js';
@@ -42,7 +45,9 @@ export default function App() {
     const slug = route.tool === 'parallels' ? 'mark' : (book?.slug ?? 'mark');
     return { ...allWitnesses, data: { ...allWitnesses.data, witnesses: allWitnesses.data.witnesses.filter((w) => !w.books || w.books.includes(slug)) } };
   }, [allWitnesses, book?.slug, route.tool]);
-  const isText = route.tool !== 'parallels';
+  const isText = route.tool === 'text' || (!route.tool && !!route.book);
+  const isStudy = route.tool === 'study';
+  const isPar = route.tool === 'parallels';
   // Gospel Parallels lays two or three Gospels side by side, so it needs a wide screen:
   // a tablet, a computer, or a large phone turned sideways.
   setPronunciation(prefs.pron); // tooltips and the evidence panel spell Greek out this way
@@ -54,7 +59,7 @@ export default function App() {
   const barScrolled = isText ? scrolledText : scrolledPar;
   const [barOpen, setBarOpen] = useState(false);
   useEffect(() => { if (!barScrolled) setBarOpen(false); }, [barScrolled]);
-  const barFolded = wide && barScrolled && !barOpen;
+  const barFolded = wide && barScrolled && !barOpen && !isStudy;
   // Clicking a value in the folded bar unfolds it and opens that control (its menu or picker).
   const [openTarget, setOpenTarget] = useState(null);
   const unfold = useCallback((target) => { setBarOpen(true); setOpenTarget(target ?? null); }, []);
@@ -136,7 +141,7 @@ export default function App() {
 
   // A new chapter or passage starts at the top (verse 1), unless the link points at a verse.
   useEffect(() => {
-    if (!route.from) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!route.from && route.tool !== 'study') window.scrollTo({ top: 0, behavior: 'instant' }); // Study scrolls to its own sections
   }, [book?.slug, chNum, passageId, route.tool, !!route.books, route.profile]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A shared link can open one word's evidence: /mark/8/34?w=12
@@ -202,6 +207,7 @@ export default function App() {
 
   const title = route.about ? 'How it works · Attested'
     : route.books ? 'The New Testament, in canon or written order · Attested'
+    : isStudy ? `${route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side` : STUDY_TITLES[route.section] ?? 'Study'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
     : `${parIndex.data?.passages.find((p) => p.n === passageId)?.title ?? 'Gospel Parallels'} · Gospel Parallels · Attested`;
   const closeAbout = useCallback(() => closeExplainer(route.tool ?? 'text'), [route.tool]);
@@ -212,22 +218,26 @@ export default function App() {
   return (
     <>
       <TopBar route={route} compact={barFolded}>
-        {isText
+        {isStudy ? <StudyNav section={route.section} />
+          : isText
           ? <TextBar route={route} go={go} order={prefs.border} folded={barFolded} onUnfold={unfold} onFold={wide && barScrolled ? () => setBarOpen(false) : null} />
           : !wide ? null
           : <ParallelsBar route={route} go={go} prefs={prefs} setPrefs={setPrefs} index={parIndex.data} writer={writer} passageId={passageId}
             folded={barFolded} onUnfold={unfold} onFold={barScrolled ? () => setBarOpen(false) : null} />}
       </TopBar>
       {isText && <FirstVisitHint />}
-      <FloatHow section={isText ? undefined : 'parallels'} />
+      <FloatHow section={isPar ? 'parallels' : undefined} />
       {route.about && catalog.data && <ExplainerDialog catalog={catalog.data} book={book} anchor={route.anchor} onClose={closeAbout} />}
       {isText && route.books ? (
-        <Books order={prefs.border} setOrder={(border) => setPrefs({ border })} onTour={goStop}
+        <Books order={prefs.border} setOrder={(border) => setPrefs({ border })}
           back={book ? { href: refToUrl({ tool: 'text', book, chapter: chNum }), label: chapterLabel(book, chNum) } : null} />
-      ) : !isText && route.profile ? (
+      ) : isStudy ? (
+        <Books order={prefs.border} setOrder={(border) => setPrefs({ border })} onTour={goStop}
+          section={route.section} item={route.item} lang={prefs.lang} />
+      ) : isPar && route.profile ? (
         <WriterProfile writer={route.profile} index={parIndex.data}
           back={passageId ? { href: refToUrl({ tool: 'parallels', passage: passageId, writer }), label: parIndex.data?.passages.find((x) => x.n === passageId)?.title ?? 'the passage' } : null} />
-      ) : !isText ? (
+      ) : isPar ? (
         !wide ? <NeedsWide go={go} /> : <main className="par-wrap">
           {parIndex.error && <Failure what="the list of parallels" />}
           {parIndex.data

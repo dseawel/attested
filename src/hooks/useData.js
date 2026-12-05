@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 // A small module-level cache means revisiting a chapter is instant.
 const cache = new Map();
 
-function load(path) {
+export function load(path) {
   if (!cache.has(path)) {
     const p = fetch(`./data/${path}`).then((r) => {
       if (!r.ok) throw new Error(`Couldn't load ${path}`);
@@ -50,4 +50,19 @@ export const useParallelIndex = (on = true) => useJson(on ? 'parallels/index.jso
 export function usePassage(meta) {
   const group = useJson(meta ? `parallels/g-${String(meta.g).padStart(2, '0')}.json` : null);
   return { ...group, data: group.data?.[meta?.f] ?? null };
+}
+
+// Several files at once (Side by side): { data: [..] | null, error }.
+export function useJsonMany(paths) {
+  const key = paths.join('|');
+  const [state, setState] = useState({ data: null, error: null, key: null });
+  useEffect(() => {
+    let live = true;
+    Promise.all(paths.map(load)).then(
+      (data) => live && setState({ data, error: null, key }),
+      (error) => live && setState({ data: null, error, key }),
+    );
+    return () => { live = false; };
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  return state.key === key ? state : { data: null, error: null, key };
 }

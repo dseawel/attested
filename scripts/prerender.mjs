@@ -44,7 +44,7 @@ function page({ path, title, description, body, canonical = path, jsonld }) {
   writeFileSync(file, html);
 }
 
-const nav = `<nav><a href="/">Attested</a> · <a href="/mark/1">Text</a> · <a href="/gp">Gospel Parallels</a> · <a href="/how-it-works">How it works</a></nav>`;
+const nav = `<nav><a href="/">Attested</a> · <a href="/mark/1">New Testament</a> · <a href="/gp">Gospel Parallels</a> · <a href="/study">Study</a> · <a href="/how-it-works">How it works</a></nav>`;
 const urls = [];
 
 // Text: one page per chapter of every book that has data.
@@ -151,10 +151,26 @@ urls.push('/how-it-works');
 page({
   path: '/books',
   title: 'The New Testament, in canon or written order · Attested',
-  description: 'Every book of the New Testament, in the order printed in Bibles or in the order they were probably written, with threads that follow one question through the books.',
+  description: 'Every book of the New Testament, in the order printed in Bibles or in the order they were probably written.',
   body: `${nav}<h1>The New Testament</h1><p>Every book, in canon order or in the order they were probably written: Paul’s letters first, then the Gospels.</p><ul>${built.map(([slug, name]) => `<li><a href="/${slug}/1">${esc(name)}</a>: the ${esc(FULL[slug] ?? name)}</li>`).join('')}</ul>`,
 });
 urls.push('/books');
+
+// The Study tool: one page, with an address for each section and each side-by-side account.
+const { ACCOUNTS } = await import('../src/data/accounts.js');
+const STUDY = [
+  ['', 'Study the New Testament', 'The books on a timeline, threads through them, guided tours of famous variants, conflicting accounts side by side, and translation choices.'],
+  ['/timeline', 'The New Testament on a timeline', 'Every book of the New Testament, in the order printed in Bibles or in the order they were probably written.'],
+  ['/threads', 'Threads through the New Testament', 'Follow one question through the books in the order they were written.'],
+  ['/tours', 'Guided tours of famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
+  ['/side-by-side', 'Side by side: conflicting accounts', 'Accounts of the same event, in columns, with no commentary.'],
+  ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
+  ...ACCOUNTS.map((a) => [`/side-by-side/${a.id}`, `${a.title}, side by side`, `${a.title}: the accounts in columns, with no commentary.`]),
+];
+for (const [sub, t, d] of STUDY) {
+  page({ path: `/study${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>` });
+  urls.push(`/study${sub}`);
+}
 
 const bookLinks = built.map(([slug, name]) => `<a href="/${slug}/1" title="The ${esc(FULL[slug] ?? name)}">${esc(name)}</a>`).join(' · ');
 page({

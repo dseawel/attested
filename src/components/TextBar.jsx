@@ -71,8 +71,8 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
   );
 }
 
-// "Canonical order ⌄". A toggle that looks like a menu: it opens the timeline, where the order is
-// chosen (same words on its switch), and on the timeline it takes you back to your chapter.
+// "Canonical order ⌄": the reading order, styled like a menu. A toggle: it opens the timeline
+// (under this header), where the order is chosen, and on the timeline it takes you back to your chapter.
 function OrderLink({ route, book, order }) {
   return (
     <span className="order-wrap">
