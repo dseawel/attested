@@ -8,8 +8,13 @@ import { useJson } from '../hooks/useData.js';
 import { englishFor } from '../lib/evidence.js';
 
 // The side panel (a bottom sheet on phones). Its header stays pinned while the evidence scrolls.
-export default function EvidencePanel({ book, chapter, catalog, selection, open, onClose }) {
+export default function EvidencePanel({ book, chapter, catalog, selection, open, onClose, pron = 'erasmian', setPron }) {
   const sheet = useSwipeDown(onClose);
+
+  // Each time the panel opens, or shows a different word, it starts from the top.
+  const bodyRef = useRef(null);
+  const selKey = selection ? `${selection.omitted ?? ''}-${selection.vi}-${selection.gi}-${selection.ci}` : '';
+  useEffect(() => { if (bodyRef.current) bodyRef.current.scrollTop = 0; }, [selKey, open]);
 
   // Escape closes the panel anywhere on the page.
   useEffect(() => {
@@ -35,7 +40,7 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
     title = { ref: `${verseLabel(book, chapter.chapter, v.v)} · Greek`, text: w.g, greek: true, bsb: englishFor(w) ?? phrase, meaning };
     body = (
       <>
-        <WordEvidence key={`${selection.vi}-${selection.gi}`} verse={v} word={w} catalog={catalog} />
+        <WordEvidence key={`${selection.vi}-${selection.gi}`} verse={v} word={w} catalog={catalog} pron={pron} setPron={setPron} />
         {notesFor(book.slug, chapter.chapter, v.v).map((n) => <GoDeeper key={n.title} note={n} />)}
       </>
     );
@@ -46,7 +51,7 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
     body = (
       <>
         {chunkWords(c).map((gi) => (
-          <WordEvidence key={`${selection.vi}-${gi}`} verse={v} word={v.words[gi]} catalog={catalog} />
+          <WordEvidence key={`${selection.vi}-${gi}`} verse={v} word={v.words[gi]} catalog={catalog} pron={pron} setPron={setPron} />
         ))}
         {notesFor(book.slug, chapter.chapter, v.v).map((n) => <GoDeeper key={n.title} note={n} />)}
       </>
@@ -74,7 +79,7 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
         )}
         <button type="button" className="close" aria-label="Close evidence panel" onClick={onClose}>×</button>
       </div>
-      <div className="panel-body" aria-live="polite">
+      <div className="panel-body" aria-live="polite" ref={bodyRef}>
         {body ?? <p className="hint">Select any word to see its Greek and what the earliest manuscripts say.</p>}
       </div>
     </aside>

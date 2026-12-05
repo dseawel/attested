@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { band, chunkWords, gloss, transliterate } from '../lib/evidence.js';
+import { band, chunkWords, gloss } from '../lib/evidence.js';
+import { pronounce } from '../lib/pronounce.js';
 import Tooltip from './Tooltip.jsx';
 import { useTooltip } from '../hooks/useTooltip.js';
 
@@ -107,7 +108,7 @@ function englishTip(verse, chunk) {
   return (
     <>
       <div className="tip-g">{ids.map((i) => verse.words[i].g).join(' ')}</div>
-      <div className="tip-m">{ids.map((i) => transliterate(verse.words[i].g)).join(' ')}</div>
+      <div className="tip-m">{ids.map((i) => pronounce(verse.words[i].g)).join(' ')}</div>
       <div>Confidence <b>{score ?? '—'}</b>{score != null && ' / 100'} · select for manuscripts</div>
     </>
   );
@@ -117,7 +118,7 @@ function greekTip(word) {
   const e = gloss(word.e);
   return (
     <>
-      <div className="tip-m">{transliterate(word.g)}{word.l && ` · ${word.l}`}</div>
+      <div className="tip-m">{pronounce(word.g)}{word.l && <> · <span lang="grc">{word.l}</span></>}</div>
       <div className="tip-e">{e === '·' ? '(not translated)' : e === '…' ? '(part of a phrase)' : `“${e}”`}</div>
       <div>Confidence <b>{word.c ?? '—'}</b>{word.c != null && ' / 100'} · select for manuscripts</div>
     </>

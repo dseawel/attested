@@ -15,7 +15,8 @@ import { bookBySlug, greekName } from '../data/books.js';
 const SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 // The Gospel's name, as the Greek manuscripts title it when reading in Greek (Κατὰ Μᾶρκον).
 const gospelName = (g, lang) => (lang === 'gr' ? greekName(bookBySlug(SLUG[g])) : GOSPELS[g].name);
-import { gloss, transliterate } from '../lib/evidence.js';
+import { gloss } from '../lib/evidence.js';
+import { pronounce } from '../lib/pronounce.js';
 
 // One parallel passage, seen from the desk of the Gospel writer you choose:
 // your sources on the left, your Gospel on the right, with the words you took highlighted.
@@ -230,7 +231,7 @@ function Column({ verses, map, gospel, isWriter, lang }) {
                 <span key={gi}>
                   {gi > 0 && ' '}
                   <span className={cls(m)} style={look(m)} data-k={`${gospel}:${v.o + gi}`}
-                    onMouseEnter={(e) => tip.show(e.currentTarget, <><div className="tip-m">{transliterate(w.g)}</div><div className="tip-e">“{gloss(w.e)}”</div><div>{describe(m)}</div></>)}
+                    onMouseEnter={(e) => tip.show(e.currentTarget, <><div className="tip-m">{pronounce(w.g)}</div><div className="tip-e">“{gloss(w.e)}”</div><div>{describe(m)}</div></>)}
                     onMouseLeave={tip.hide}>{w.g}</span>
                 </span>
               );
@@ -244,7 +245,7 @@ function Column({ verses, map, gospel, isWriter, lang }) {
                   <span className={cls(m)} style={look(m)} data-k={ids.map((x) => `${gospel}:${v.o + x}`).join(' ')}
                     onMouseEnter={(e) => tip.show(e.currentTarget, <>
                       <div className="tip-g">{ids.map((x) => v.words[x].g).join(' ')}</div>
-                      <div className="tip-m">{ids.map((x) => transliterate(v.words[x].g)).join(' ')}</div>
+                      <div className="tip-m">{ids.map((x) => pronounce(v.words[x].g)).join(' ')}</div>
                       <div>{describe(m)}</div>
                     </>)}
                     onMouseLeave={tip.hide}>{c.t}</span>

@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 const KEY = 'attested-prefs';
 const DEFAULTS = {
   lang: 'en', // 'en' = read the BSB, 'gr' = read the Greek
+  pron: 'erasmian', // how Greek words are spelled out to say: 'erasmian' or 'modern'
   interlinear: false, // in Greek mode, show the BSB English under each word
   pwriter: 'lk', // Parallels: the Gospel you are writing (the last in the default order)
   porder: 'mk-mt-lk', // Parallels: the order the Gospels were written (Markan priority by default)

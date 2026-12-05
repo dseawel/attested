@@ -49,6 +49,21 @@ const GREEK = {
   '1-john': 'Ἰωάννου Αʹ', '2-john': 'Ἰωάννου Βʹ', '3-john': 'Ἰωάννου Γʹ', jude: 'Ἰούδα',
   revelation: 'Ἀποκάλυψις Ἰωάννου',
 };
+// Full traditional names ("Gospel of Mark"), for page titles; scripts/prerender.mjs has the same list.
+const FULL = {
+  matthew: 'Gospel of Matthew', mark: 'Gospel of Mark', luke: 'Gospel of Luke', john: 'Gospel of John',
+  acts: 'Acts of the Apostles', romans: 'Letter to the Romans',
+  '1-corinthians': 'First Letter to the Corinthians', '2-corinthians': 'Second Letter to the Corinthians',
+  galatians: 'Letter to the Galatians', ephesians: 'Letter to the Ephesians', philippians: 'Letter to the Philippians',
+  colossians: 'Letter to the Colossians', '1-thessalonians': 'First Letter to the Thessalonians',
+  '2-thessalonians': 'Second Letter to the Thessalonians', '1-timothy': 'First Letter to Timothy',
+  '2-timothy': 'Second Letter to Timothy', titus: 'Letter to Titus', philemon: 'Letter to Philemon',
+  hebrews: 'Letter to the Hebrews', james: 'Letter of James', '1-peter': 'First Letter of Peter',
+  '2-peter': 'Second Letter of Peter', '1-john': 'First Letter of John', '2-john': 'Second Letter of John',
+  '3-john': 'Third Letter of John', jude: 'Letter of Jude', revelation: 'Book of Revelation',
+};
+export const fullName = (book) => FULL[book.slug] ?? book.name;
+
 export const greekName = (book) => GREEK[book.slug] ?? book.name;
 
 // "Mark 4", but just "Jude" for a one-chapter book; verses likewise ("Mark 4:3", "Jude 3").

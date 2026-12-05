@@ -57,6 +57,20 @@ const BOOKS = [
   ['james', 'James', 5], ['1-peter', '1 Peter', 5], ['2-peter', '2 Peter', 3], ['1-john', '1 John', 5], ['2-john', '2 John', 1],
   ['3-john', '3 John', 1], ['jude', 'Jude', 1], ['revelation', 'Revelation', 22],
 ];
+// Each book's full traditional name, for titles and descriptions that match how people search
+// ("Gospel of Mark chapter 1"). Neutral on authorship: "Letter to the Ephesians", not "Paul's".
+const FULL = {
+  matthew: 'Gospel of Matthew', mark: 'Gospel of Mark', luke: 'Gospel of Luke', john: 'Gospel of John',
+  acts: 'Acts of the Apostles', romans: 'Letter to the Romans',
+  '1-corinthians': 'First Letter to the Corinthians', '2-corinthians': 'Second Letter to the Corinthians',
+  galatians: 'Letter to the Galatians', ephesians: 'Letter to the Ephesians', philippians: 'Letter to the Philippians',
+  colossians: 'Letter to the Colossians', '1-thessalonians': 'First Letter to the Thessalonians',
+  '2-thessalonians': 'Second Letter to the Thessalonians', '1-timothy': 'First Letter to Timothy',
+  '2-timothy': 'Second Letter to Timothy', titus: 'Letter to Titus', philemon: 'Letter to Philemon',
+  hebrews: 'Letter to the Hebrews', james: 'Letter of James', '1-peter': 'First Letter of Peter',
+  '2-peter': 'Second Letter of Peter', '1-john': 'First Letter of John', '2-john': 'Second Letter of John',
+  '3-john': 'Third Letter of John', jude: 'Letter of Jude', revelation: 'Book of Revelation',
+};
 const built = [];
 for (const [slug, name, n] of BOOKS) {
   if (!existsSync(join(dist, `data/${slug}-01.json`))) continue;
@@ -67,7 +81,8 @@ for (const [slug, name, n] of BOOKS) {
     const doubted = words.filter((w) => w.c != null && w.c < 90).length;
     const lay = data.layout ?? {};
     const ref = n === 1 ? name : `${name} ${ch}`;
-    let body = `${nav}<h1>${esc(ref)}</h1><p>Berean Standard Bible, with the Greek behind every word and how well the earliest manuscripts support it.</p>`;
+    const full = FULL[slug] ?? name;
+    let body = `${nav}<h1>${esc(ref)}</h1><p>${n === 1 ? `The ${esc(full)}` : `Chapter ${ch} of the ${esc(full)}`}, in the Berean Standard Bible, with the Greek behind every word and how well the earliest manuscripts support it.</p>`;
     let para = [];
     const flush = () => { if (para.length) body += `<p>${para.join(' ')}</p>`; para = []; };
     for (const v of data.verses) {
@@ -78,13 +93,19 @@ for (const [slug, name, n] of BOOKS) {
     flush();
     const link = (c) => `<a href="/${slug}/${c}">${esc(name)} ${c}</a>`;
     body += `<p>${[ch > 1 && link(ch - 1), ch < n && link(ch + 1)].filter(Boolean).join(' · ')}</p>`;
+    // A book's first page lists every chapter, so search engines (and readers) find them all.
+    if (ch === 1 && n > 1) body += `<h2>Chapters of the ${esc(full)}</h2><p>${Array.from({ length: n }, (_, i) => link(i + 1)).join(' · ')}</p>`;
     const heads = Object.values(lay).map((x) => x.h).filter(Boolean);
     page({
       path: `/${slug}/${ch}`,
-      title: `${ref}: the Greek and its manuscript evidence · Attested`,
-      description: `Read ${ref} (BSB)${heads.length ? `: ${heads.slice(0, 3).join(', ')}` : ''}. See the Greek behind each word and the earliest manuscripts${doubted ? `; ${doubted} of ${words.length} words differ among them` : ''}.`.slice(0, 300),
+      title: `${ref} (${full}): the Greek and its manuscript evidence · Attested`,
+      description: `Read ${ref} from the ${full} (BSB)${heads.length ? `: ${heads.slice(0, 3).join(', ')}` : ''}. See the Greek behind each word and the earliest manuscripts${doubted ? `; ${doubted} of ${words.length} words differ among them` : ''}.`.slice(0, 300),
       body,
-      jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: ref, isPartOf: { '@type': 'WebSite', name: 'Attested', url: SITE } },
+      jsonld: {
+        '@context': 'https://schema.org', '@type': 'WebPage', name: `${ref} (${full})`,
+        about: { '@type': 'Book', name: `The ${full}`, alternateName: name },
+        isPartOf: { '@type': 'WebSite', name: 'Attested', url: SITE },
+      },
     });
     urls.push(`/${slug}/${ch}`);
   }
@@ -127,7 +148,7 @@ page({
 });
 urls.push('/how-it-works');
 
-const bookLinks = built.map(([slug, name]) => `<a href="/${slug}/1">${esc(name)}</a>`).join(' · ');
+const bookLinks = built.map(([slug, name]) => `<a href="/${slug}/1" title="The ${esc(FULL[slug] ?? name)}">${esc(name)}</a>`).join(' · ');
 page({
   path: '/',
   title: 'Attested: the New Testament and the manuscripts behind every word',

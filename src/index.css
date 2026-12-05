@@ -662,3 +662,14 @@ a { color: var(--sel); }
 
 /* Text: the folded tool bar */
 .bar-fold.text-fold { flex: 0 1 auto; }
+
+/* Gospel Parallels: like Text, the pinned header and its divider run to both edges of the screen. */
+.par-head, .par-head.compact { box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+.par-head.compact::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); box-shadow: 0 0 0 100vmax var(--line); clip-path: inset(0 -100vmax); }
+
+/* "Say it": the selected Greek word spelled out, with a switch between pronunciations. */
+.gw .say-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 2px 0 4px; font: 400 15px/1.35 var(--sans); color: var(--mute); }
+.gw .say b { font-weight: 600; color: var(--ink); letter-spacing: 0.01em; }
+.say-sys { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+.say-sys button { border: 0; background: none; color: var(--mute); font: 500 11.5px/1 var(--sans); padding: 4px 8px; border-radius: 999px; cursor: pointer; }
+.say-sys button[aria-pressed='true'] { background: var(--soft); color: var(--ink); }

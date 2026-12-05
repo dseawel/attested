@@ -20,7 +20,8 @@ import { useHashRoute, lastPlace, closeExplainer } from './hooks/useHashRoute.js
 import { useCatalog, useChapter, prefetchChapter, useParallelIndex } from './hooks/useData.js';
 import { usePrefs } from './hooks/usePrefs.js';
 import { refLabel, aboutUrl } from './lib/reference.js';
-import { AUDIO, chapterLabel, greekName, verseLabel } from './data/books.js';
+import { AUDIO, chapterLabel, fullName, greekName, verseLabel } from './data/books.js';
+import { setPronunciation } from './lib/pronounce.js';
 
 const isPhone = () => matchMedia('(max-width: 980px)').matches;
 
@@ -38,6 +39,7 @@ export default function App() {
   const isText = route.tool !== 'parallels';
   // Gospel Parallels lays two or three Gospels side by side, so it needs a wide screen:
   // a tablet, a computer, or a large phone turned sideways.
+  setPronunciation(prefs.pron); // tooltips and the evidence panel spell Greek out this way
   const wide = useMedia('(min-width: 700px)');
   // Once you scroll, the tool bar folds to one line of small text (its chevron opens it again).
   // Same thresholds as each tool's own header, so the two fold together.
@@ -127,7 +129,7 @@ export default function App() {
   }, [data, selection]);
 
   const title = route.about ? 'How it works · Attested'
-    : isText ? `${refLabel({ book, chapter: chNum })} · Attested`
+    : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
     : `${parIndex.data?.passages.find((p) => p.n === passageId)?.title ?? 'Gospel Parallels'} · Gospel Parallels · Attested`;
   const closeAbout = useCallback(() => closeExplainer(route.tool ?? 'text'), [route.tool]);
   useEffect(() => { document.title = title; }, [title]);
@@ -194,6 +196,8 @@ export default function App() {
               selection={selection}
               open={panelOpen}
               onClose={close}
+              pron={prefs.pron}
+              setPron={(pron) => setPrefs({ pron })}
             />
           )}
         </div>

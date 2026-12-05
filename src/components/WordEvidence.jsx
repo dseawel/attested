@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import ManuscriptLine from './ManuscriptLine.jsx';
 import { useJson } from '../hooks/useData.js';
+import { pronounce, SYSTEMS } from '../lib/pronounce.js';
 import {
   BAND_COLOR, EDITION_GROUPS, STATUS, asMajuscule, band, editionSummary, statusFor, transliterate,
 } from '../lib/evidence.js';
@@ -11,8 +12,11 @@ const CLASS_LABEL = {
   3: 'Quotations in early writers',
 };
 
+// A Strong's number's page in the Bible Hub Greek lexicon (definition, uses, and audio).
+const strongsUrl = (s) => { const n = String(s ?? '').replace(/\D/g, ''); return n ? `https://biblehub.com/greek/${Number(n)}.htm` : null; };
+
 // Everything known about one Greek word: score, editions, and each witness's reading.
-export default function WordEvidence({ verse, word, catalog }) {
+export default function WordEvidence({ verse, word, catalog, pron = 'erasmian', setPron }) {
   const score = word.c;
   const b = band(score);
   const english = word.e === '-' || word.e === 'vvv' ? '(not translated)'
@@ -32,10 +36,22 @@ export default function WordEvidence({ verse, word, catalog }) {
           {score ?? '—'}{score != null && <small> / 100</small>}
         </span>
       </div>
+      <p className="say-line">
+        <span className="say">Say it <b>{pronounce(word.g, pron)}</b></span>
+        {setPron && (
+          <span className="say-sys" role="group" aria-label="Pronunciation">
+            {SYSTEMS.map((s) => (
+              <button key={s.id} type="button" aria-pressed={pron === s.id} title={s.about} onClick={() => setPron(s.id)}>{s.label}</button>
+            ))}
+          </span>
+        )}
+      </p>
       <p className="meta">
         {transliterate(word.g)}
         {word.l && <> · from <span lang="grc">{word.l}</span></>}
-        {' '}· Strong’s {word.s} · BSB “{english}”
+        {' '}· {strongsUrl(word.s)
+          ? <a href={strongsUrl(word.s)} target="_blank" rel="noopener" title="Open this word in the Bible Hub Greek lexicon (new tab)">Strong’s {word.s} ↗</a>
+          : <>Strong’s {word.s}</>} · BSB “{english}”
         <br />
         {word.n} early witness{word.n === 1 ? '' : 'es'} preserve this spot
       </p>
