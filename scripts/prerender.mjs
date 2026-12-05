@@ -156,8 +156,51 @@ page({
 });
 urls.push('/books');
 
+// Verses of a book as BSB text, for the pages below: [chapter, from, to].
+const chapterCache = {};
+const chapterOf = (slug, c) => (chapterCache[`${slug}-${c}`] ??= JSON.parse(readFileSync(join(dist, `data/${slug}-${String(c).padStart(2, '0')}.json`), 'utf8')));
+const versesText = (slug, [c, f, t], withNums = false) => chapterOf(slug, c).verses.filter((v) => v.v >= f && v.v <= t)
+  .map((v) => `${withNums ? `<sup>${c}:${v.v}</sup> ` : ''}${esc(chunksText(v.chunks ?? []))}`).join(' ');
+const rangeLabel = ([c, f, t]) => `${c}:${f}${t > f ? `–${t}` : ''}`;
+const NAMES = { matthew: 'Matthew', mark: 'Mark', luke: 'Luke', john: 'John', acts: 'Acts' };
+
+// Author's choices: what each Gospel's author(s) did with Mark, with the telling edits in full.
+const { WRITERS } = await import('../src/data/writers.js');
+const { EDITS } = await import('../src/data/edits.js');
+const profiles = JSON.parse(readFileSync(join(dist, 'data/parallels/profiles.json'), 'utf8'));
+for (const w of ['mk', 'mt', 'lk']) {
+  const name = GOSPEL[w];
+  const info = WRITERS[w];
+  const edits = EDITS[w] ?? [];
+  const pr = profiles[w];
+  const title = w === 'mk'
+    ? 'Mark, the first Gospel: what Matthew and Luke kept and left out · Author’s choices · Attested'
+    : `How the Gospel of ${name} changes Mark: the author’s choices · Attested`;
+  const description = w === 'mk'
+    ? `The Gospel of Mark as Matthew and Luke used it: the stories neither later Gospel kept, and the words both smoothed away. ${info.lede}`.slice(0, 300)
+    : `What the author(s) of ${name} kept, cut and rewrote from Mark, word by word in the Greek: ${edits.slice(0, 3).map((e) => e.title.replace(/[“”]/g, '"')).join('; ')}.`.slice(0, 300);
+  let body = `${nav}<h1>Author’s choices: the Gospel of ${name}</h1><p>${esc(info.lede)}</p><ul>${info.points.map((p) => `<li>${esc(p.text)}</li>`).join('')}</ul>`;
+  if (edits.length) {
+    body += `<h2>Telling edits</h2>`;
+    for (const e of edits) {
+      body += `<h3>${esc(e.title)}</h3><p><b>Mark ${rangeLabel(e.mk)}:</b> ${versesText('mark', e.mk)}</p><p><b>${name} ${rangeLabel(e.w)}:</b> ${versesText(SLUG[w], e.w)}</p><p>${esc(e.note)}</p>`;
+    }
+  }
+  if (w !== 'mk' && pr) {
+    body += `<p>The author(s) of ${name} keep ${Math.round(pr.keepsOfMark * 100)}% of Mark’s wording in the stories they retell, leave out ${pr.leftOut.length} of Mark’s sections and add ${pr.own.length} of their own.</p>`;
+    body += `<h2>What they left out of Mark</h2><ul>${pr.leftOut.map((x) => `<li>${esc(x.title)} (Mark ${esc(x.ref)})</li>`).join('')}</ul>`;
+    body += `<h2>What they added</h2><ul>${pr.own.map((x) => `<li>${esc(x.title || `${name} ${x.ref}`)} (${name} ${esc(x.ref)})</li>`).join('')}</ul>`;
+  } else if (pr) {
+    body += `<h2>Only in Mark</h2><ul>${pr.alone.map((x) => `<li>${esc(x.title)} (Mark ${esc(x.ref)})</li>`).join('')}</ul>`;
+  }
+  page({ path: `/gp/profile/${SLUG[w]}`, title, description, body });
+  urls.push(`/gp/profile/${SLUG[w]}`);
+}
+
 // The Study tool: one page, with an address for each section and each side-by-side account.
 const { ACCOUNTS } = await import('../src/data/accounts.js');
+const colRef = (col) => `${NAMES[col.book] ?? col.book} ${col.ranges.map(rangeLabel).join(', ')}`;
+const accountDesc = (a) => `${a.title} in ${a.cols.map(colRef).join(', ')}, side by side with no commentary. See what the accounts share and where they differ, word by word in the Greek.`;
 const STUDY = [
   ['', 'Study the New Testament', 'The books on a timeline, threads through them, guided tours of famous variants, conflicting accounts side by side, and translation choices.'],
   ['/timeline', 'The New Testament on a timeline', 'Every book of the New Testament, in the order printed in Bibles or in the order they were probably written.'],
@@ -167,11 +210,19 @@ const STUDY = [
   ['/authorship', 'Who wrote Paul’s letters? Authorship evidence for the disputed letters', 'What the Greek can measure about Ephesians, Colossians, 2 Thessalonians and the Pastoral Letters, with the case for and against Paul.'],
   ['/canon', 'The New Testament canon: which early lists included which books', 'Marcion, the Muratorian Fragment, Eusebius, Athanasius, the great codices and the Syriac Bible: which books each included, and which books were debated.'],
   ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
-  ...ACCOUNTS.map((a) => [`/side-by-side/${a.id}`, `${a.title}, side by side`, `${a.title}: the accounts in columns, with no commentary.`]),
 ];
 for (const [sub, t, d] of STUDY) {
-  page({ path: `/study${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>` });
+  const list = sub === '/side-by-side' ? `<ul>${ACCOUNTS.map((a) => `<li><a href="/study/side-by-side/${a.id}">${esc(a.title)}</a> (${esc(a.cols.map(colRef).join(' · '))})</li>`).join('')}</ul>` : '';
+  page({ path: `/study${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>${list}` });
   urls.push(`/study${sub}`);
+}
+// Each account: its columns in full.
+for (const a of ACCOUNTS) {
+  const refs = a.cols.map(colRef);
+  const body = `${nav}<h1>${esc(a.title)}, side by side</h1><p>${esc(refs.join(' · '))}. The accounts in columns, with nothing added.</p>`
+    + a.cols.map((col) => `<h2>${esc(colRef(col))}</h2><p>${col.ranges.map((r) => versesText(col.book, r, true)).join(' … ')}</p>`).join('');
+  page({ path: `/study/side-by-side/${a.id}`, title: `${a.title}: ${refs.join(' vs. ')} side by side · Attested`, description: accountDesc(a).slice(0, 300), body });
+  urls.push(`/study/side-by-side/${a.id}`);
 }
 
 const bookLinks = built.map(([slug, name]) => `<a href="/${slug}/1" title="The ${esc(FULL[slug] ?? name)}">${esc(name)}</a>`).join(' · ');
@@ -179,7 +230,7 @@ page({
   path: '/',
   title: 'Attested: the New Testament and the manuscripts behind every word',
   description: 'Read the New Testament in the Berean Standard Bible and see the Greek behind every word, how well the earliest manuscripts support it, and how the Gospel writers copied each other.',
-  body: `${nav}<h1>Attested</h1><p>Read the New Testament and see the manuscript evidence beneath every word.</p><p>${bookLinks}</p><p><a href="/gp">Gospel Parallels</a>: how Matthew, Mark and Luke used each other.</p>`,
+  body: `${nav}<h1>Attested</h1><p>Read the New Testament and see the manuscript evidence beneath every word.</p><p>${bookLinks}</p><p><a href="/gp">Gospel Parallels</a>: how Matthew, Mark and Luke used each other. What each author changed: <a href="/gp/profile/matthew">Matthew</a> · <a href="/gp/profile/luke">Luke</a> · <a href="/gp/profile/mark">Mark</a>.</p><p><a href="/study/side-by-side">Conflicting accounts, side by side</a>.</p>`,
   canonical: '/',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Attested', url: SITE, description: 'The New Testament with the manuscript evidence beneath every word.' },
 });
