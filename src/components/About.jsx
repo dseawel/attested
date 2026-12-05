@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { aboutUrl, refToUrl, studyUrl } from '../lib/reference.js';
 import { bookBySlug } from '../data/books.js';
-import { SUGGEST_URL } from '../config.js';
+import { SOURCE_URL, SUGGEST_URL } from '../config.js';
 import Timeline from './Timeline.jsx';
 import BookLink from './BookLink.jsx';
 import { useChapter } from '../hooks/useData.js';
@@ -31,6 +31,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
           <a href={aboutUrl('score')}>How the score works</a>
           <a href={aboutUrl('parallels')}>Gospel Parallels</a>
           <a href={aboutUrl('study')}>Study</a>
+          <a href={aboutUrl('open')}>Free and open</a>
           <a href={aboutUrl('sources')}>Sources</a>
         </nav>
       </div>
@@ -173,6 +174,25 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
             ? <a href={SUGGEST_URL} target="_blank" rel="noopener">Send a suggestion</a>
             : <span className="soon">The suggestion form is coming soon.</span>}
           {SUGGEST_URL && '. It takes a minute, and an email address is optional.'}
+        </p>
+      </section>
+
+      <section id="about-open">
+        <h2>Free and open</h2>
+        <p>
+          Attested is free to use, with no ads and no accounts, and it’s meant to stay that way. It’s an open-source project:
+          the code is public on <a href={SOURCE_URL} target="_blank" rel="noopener">GitHub ↗</a>, so anyone can check how every
+          number on this site is worked out, suggest a fix, or build on it.
+        </p>
+        <p>
+          Everything here is built from public-domain and openly licensed material: the Berean Standard Bible, the Center for
+          New Testament Restoration’s transcriptions and STEPBible’s lexicon, listed under Sources below. The manuscript data
+          Attested produces is shared under the same open license, CC BY-SA 4.0.
+        </p>
+        <p>
+          It was built with the help of AI, which wrote much of the code and drafted some of the explanations. Where Attested
+          summarizes what scholars think, it says so and names the works, so you can read them yourself and judge. Mistakes are
+          possible: if you find one, please <a href={SUGGEST_URL} target="_blank" rel="noopener">send feedback</a>.
         </p>
       </section>
 
