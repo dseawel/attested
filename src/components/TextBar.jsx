@@ -42,7 +42,7 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
         <select id={`${idPrefix}chapter`} value={route.chapter ?? 1} onChange={(e) => go({ tool: 'text', book, chapter: Number(e.target.value) })}>
           {Array.from({ length: book.chapters }, (_, i) => <option key={i} value={i + 1}>Chapter {i + 1}</option>)}
         </select>
-        {search && <ReferenceSearch go={go} />}
+        {search && <ReferenceSearch go={go} compact />}
         {/* A toggle: it opens the timeline, and on the timeline it takes you back to your chapter. */}
         <a className={`books-link${route.books ? ' on' : ''}`}
           href={route.books ? refToUrl({ tool: 'text', book, chapter: route.chapter ?? 1 }) : booksUrl()}

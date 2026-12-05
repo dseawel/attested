@@ -47,10 +47,12 @@ export default function Narrator({ book, chapter, go, seek, onClose, onPlaying }
       let lo = 0, hi = v.length - 1, k = -1;
       while (lo <= hi) { const mid = (lo + hi) >> 1; if (v[mid][1] <= t) { k = mid; lo = mid + 1; } else hi = mid - 1; }
       const cur = k >= 0 ? v[k] : null;
-      const vEl = cur && document.querySelector(`.text [data-v="${cur[0]}"]`);
+      // A verse can be split in pieces (a quotation set off mid-verse), so mark every piece.
+      const vEls = cur ? [...document.querySelectorAll(`.text [data-v="${cur[0]}"]`)] : [];
+      const vEl = vEls[0] ?? null;
       if (vEl !== lastVerse) {
-        lastVerse?.classList.remove('speaking');
-        vEl?.classList.add('speaking');
+        document.querySelectorAll('.text .speaking').forEach((el) => el.classList.remove('speaking'));
+        vEls.forEach((el) => el.classList.add('speaking'));
         lastVerse = vEl;
         setVerse(cur?.[0] ?? null);
         if (vEl && Date.now() - userScrolled.current > 4000) {
@@ -61,7 +63,7 @@ export default function Narrator({ book, chapter, go, seek, onClose, onPlaying }
       }
       let ci = -1;
       if (cur) cur[3].forEach((s, i) => { if (s != null && s <= t) ci = i; });
-      const cEl = vEl && ci >= 0 ? vEl.querySelector(`[data-ci="${ci}"]`) : null;
+      const cEl = cur && ci >= 0 ? document.querySelector(`.text [data-v="${cur[0]}"] [data-ci="${ci}"]`) : null;
       if (cEl !== lastChunk) {
         lastChunk?.classList.remove('speaking-word');
         cEl?.classList.add('speaking-word');
@@ -72,7 +74,7 @@ export default function Narrator({ book, chapter, go, seek, onClose, onPlaying }
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      lastVerse?.classList.remove('speaking');
+      document.querySelectorAll('.text .speaking').forEach((el) => el.classList.remove('speaking'));
       lastChunk?.classList.remove('speaking-word');
     };
   }, [timings.data]);

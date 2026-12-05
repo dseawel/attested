@@ -19,7 +19,7 @@ import ConfidenceStrip from './components/ConfidenceStrip.jsx';
 import Timeline from './components/Timeline.jsx';
 import ExplainerDialog from './components/ExplainerDialog.jsx';
 import { useHashRoute, lastPlace, closeExplainer } from './hooks/useHashRoute.js';
-import { useCatalog, useChapter, prefetchChapter, useParallelIndex } from './hooks/useData.js';
+import { useCatalog, useChapter, prefetchChapter, useParallelIndex, useJson } from './hooks/useData.js';
 import { usePrefs } from './hooks/usePrefs.js';
 import { refLabel, aboutUrl } from './lib/reference.js';
 import { AUDIO, chapterLabel, fullName, greekName, verseLabel } from './data/books.js';
@@ -108,6 +108,10 @@ export default function App() {
     return () => { document.removeEventListener('click', onClick); removeEventListener('scroll', onScroll); };
   }, [isText]);
 
+  // Old Testament quotations, for every chapter (one small file, loaded with the first chapter).
+  const quotations = useJson(isText ? 'quotations.json' : null).data;
+  const quotes = book && quotations ? quotations.quotes[`${book.slug}-${chNum}`] : null;
+
   const select = useCallback((s) => setSelection(s), []);
   const selectOmitted = useCallback((v) => setSelection({ omitted: v }), []);
   const close = useCallback(() => setSelection(null), []);
@@ -115,7 +119,7 @@ export default function App() {
   // ← / → step through words once one is selected.
   useEffect(() => {
     const onKey = (e) => {
-      if (!data || !selection || selection.omitted || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      if (!data || !selection || selection.omitted || selection.quote || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       if (e.target.closest?.('input, select, textarea')) return;
       const next = step(data, selection, e.key === 'ArrowRight' ? 1 : -1);
       if (!next) return;
@@ -195,6 +199,7 @@ export default function App() {
                   selection={selection}
                   onSelect={select}
                   onSelectOmitted={selectOmitted}
+                  quotes={quotes}
                   highlight={route.from ? { from: route.from, to: route.to } : null}
                 />
               )}
@@ -209,6 +214,8 @@ export default function App() {
               selection={selection}
               open={panelOpen}
               onClose={close}
+              quotes={quotes}
+              ot={quotations?.ot}
               pron={prefs.pron}
               setPron={(pron) => setPrefs({ pron })}
             />

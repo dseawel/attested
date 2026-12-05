@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { band, chunkWords, gloss } from '../lib/evidence.js';
 import { pronounce } from '../lib/pronounce.js';
 import { choiceFor } from '../data/choices.js';
@@ -7,8 +7,19 @@ import { useTooltip } from '../hooks/useTooltip.js';
 
 // The chapter text. In English mode each BSB phrase is hoverable (shows its Greek) and selectable;
 // in Greek mode each Greek word is (shows its English). Selecting opens the evidence panel.
-export default function Reader({ chapter, slug, lang, interlinear, selection, onSelect, onSelectOmitted, highlight, evidence }) {
+export default function Reader({ chapter, slug, lang, interlinear, selection, onSelect, onSelectOmitted, highlight, evidence, quotes }) {
   const tip = useTooltip();
+
+  // Old Testament quotations (data/quotations.json): "verse:greekIndex" -> quotation.
+  const quoteAt = useMemo(() => {
+    const m = new Map();
+    for (const q of quotes ?? []) {
+      for (const [v, ranges] of Object.entries(q.span ?? {})) {
+        for (const [a, b] of ranges) for (let g = a; g <= b; g++) m.set(`${v}:${g}`, q);
+      }
+    }
+    return m;
+  }, [quotes]);
 
   // Scroll a highlighted verse range into view when the route asks for one.
   useEffect(() => {
@@ -51,55 +62,95 @@ export default function Reader({ chapter, slug, lang, interlinear, selection, on
     onMouseLeave: tip.hide,
   });
 
+  // Each verse becomes a list of tokens (its number, then its phrases or words), each tagged with
+  // the quotation it belongs to, so a quotation can be set off as its own block mid-paragraph.
+  const verseTokens = (v, vi) => {
+    const toks = [];
+    if (v.omitted) {
+      toks.push({ v: v.v, node: (
+        <button key="om" type="button" lang="en" className={`omitted${selection?.omitted === v.v ? ' on' : ''}`} onClick={() => onSelectOmitted(v.v)}>
+          [verse not in the BSB]
+        </button>
+      ) });
+    } else if (greek) {
+      v.words.forEach((w, gi) => {
+        const on = selection?.vi === vi && selection?.gi === gi;
+        toks.push({ v: v.v, q: quoteAt.get(`${v.v}:${gi}`), node: (
+          <span key={gi}>
+            {gi > 0 && ' '}
+            <span className={`gk b-${band(w.c)}${on ? ' on' : ''}${choice(v, gi) ? ' tcw' : ''}`} {...wordProps(vi, gi, on, greekTip(w))}>
+              <span className="gk-g">{w.g}</span>{choice(v, gi) && mark}
+              {interlinear && <span className="gk-e" lang="en">{gloss(w.e)}</span>}
+            </span>
+          </span>
+        ) });
+      });
+    } else {
+      v.chunks.forEach((c, ci) => {
+        const on = selection?.vi === vi && selection?.ci === ci;
+        const q = chunkWords(c).map((gi) => quoteAt.get(`${v.v}:${gi}`)).find(Boolean);
+        toks.push({ v: v.v, q, node: (
+          <span key={ci}>
+            {ci > 0 && ' '}
+            {c.pre}
+            <span className={`ch b-${band(v.words[c.m].c)}${on ? ' on' : ''}${chunkWords(c).some((gi) => choice(v, gi)) ? ' tcw' : ''}`} {...wordProps(vi, ci, on, englishTip(v, c))}>
+              {c.t}{chunkWords(c).some((gi) => choice(v, gi)) && mark}
+            </span>
+            {c.p}
+          </span>
+        ) });
+      });
+    }
+    // Allusions, and quotations whose exact words aren't marked, get a small source tag at the verse's end.
+    const loose = (quotes ?? []).filter((q) => q.v === v.v && !q.span);
+    const last = toks[toks.length - 1]?.q;
+    loose.forEach((q) => toks.push({ v: v.v, q: last, node: (
+      <button key={q.id} type="button" lang="en" className={`q-chip${selection?.quote === q.id ? ' on' : ''}`}
+        onClick={() => onSelect({ quote: q.id })} title={q.kind === 'quote' ? 'Quotes the Old Testament' : 'Echoes the Old Testament'}>
+        {q.kind === 'quote' ? '' : 'cf. '}{q.refs[0]}{q.refs.length > 1 ? ' +' : ''}
+      </button>
+    ) }));
+    toks.unshift({ v: v.v, q: toks[0]?.q, node: <span key="vn" className="vn" id={`v${v.v}`}>{v.v}</span> });
+    toks.push({ v: v.v, q: toks[toks.length - 1]?.q, node: <span key="sp">{' '}</span> });
+    return toks;
+  };
+
+  // Group neighbouring tokens: by quotation (a block), then by verse (for highlights and narration).
+  const runs = (toks) => {
+    const out = [];
+    for (const t of toks) {
+      const r = out[out.length - 1];
+      if (r && r.q === t.q) r.toks.push(t); else out.push({ q: t.q, toks: [t] });
+    }
+    return out;
+  };
+  const verses = (toks) => {
+    const out = [];
+    for (const t of toks) {
+      const r = out[out.length - 1];
+      if (r && r.v === t.v) r.nodes.push(t.node); else out.push({ v: t.v, nodes: [t.node] });
+    }
+    return out.map((r, i) => <span key={`${r.v}-${i}`} className={inRange(r.v) ? 'hl' : undefined} data-v={r.v}>{r.nodes}</span>);
+  };
+  const renderRun = (r, i) => {
+    if (!r.q) return <span key={i}>{verses(r.toks)}</span>;
+    const q = r.q;
+    return (
+      <span key={i} className={`qb${selection?.quote === q.id ? ' on' : ''}`}>
+        <button type="button" lang="en" className="qb-src" onClick={() => onSelect({ quote: q.id })} aria-label={`Quoted from ${q.refs.join(' and ')}. Show the source`}>
+          {q.refs.join(' + ')}{q.lxx && <span className="qb-lxx"> · Greek OT</span>}
+        </button>
+        {verses(r.toks)}
+      </span>
+    );
+  };
+
   return (
     <article className={cls} lang={greek ? 'grc' : 'en'} aria-label={`${chapter.book} chapter ${chapter.chapter}, ${greek ? 'Greek' : 'Berean Standard Bible'}`}>
       {paragraphs.map((p, pi) => (
         <section key={pi}>
           {p.heading && <h3 className="sect" lang="en">{p.heading}</h3>}
-          <p>
-            {p.verses.map(([v, vi]) => (
-              <span key={v.v} className={inRange(v.v) ? 'hl' : undefined} data-v={v.v}>
-                <span className="vn" id={`v${v.v}`}>{v.v}</span>
-                {v.omitted ? (
-                  <button
-                    type="button"
-                    lang="en"
-                    className={`omitted${selection?.omitted === v.v ? ' on' : ''}`}
-                    onClick={() => onSelectOmitted(v.v)}
-                  >
-                    [verse not in the BSB]
-                  </button>
-                ) : greek ? (
-                  v.words.map((w, gi) => {
-                    const on = selection?.vi === vi && selection?.gi === gi;
-                    return (
-                      <span key={gi}>
-                        {gi > 0 && ' '}
-                        <span className={`gk b-${band(w.c)}${on ? ' on' : ''}${choice(v, gi) ? ' tcw' : ''}`} {...wordProps(vi, gi, on, greekTip(w))}>
-                          <span className="gk-g">{w.g}</span>{choice(v, gi) && mark}
-                          {interlinear && <span className="gk-e" lang="en">{gloss(w.e)}</span>}
-                        </span>
-                      </span>
-                    );
-                  })
-                ) : (
-                  v.chunks.map((c, ci) => {
-                    const on = selection?.vi === vi && selection?.ci === ci;
-                    return (
-                      <span key={ci}>
-                        {ci > 0 && ' '}
-                        {c.pre}
-                        <span className={`ch b-${band(v.words[c.m].c)}${on ? ' on' : ''}${chunkWords(c).some((gi) => choice(v, gi)) ? ' tcw' : ''}`} {...wordProps(vi, ci, on, englishTip(v, c))}>
-                          {c.t}{chunkWords(c).some((gi) => choice(v, gi)) && mark}
-                        </span>
-                        {c.p}
-                      </span>
-                    );
-                  })
-                )}{' '}
-              </span>
-            ))}
-          </p>
+          <p>{runs(p.verses.flatMap(([v, vi]) => verseTokens(v, vi))).map(renderRun)}</p>
         </section>
       ))}
       <Tooltip state={tip.state} />
@@ -129,3 +180,4 @@ function greekTip(word) {
     </>
   );
 }
+

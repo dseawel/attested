@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import WordEvidence from './WordEvidence.jsx';
 import ManuscriptLine from './ManuscriptLine.jsx';
 import { chunkWords } from '../lib/evidence.js';
@@ -8,12 +8,12 @@ import { useJson } from '../hooks/useData.js';
 import { englishFor } from '../lib/evidence.js';
 
 // The side panel (a bottom sheet on phones). Its header stays pinned while the evidence scrolls.
-export default function EvidencePanel({ book, chapter, catalog, selection, open, onClose, pron = 'erasmian', setPron }) {
+export default function EvidencePanel({ book, chapter, catalog, selection, open, onClose, quotes, ot, pron = 'erasmian', setPron }) {
   const sheet = useSwipeDown(onClose);
 
   // Each time the panel opens, or shows a different word, it starts from the top.
   const bodyRef = useRef(null);
-  const selKey = selection ? `${selection.omitted ?? ''}-${selection.vi}-${selection.gi}-${selection.ci}` : '';
+  const selKey = selection ? `${selection.quote ?? ''}-${selection.omitted ?? ''}-${selection.vi}-${selection.gi}-${selection.ci}` : '';
   useEffect(() => { if (bodyRef.current) bodyRef.current.scrollTop = 0; }, [selKey, open]);
 
   // Escape closes the panel anywhere on the page.
@@ -27,7 +27,11 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
   const lexicon = useJson(selection?.gi != null ? 'lexicon.json' : null).data;
 
   let title = null, body = null;
-  if (selection?.omitted) {
+  const quote = selection?.quote ? quotes?.find((q) => q.id === selection.quote) : null;
+  if (quote) {
+    title = { ref: `${verseLabel(book, chapter.chapter, quote.v)} · ${quote.kind === 'quote' ? 'Quotation' : 'Echo'}`, text: quote.refs.join(' + ') };
+    body = <QuoteCard quote={quote} chapter={chapter} ot={ot ?? {}} />;
+  } else if (selection?.omitted) {
     const v = chapter.verses.find((x) => x.v === selection.omitted);
     title = { ref: `${verseLabel(book, chapter.chapter, v.v)}`, text: 'Verse not in the BSB' };
     body = <OmittedVerse verse={v} catalog={catalog} />;
@@ -84,6 +88,74 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
       </div>
     </aside>
   );
+}
+
+// An Old Testament quotation or echo: the NT words, the OT passage (BSB, from the Hebrew), and
+// whether the wording follows the Greek OT. Sources are the BSB footnotes.
+function QuoteCard({ quote, chapter, ot }) {
+  const words = [];
+  for (const v of chapter.verses) {
+    const ranges = quote.span?.[v.v];
+    if (!ranges || !v.chunks) continue;
+    const inSpan = (g) => ranges.some(([a, b]) => g >= a && g <= b);
+    for (const c of v.chunks) if (chunkWords(c).some(inSpan)) words.push(`${c.pre ?? ''}${c.t}${c.p ?? ''}`);
+  }
+  const passage = (ref) => (
+    <section key={ref} className="qc-ot">
+      <h4>{ref} <a href={otUrl(ref)} target="_blank" rel="noopener">Read in context ↗</a></h4>
+      {ot[ref] && <Passage text={ot[ref]} />}
+    </section>
+  );
+  return (
+    <div className="qcard">
+      {(quote.lxx || quote.dss || quote.blend) && (
+        <p className="qc-tags">
+          {quote.lxx && <span>Follows the Greek OT (LXX)</span>}
+          {quote.dss && <span>Matches the Dead Sea Scrolls</span>}
+          {quote.blend && <span>Two passages blended</span>}
+        </p>
+      )}
+      {words.length > 0 && (
+        <section className="qc-nt">
+          <h4>The New Testament words</h4>
+          <blockquote>{words.join(' ')}</blockquote>
+        </section>
+      )}
+      {quote.refs.map(passage)}
+      <div className="qc-notes">
+        {quote.kind !== 'quote' && <p>Not a word-for-word quotation. The BSB points to this passage as the background the writer is echoing.</p>}
+        {quote.lxx && <p>The wording matches the Septuagint (LXX), the Greek translation of the Hebrew scriptures that most early Christians read. The Old Testament text above is translated from the Hebrew, so where the two differ, that is often why.</p>}
+        {quote.dss && <p>The wording matches a reading found in the Dead Sea Scrolls rather than the later standard Hebrew text.</p>}
+        {quote.blend && <p>The writer joins these passages into a single quotation.</p>}
+      </div>
+      {quote.also?.length > 0 && (
+        <details className="qc-also">
+          <summary>See also {quote.also.join(', ')}</summary>
+          {quote.also.map(passage)}
+        </details>
+      )}
+      <p className="qc-src">Sources noted in the BSB footnotes. Old Testament text: BSB.</p>
+    </div>
+  );
+}
+
+// Long passages (an echo of a whole law code) start trimmed.
+function Passage({ text }) {
+  const [all, setAll] = useState(false);
+  const long = text.length > 520;
+  const cut = long && !all ? `${text.slice(0, text.lastIndexOf(' ', 480))}…` : text;
+  return (
+    <>
+      <blockquote>{cut}</blockquote>
+      {long && <button type="button" className="qc-more" onClick={() => setAll((a) => !a)}>{all ? 'Show less' : 'Show the whole passage'}</button>}
+    </>
+  );
+}
+
+function otUrl(ref) {
+  const m = ref.match(/^(.+?) (\d+):/);
+  const book = m[1] === 'Psalm' ? 'psalms' : m[1] === 'Song of Solomon' ? 'songs' : m[1].toLowerCase().replace(/ /g, '_');
+  return `https://biblehub.com/bsb/${book}/${m[2]}.htm`;
 }
 
 function GoDeeper({ note }) {
