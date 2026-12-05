@@ -9,7 +9,7 @@ import BsbLink from './BsbLink.jsx';
 // The Parallels tool's controls: the order the Gospels were written in, which one you're authoring,
 // which passage, and the tool's explainer.
 // After you scroll, the dropdowns fold into one line of small text with a chevron to open them again.
-export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer, passageId, folded, onUnfold, onFold }) {
+export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer, passageId, folded, onUnfold }) {
   const passages = passagesFor(index, writer);
   const toPassage = (p, w = writer) => go({ tool: 'parallels', passage: p.n, writer: w });
   // Switch who's writing, staying on this passage if that Gospel has it.
@@ -42,9 +42,6 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
             </select>
           </label>
           {cur && <button type="button" onClick={() => onUnfold('passage-picker')} aria-label="Choose another passage"><span className="bf-k">Passage</span> {cur.refs[writer]} · {cur.title}</button>}
-          <button type="button" className="bf-more" onClick={() => onUnfold()} aria-expanded="false" aria-label="Show the order, writer and passage controls">
-            <svg className="bf-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </button>
         </div>
         <HowLink section="parallels" on={route.about} />
         {WRITERS[writer] && <a className={`profile-link${route.profile ? ' on' : ''}`} href={profileUrl(writer)}>{GOSPELS[writer].name}’s choices</a>}
@@ -73,11 +70,6 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
           <PassagePicker inputId="passage-picker" passages={passages} writer={writer} value={passageId} onPick={(p) => toPassage(p)} />
         </div>
       </nav>
-      {onFold && (
-        <button type="button" className="bar-unfold" onClick={onFold} aria-expanded="true" aria-label="Hide the controls">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-      )}
       <HowLink section="parallels" on={route.about} />
       {/* The writer's profile: what they kept, left out, added and reworded. */}
       {WRITERS[writer] && (

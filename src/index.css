@@ -35,6 +35,7 @@
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
+html, body { overscroll-behavior: none; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); overflow-x: clip; }
 button, input, select { font: inherit; color: inherit; }
 a { color: var(--sel); }
@@ -966,7 +967,7 @@ a { color: var(--sel); }
 .study-nav a:hover { color: var(--ink); background: var(--soft); }
 .study-nav a[aria-current] { color: var(--tool); background: color-mix(in srgb, var(--tool) 12%, transparent); }
 .study-sec { scroll-margin-top: calc(var(--top, 0px) + 12px); }
-.study .books-head { position: static; box-shadow: none; clip-path: none; padding: 0; }
+.study .books-head { padding: 8px 0; }
 .study .study-sec + .study-sec { margin-top: 44px; }
 .sbs-list { list-style: none; margin: 0; padding: 0; columns: 2 300px; column-gap: 24px; }
 .sbs-list li { break-inside: avoid; border-bottom: 1px solid var(--line); }
@@ -1082,3 +1083,96 @@ td .cn-m.s-Y { background: color-mix(in srgb, var(--tool) 9%, transparent); }
 .books-sheet .books-head { background: var(--sheet); box-shadow: 0 0 0 100vmax var(--sheet); }
 .books-sheet .seg { background: var(--bg); }
 .books-sheet .era-label, .books-sheet .eras { background: transparent; }
+
+/* ---------- word studies ---------- */
+.wordstudy .books-head h1 [lang='grc'] { font: 600 clamp(32px, 5vw, 44px)/1.1 var(--serif); }
+.ws-sub { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; color: var(--mute); margin: 8px 0 0; }
+.ws-sub b { color: var(--ink); font-weight: 600; }
+.ws-sub a { color: var(--tool); text-decoration: none; }
+.ws-renders, .ws-books { list-style: none; margin: 0; padding: 0; }
+.ws-r { display: grid; grid-template-columns: minmax(0, 14em) minmax(0, 1fr) 3.5em; gap: 12px; align-items: center; width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 9px 0; cursor: pointer; text-align: left; font: inherit; color: var(--ink); }
+.ws-r:hover .ws-t, .ws-renders li.open .ws-t { color: var(--tool); }
+.ws-t { font: 400 16px/1.3 var(--serif); }
+.ws-bar { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--tool) 10%, transparent); overflow: hidden; }
+.ws-bar i { display: block; height: 100%; background: var(--tool); border-radius: 4px; }
+.ws-n { font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; color: var(--mute); }
+.ws-places { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 14px; }
+.ws-places button { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 4px 11px; font-size: 13px; cursor: pointer; color: var(--ink); }
+.ws-places button:hover { border-color: var(--tool); color: var(--tool); }
+.ws-places .ws-more { border-style: dashed; color: var(--tool); }
+.ws-books li { display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr) 3.5em; gap: 12px; align-items: center; padding: 4px 0; font-size: 14px; }
+@media (max-width: 600px) { .ws-r { grid-template-columns: minmax(0, 1fr) 30% 3em; } .ws-books li { grid-template-columns: 8em minmax(0, 1fr) 3em; } }
+
+/* Study: each section's heading pins under the header while you're in that section. */
+.study .books-head, .study .study-sec > h2 { position: sticky; top: var(--top, 0px); z-index: 5; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+.study .study-sec > h2 { padding: 10px 0 8px; margin: 0 0 4px; }
+
+/* ---------- Study: the first five centuries ---------- */
+.bt { margin: 10px 0 0; }
+.bt-toggles { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.bt-tg { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 13px; font: 500 13.5px/1 var(--sans); color: var(--mute); cursor: pointer; }
+.bt-tg i { width: 12px; height: 12px; border-radius: 3px; background: var(--line); }
+.bt-tg[aria-pressed='true'] { color: var(--ink); border-color: var(--ink); }
+.bt-tg.t-events[aria-pressed='true'] i { background: light-dark(#b45309, #f0b45e); }
+.bt-tg.t-books[aria-pressed='true'] i { background: light-dark(#c9c4f2, #4a438f); }
+.bt-tg.t-papyri[aria-pressed='true'] i { background: light-dark(#a16207, #d6a347); }
+.bt-tg.t-codices[aria-pressed='true'] i { background: light-dark(#0f766e, #5ec8b8); }
+.bt-chart { position: relative; }
+.bt-band { margin: 0 0 14px; }
+.bt-band h4 { font: 600 12px/1.3 var(--sans); color: var(--mute); margin: 0 0 4px; }
+.bt-track { position: relative; }
+.bt-bk { position: absolute; top: 0; height: 13px; min-width: 4px; border: 0; padding: 0; border-radius: 3px; background: var(--bk); cursor: pointer; }
+.bt-bk span { position: absolute; left: calc(100% + 4px); top: 0; font: 500 11px/13px var(--sans); color: var(--bk-ink); white-space: nowrap; }
+.bt-bk:hover span { text-decoration: underline; }
+.bt-bk:hover, .bt-ms:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
+.bt-ms { position: absolute; border: 0; padding: 0; border-radius: 2px; cursor: pointer; overflow: hidden; }
+.bt-pap { background: light-dark(#d6a347, #a16207); }
+.bt-cod { background: color-mix(in srgb, var(--tool-study) 70%, transparent); color: light-dark(#fff, #0f1114); }
+.bt-ms.lab { display: flex; align-items: center; }
+.bt-ms.lab span { font: 600 10.5px/1 var(--sans); padding: 0 4px; white-space: nowrap; }
+.bt-lines { position: absolute; inset: 0; pointer-events: none; }
+.bt-lines span { position: absolute; top: 18px; bottom: 18px; border-left: 1px dashed light-dark(#e3b27a, #7a5a2c); }
+.bt-ev { position: absolute; transform: translateX(-4px); border: 0; background: none; padding: 0 0 0 8px; font: 500 11.5px/20px var(--sans); color: light-dark(#92400e, #f0b45e); white-space: nowrap; cursor: pointer; }
+.bt-ev::before { content: ''; position: absolute; left: 0; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.bt-ev:hover { text-decoration: underline; }
+.bt-axis { border-top: 1px solid var(--line); padding-top: 2px; }
+.bt-axis .bt-track { height: 16px; }
+.bt-axis.top { border-top: 0; border-bottom: 1px solid var(--line); padding: 0 0 2px; margin-bottom: 10px; }
+.bt-axis i { position: absolute; transform: translateX(-50%); font: 400 11px/1 var(--sans); font-style: normal; color: var(--mute); }
+.bt-note { min-height: 2.5em; font-size: 14px; margin: 0 0 10px; }
+@media (max-width: 700px) {
+  .bt-scroll { overflow-x: auto; overscroll-behavior-x: none; margin-right: -16px; padding-right: 16px; }
+  .bt-chart { min-width: 640px; }
+  .bt-ev { font-size: 10.5px; }
+}
+.bt-tip { position: absolute; z-index: 3; transform: translateX(-50%); width: max-content; max-width: 260px; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.14); padding: 8px 11px; font: 400 12.5px/1.4 var(--sans); color: var(--ink); }
+.bt-tip b { font-weight: 600; }
+.bt-tip span { display: block; color: var(--mute); }
+.bt-tip span:nth-of-type(1) { color: var(--ink); }
+.bt-heads { position: relative; height: 20px; }
+.bt-heads h4 { position: absolute; top: 0; left: 0; margin: 0; white-space: nowrap; }
+.bt-bd { position: absolute; transform: translateX(-4px); border: 0; background: none; padding: 0 0 0 12px; font: 500 11px/16px var(--sans); color: var(--bk-ink); white-space: nowrap; cursor: pointer; }
+.bt-bd::before { content: ''; position: absolute; left: 0; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--bk); border: 1.5px solid var(--bk-ink); }
+.bt-bd:hover { text-decoration: underline; }
+
+/* ---------- About: contents and Study list ---------- */
+.about-toc { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font-size: 14.5px; }
+.about h4 { font: 600 14px/1.3 var(--sans); margin: 12px 0 4px; }
+.about section > div[id] { scroll-margin-top: 16px; }
+.about section > div[id] + div[id] { margin-top: 22px; }
+.about-study { display: grid; gap: 10px; margin: 10px 0 0; }
+.about-study div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.about-study dt { font-weight: 600; font-size: 15px; }
+.about-study dd { margin: 0; font-size: 14.5px; }
+@media (max-width: 600px) { .about-study div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+/* "English under each word": under the title, inside the sticky header. */
+.ilin-tog { display: flex; width: max-content; align-items: center; gap: 8px; margin-top: 10px; font: 500 14.5px/1.2 var(--sans); color: var(--ink); cursor: pointer; }
+.ilin-tog input { width: 17px; height: 17px; margin: 0; accent-color: var(--sel); }
+.ch-head.compact .ilin-tog { margin-top: 3px; font-size: 12.5px; gap: 6px; }
+.ch-head.compact .ilin-tog input { width: 14px; height: 14px; }
+
+/* ---------- Greek hover tips ---------- */
+[data-tip] { cursor: help; }
+.tip-layer { position: fixed; z-index: 1000; transform: translate(-50%, -100%); max-width: 260px; width: max-content; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 7px; padding: 6px 10px; font: 500 13px/1.35 var(--sans); box-shadow: 0 4px 14px rgb(0 0 0 / 0.18); }
+.tip-layer.below { transform: translate(-50%, 0); }
+.line [data-tip]:hover, .st [data-tip]:hover, .note [data-tip]:hover { background: color-mix(in srgb, var(--sel) 16%, transparent); border-radius: 3px; }

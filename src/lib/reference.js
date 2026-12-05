@@ -69,6 +69,7 @@ const WRITER_SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 export function refToHash(ref) {
   if (ref.about) return ref.anchor ? `#${ref.anchor}` : '#about';
   if (ref.books) return '#books';
+  if (ref.word) return `#word-${ref.word}`;
   if (ref.tool === 'study') {
     let h = '#study';
     if (ref.section) h += `-${ref.section}`;
@@ -94,6 +95,8 @@ export function hashToRef(hash) {
   if (h === 'about' || h.startsWith('about-')) return { about: true, anchor: h };
   // Study: #study, #study-tours, #study-side-by-side-judas (and the old #books, the timeline)
   if (h === 'books') return { tool: 'text', books: true };
+  const wd = h.match(/^word-(\d+)$/);
+  if (wd) return { tool: 'text', word: wd[1] };
   const st = h.match(/^study(?:-(side-by-side)(?:-([a-z0-9-]+))?|-([a-z-]+))?$/);
   if (st) return { tool: 'study', section: st[1] ?? studySection(st[3]), item: st[2] ?? null };
   // A writer's profile: #profile-luke
@@ -131,6 +134,7 @@ export function refToPath(ref) {
     return section ? `/how-it-works#${section}` : '/how-it-works';
   }
   if (ref.books) return '/books';
+  if (ref.word) return `/word/${ref.word}`;
   if (ref.tool === 'study') {
     let p = '/study';
     if (ref.section) p += `/${ref.section}`;
@@ -159,6 +163,7 @@ export function pathToRef(pathname, hash = '') {
     return { about: true, anchor: section ? `about-${section}` : 'about' };
   }
   if (parts[0] === 'books') return { tool: 'text', books: true };
+  if (parts[0] === 'word' && /^\d+$/.test(parts[1] ?? '')) return { tool: 'text', word: String(Number(parts[1])) };
   if (parts[0] === 'study') return { tool: 'study', section: studySection(parts[1]), item: parts[1] === 'side-by-side' ? parts[2] ?? null : null };
   if (parts[0] === 'gp' && parts[1] === 'profile' && WRITERS[parts[2]]) return { tool: 'parallels', profile: WRITERS[parts[2]] };
   if (parts[0] === 'gp') {
@@ -186,4 +191,6 @@ export function locationToRef() {
 }
 // The timeline on its own, under the New Testament header (from the order control).
 export const booksUrl = () => refToUrl({ tool: 'text', books: true });
+// A word study: every place a Greek word appears (by Strong's number, G1401 -> /word/1401).
+export const wordUrl = (strongs) => refToUrl({ tool: 'text', word: String(Number(String(strongs).replace(/\D/g, ''))) });
 export const studyUrl = (section = null, item = null) => refToUrl({ tool: 'study', section, item });

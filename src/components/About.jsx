@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
-import { refToUrl } from '../lib/reference.js';
+import { aboutUrl, refToUrl, studyUrl } from '../lib/reference.js';
 import { bookBySlug } from '../data/books.js';
 import { SUGGEST_URL } from '../config.js';
 import Timeline from './Timeline.jsx';
 import { useChapter } from '../hooks/useData.js';
 import { EDITION_GROUPS, STATUS, statusFor } from '../lib/evidence.js';
-import { FURTHER_READING, GOSPEL_DATES } from '../data/scholarship.js';
+import { DATES_SOURCE, FURTHER_READING, GOSPEL_DATES } from '../data/scholarship.js';
 
 // The explainer: what Attested shows, how to read it, and where everything comes from.
 export default function About({ catalog, book = bookBySlug('mark'), anchor, scroller }) {
@@ -18,89 +18,133 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
   return (
     <main className="about">
       <header className="about-head">
-        <h1>Reading the evidence</h1>
+        <h1>How Attested works</h1>
         <p className="lede">
-          Attested shows, word by word, how confident we can be that the Greek behind an English Bible is what the author
-          wrote. It does this by checking every word against the earliest surviving manuscripts.
+          Attested is three ways of reading the New Testament the way historians read it. <b>The New Testament</b> shows,
+          word by word, how well the earliest manuscripts support the Greek behind an English Bible. <b>Gospel Parallels</b> shows
+          how the Gospel writers used one another’s work. <b>Study</b> gathers the bigger questions: when the books were written,
+          who wrote them, and how they became one book.
         </p>
+        <nav className="about-toc" aria-label="On this page">
+          <a href={aboutUrl('nt')}>The New Testament</a>
+          <a href={aboutUrl('score')}>How the score works</a>
+          <a href={aboutUrl('parallels')}>Gospel Parallels</a>
+          <a href={aboutUrl('study')}>Study</a>
+          <a href={aboutUrl('sources')}>Sources</a>
+        </nav>
       </header>
 
-      <section id="about-example">
-        <h2>One example</h2>
-        <Example />
-      </section>
+      <section id="about-nt">
+        <h2>The New Testament</h2>
+        <div id="about-example">
+          <h3>One example</h3>
+          <Example />
+        </div>
 
-      <section id="about-reading">
-        <h2>How to read it</h2>
-        <ul className="legend">
-          <li><span className="u b-likely">dotted gray</span> 70–89: likely original; a few manuscripts differ.</li>
-          <li><span className="u b-contested">amber</span> 50–69: contested; the manuscripts are divided.</li>
-          <li><span className="u b-doubtful">red</span> under 50: doubtful; most early manuscripts read something else.</li>
-          <li>No underline: 90 or above. Most words in Mark are read the same way by every early manuscript that survives.</li>
-        </ul>
-        <p>Every word is shaded by how well the early manuscripts support it, and each chapter opens with its confidence strip and the manuscript timeline.</p>
-        <p>Hover over a word to see its Greek. Select it to open the evidence: each manuscript’s reading, oldest first, written in capitals as the scribe wrote it. Sacred names such as ΘΥ (God) carry the scribes’ overline.</p>
-        <p>Switch to <b lang="grc">Ἑλληνικά</b> to read the Greek itself. Hovering a Greek word shows its English, and “Show English under each word” turns the page into an interlinear. The Greek has no punctuation here, and neither did the earliest manuscripts.</p>
-        <dl className="statuses">
-          {Object.entries(STATUS).map(([k, s]) => (
-            <div key={k}><dt><span className={`st ${s.tone}`}>{s.label}</span></dt><dd>{STATUS_HELP[k]}</dd></div>
-          ))}
-        </dl>
-      </section>
+        <div id="about-reading">
+          <h3>How to read it</h3>
+          <ul className="legend">
+            <li><span className="u b-likely">dotted gray</span> 70–89: likely original; a few manuscripts differ.</li>
+            <li><span className="u b-contested">amber</span> 50–69: contested; the manuscripts are divided.</li>
+            <li><span className="u b-doubtful">red</span> under 50: doubtful; most early manuscripts read something else.</li>
+            <li>No underline: 90 or above. Most words in the New Testament are read the same way by every early manuscript that survives.</li>
+          </ul>
+          <p>Every word is shaded by how well the early manuscripts support it, and each chapter opens with its confidence strip and the manuscript timeline.</p>
+          <p>Hover over a word to see its Greek. Select it to open the evidence: each manuscript’s reading, oldest first, written in capitals as the scribe wrote it. Sacred names such as ΘΥ (God) carry the scribes’ overline.</p>
+          <p>Switch to <b lang="grc">Ἑλληνικά</b> to read the Greek itself. Hovering a Greek word shows its English, and “Show English under each word” turns the page into an interlinear. The Greek has no punctuation here, and neither did the earliest manuscripts.</p>
+          <p>The ← and → keys turn the page, here and in Gospel Parallels. Use “Canonical order” at the top to read the books in the order they were written instead. A ◆ marks a word where translating it takes a judgment call; select it to see the choice.</p>
+          <dl className="statuses">
+            {Object.entries(STATUS).map(([k, s]) => (
+              <div key={k}><dt><span className={`st ${s.tone}`}>{s.label}</span></dt><dd>{STATUS_HELP[k]}</dd></div>
+            ))}
+          </dl>
+        </div>
 
-      <section id="about-bsb">
-        <h2>Why the Berean Standard Bible</h2>
-        <p>Both tools show the English of the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a> (BSB), a modern English translation.</p>
-        <p>It is in the public domain, so the whole text can be shown freely. It is published with a word-by-word alignment to the Greek, which is what makes hovering over an English word possible. And it is a modern, readable translation.</p>
-        <p className="callout">
-          <b>The score is about the Greek, not the English.</b> It measures how confident we can be that a Greek word is what the
-          author wrote. Whether the BSB translates that word well is a separate question that Attested does not try to answer.
-        </p>
-      </section>
+        <div id="about-quotations">
+          <h3>Old Testament quotations</h3>
+          <p>Where a writer quotes the Old Testament, the quotation is set off with a rule in the margin and labeled with its source. Select the label to read the Old Testament verse beside it.</p>
+          <p>Many quotations follow the Septuagint, the Greek translation of the Hebrew scriptures that most early Christians read, and these are marked “Greek OT.” A few match the Dead Sea Scrolls rather than the later standard Hebrew text, and some blend two passages into one. Which verses are quoted, and where each quotation begins and ends, come from the BSB’s own footnotes and quotation marks.</p>
+        </div>
 
-      <section id="about-manuscripts">
-        <h2>The manuscripts</h2>
-        <p>
-          Attested uses every early Greek witness in the Center for New Testament Restoration’s open transcriptions: manuscripts,
-          amulets and other fragments, and quotations in early Christian writers. For {book.name} that is {catalog.witnesses.length} witnesses,
-          shown below with the dates the CNTR gives them.
-        </p>
-        <Timeline catalog={catalog} book={book} />
-        <p className="small">Manuscript dates are estimates, mostly from handwriting, so they are shown as ranges. Hundreds of later copies exist and are not included yet.</p>
+        <div id="about-words">
+          <h3>Word studies</h3>
+          <p>Select a word and choose “Word study” to see every place that Greek word appears in the New Testament and each way the BSB translates it, most common first. It shows how much a translator decides: one Greek word can become a dozen English ones.</p>
+          <p className="small">Words are matched by Strong’s number. Small words the BSB adds around a translation (“of the,” “a”) are folded away, and singular and plural are counted together, so the list shows real choices rather than grammar.</p>
+        </div>
+
+        <div id="about-manuscripts">
+          <h3>The manuscripts</h3>
+          <p>
+            Attested uses every early Greek witness in the Center for New Testament Restoration’s open transcriptions: manuscripts,
+            amulets and other fragments, and quotations in early Christian writers. For {book.name} that is {catalog.witnesses.length} witnesses,
+            shown below with the dates the CNTR gives them.
+          </p>
+          <Timeline catalog={catalog} book={book} />
+          <p className="small">Manuscript dates are estimates, mostly from handwriting, so they are shown as ranges. Hundreds of later copies exist and are not included yet.</p>
+        </div>
       </section>
 
       <section id="about-score">
-        <h2>How the score is calculated</h2>
+        <h2>How the score works</h2>
         <p>Each witness that preserves the spot gets a weight. Older is heavier: weight = (600 − date) ÷ 400, kept between 0.25 and 1. Amulets, fragments and quotations in early writers count half, because they often quote loosely. Words lost to damage are left out, not counted against the word.</p>
         <p>The score is the weighted share of witnesses that read the word. Spelling differences and changes in word order still count as agreement; a different grammatical form counts half.</p>
         <WorkedExample catalog={catalog} />
         <p className="small">What the score does not do yet: it doesn’t account for manuscripts that copy from one another, and it ignores internal evidence such as scribes’ habits. Professional editions weigh both. The ending of Mark (16:9–20) is the clearest case where the scholarly verdict is stronger than the score.</p>
-      </section>
 
-      <section id="about-editions">
-        <h2>The printed editions</h2>
-        <p>Each word also shows whether four printed Greek New Testaments include it. They don’t affect the score, which comes only from the manuscripts. They fall into two traditions, and a variant is often a split between them.</p>
-        {EDITION_GROUPS.map((g) => (
-          <div key={g.key} className="ed-group">
-            <h3>{g.label}</h3>
-            <ul>{g.items.map((e) => <li key={e.id}><b>{e.short}</b>: {e.name}. {e.about}</li>)}</ul>
-          </div>
-        ))}
-        <p className="small">The Nestle–Aland text used by most modern translations is copyrighted, so it isn’t shown. Westcott–Hort and the SR stand in for it reasonably well.</p>
-      </section>
-
-      <section id="about-dates">
-        <h2>When the Gospels were written</h2>
-        <div className="gospels">
-          {GOSPEL_DATES.books.map((b) => (
-            <div key={b.name} className="gospel"><b>{b.name}</b><span>{b.label}</span></div>
+        <div id="about-editions">
+          <h3>The printed editions</h3>
+          <p>Each word also shows whether four printed Greek New Testaments include it. They don’t affect the score, which comes only from the manuscripts. They fall into two traditions, and a variant is often a split between them.</p>
+          {EDITION_GROUPS.map((g) => (
+            <div key={g.key} className="ed-group">
+              <h4>{g.label}</h4>
+              <ul>{g.items.map((e) => <li key={e.id}><b>{e.short}</b>: {e.name}. {e.about}</li>)}</ul>
+            </div>
           ))}
+          <p className="small">The Nestle–Aland text used by most modern translations is copyrighted, so it isn’t shown. Westcott–Hort and the SR stand in for it reasonably well.</p>
         </div>
-        <p className="small">
-          Source: <a href={GOSPEL_DATES.url} target="_blank" rel="noopener">{GOSPEL_DATES.source} ↗</a>.
-          These dates follow mainstream historical-critical scholarship; some traditional scholars date certain books earlier.
-          Dates for the rest of the New Testament will come with those books.
-        </p>
+
+        <div id="about-bsb">
+          <h3>Why the Berean Standard Bible</h3>
+          <p>All three tabs show the English of the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a> (BSB), a modern English translation.</p>
+          <p>It is in the public domain, so the whole text can be shown freely. It is published with a word-by-word alignment to the Greek, which is what makes hovering over an English word possible. And it is a modern, readable translation.</p>
+          <p className="callout">
+            <b>The score is about the Greek, not the English.</b> It measures how confident we can be that a Greek word is what the
+            author wrote. Whether the BSB translates that word well is a separate question that Attested does not try to answer.
+          </p>
+        </div>
+      </section>
+
+      <section id="about-parallels">
+        <h2>Gospel Parallels</h2>
+        <p>Matthew, Mark and Luke share so much wording that scholars agree one or more of them copied from another. Gospel Parallels lets you sit at a Gospel writer’s desk: choose the Gospel you are writing and the order the three were written in, and your sources appear beside your text, with every word you took from them highlighted.</p>
+        <ul>
+          <li><b>Highlighted in a source’s color:</b> the identical Greek word, copied word for word.</li>
+          <li><b>Dotted underline:</b> the same word in a different form, such as a changed tense or case. An adaptation.</li>
+          <li><b>Unmarked:</b> the writer’s own words. In a source column, unmarked words are ones the writer left out.</li>
+        </ul>
+        <h3>How the overlap is found</h3>
+        <p>The comparison is made in Greek, not English. For each passage, the Greek words of two Gospels are lined up in order, matching identical word forms first and then the same word in another form (by dictionary entry). Very common words such as “the,” “and” and “but” only count when they sit next to other copied words, so coincidences don’t inflate the figures. The results are then mapped onto the BSB English through its word-by-word alignment.</p>
+        <h3>The order of writing</h3>
+        <p>Most scholars think Mark was written first. The most widely held view, the Two-Source Hypothesis, says Matthew and Luke each used Mark independently, plus a lost collection of sayings called Q. To see that view, choose Mark first, write Luke, and switch Matthew off as a source. Choosing Mark → Matthew → Luke with both sources on shows the Farrer hypothesis, argued by Mark Goodacre, in which Luke also knew Matthew. Other orders, such as the Griesbach hypothesis (Matthew → Luke → Mark), are there to explore too.</p>
+        <h3 id="about-choices">The writers’ choices</h3>
+        <p>Each Gospel has a page of its author’s choices: what they kept from Mark, what they left out, what they wrote themselves, and how they reworded what they kept. What a writer chose not to copy says as much about their aims as what they added.</p>
+        <p className="small">The counts come from the word-by-word comparison, section by section (the BSB’s headings), not from which stories the synopsis pairs: a section of Mark counts as kept when a writer reproduces at least a fifth of its words, and as partly kept from a tenth. Stories Matthew and Luke share without Mark, the material usually assigned to Q, are found by the phrases they share. The summaries of each writer’s themes are drafts of common scholarly readings, and every point links to its verses.</p>
+        <p className="small">The comparison is computed, not hand-checked, and it only sees the order of words, so material that was moved around may show as the writer’s own. Shared wording shows a literary relationship, not by itself who copied whom. The authors are named by tradition; the Gospels themselves are anonymous.</p>
+        <p className="small"><b>Credit.</b> The table of parallel passages is adapted from Burton H. Throckmorton Jr., <i>Gospel Parallels: A Comparison of the Synoptic Gospels</i>, 5th ed. (Nashville: Thomas Nelson, 1992), a classic synopsis first published in 1949. The English shown here is the BSB, not the NRSV used in that book, and the word-level comparison is our own, computed from the Greek.</p>
+      </section>
+
+      <section id="about-study">
+        <h2>Study</h2>
+        <p>Study gathers the questions that cross the whole New Testament. Each part opens passages in the reader with their manuscript evidence.</p>
+        <dl className="about-study">
+          <div><dt><a href={studyUrl('timeline')}>Timeline</a></dt><dd>When each book was probably written, when the surviving copies were made, and what was happening around them, from Jesus’ death to the Council of Carthage. Book dates follow Bart Ehrman’s estimates; mainstream scholarship broadly agrees, though some scholars date certain books earlier. Event dates are the usual historical estimates.</dd></div>
+          <div><dt><a href={studyUrl('threads')}>Threads</a></dt><dd>One question followed through the books in the order they were written.</dd></div>
+          <div><dt><a href={studyUrl('tours')}>Tours</a></dt><dd>Guided walks through the best-known variants, one stop at a time, each with its evidence open.</dd></div>
+          <div><dt><a href={studyUrl('side-by-side')}>Side by side</a></dt><dd>Accounts of the same event set in columns, without commentary, so the differences speak for themselves.</dd></div>
+          <div><dt><a href={studyUrl('authorship')}>Authorship</a></dt><dd>Evidence on the six letters in Paul’s name whose authorship is disputed. The main measure is new vocabulary: many random 600-word samples of each letter, counting the words that appear nowhere in Paul’s undisputed letters. Equal samples matter, because long letters naturally use more rare words. Letters nobody thinks Paul wrote (Hebrews, James, 1 Peter, 1 John) give the baseline. Rates of marker words scholars point to are shown too. The standard style test on common words can’t separate Paul from those letters at these lengths, so it is reported only as a caution.</dd></div>
+          <div><dt><a href={studyUrl('canon')}>Canon</a></dt><dd>Which early lists and Bibles included which books, and which books were debated, from Marcion to the Syriac Peshitta, as summarized in Bruce Metzger’s <i>The Canon of the New Testament</i>, Lee McDonald’s <i>The Formation of the Biblical Canon</i> and Bart Ehrman’s <i>Lost Scriptures</i>.</dd></div>
+          <div><dt><a href={studyUrl('choices')}>Translation choices</a></dt><dd>Words where turning the Greek into English takes a judgment call that shapes belief or practice, marked ◆ in the text.</dd></div>
+        </dl>
       </section>
 
       <section id="about-reading-list">
@@ -120,22 +164,6 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
         ))}
       </section>
 
-      <section id="about-parallels">
-        <h2>Gospel Parallels: how the Gospel writers used each other</h2>
-        <p>Matthew, Mark and Luke share so much wording that scholars agree one or more of them copied from another. Gospel Parallels lets you sit at a Gospel writer’s desk: choose the Gospel you are writing and the order the three were written in, and your sources appear beside your text, with every word you took from them highlighted.</p>
-        <ul>
-          <li><b>Highlighted in a source’s color:</b> the identical Greek word, copied word for word.</li>
-          <li><b>Dotted underline:</b> the same word in a different form, such as a changed tense or case. An adaptation.</li>
-          <li><b>Unmarked:</b> the writer’s own words. In a source column, unmarked words are ones the writer left out.</li>
-        </ul>
-        <h3>How the overlap is found</h3>
-        <p>The comparison is made in Greek, not English. For each passage, the Greek words of two Gospels are lined up in order, matching identical word forms first and then the same word in another form (by dictionary entry). Very common words such as “the,” “and” and “but” only count when they sit next to other copied words, so coincidences don’t inflate the figures. The results are then mapped onto the BSB English through its word-by-word alignment.</p>
-        <h3>The order of writing</h3>
-        <p>Most scholars think Mark wrote first. The most widely held view, the Two-Source Hypothesis, says Matthew and Luke each used Mark independently, plus a lost collection of sayings called Q. To see that view, choose Mark first, write Luke, and switch Matthew off as a source. Choosing Mark → Matthew → Luke with both sources on shows the Farrer hypothesis, argued by Mark Goodacre, in which Luke also knew Matthew. Other orders, such as the Griesbach hypothesis (Matthew → Luke → Mark), are there to explore too.</p>
-        <p className="small">The comparison is computed, not hand-checked, and it only sees the order of words, so material that was moved around may show as the writer’s own. Shared wording shows a literary relationship, not by itself who copied whom. Titles use the BSB’s section headings where one begins.</p>
-        <p className="small"><b>Credit.</b> The table of parallel passages is adapted from Burton H. Throckmorton Jr., <i>Gospel Parallels: A Comparison of the Synoptic Gospels</i>, 5th ed. (Nashville: Thomas Nelson, 1992), a classic synopsis first published in 1949. The English shown here is the BSB, not the NRSV used in that book, and the word-level comparison is our own, computed from the Greek.</p>
-      </section>
-
       <section id="about-suggest">
         <h2>Suggest something</h2>
         <p>
@@ -150,14 +178,16 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
       <section id="about-sources">
         <h2>Sources, license and the name</h2>
         <ul>
-          <li>English text, Greek alignment (used for both tools), headings and paragraphs: the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>, public domain.</li>
+          <li>English text, Greek alignment, headings, paragraphs and the footnotes behind the Old Testament quotations: the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>, public domain.</li>
           <li>Manuscript transcriptions and the Statistical Restoration: Alan Bunning, <a href="https://greekcntr.org" target="_blank" rel="noopener">Center for New Testament Restoration</a>, CC BY-SA 4.0. Attested’s collation data is shared under the same license.</li>
+          <li>Manuscript dates: the CNTR’s own catalog (<a href="https://greekcntr.org/manuscripts/">greekcntr.org/manuscripts</a>), which draws on the INTF list and Trismegistos. Manuscript detail pages: the INTF’s <a href="https://ntvmr.uni-muenster.de" target="_blank" rel="noopener">New Testament Virtual Manuscript Room</a>.</li>
           <li>Meanings of manuscripts’ different words: glosses from STEPBible’s Translators Brief lexicon (TBESG), by Tyndale House Cambridge, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; word forms matched using CNTR’s Statistical Restoration.</li>
-          <li>Audio: the Berean Standard Bible read by Bob Souer, from <a href="https://biblehub.com/downloads.htm">Bible Hub</a>; the narration is dedicated to the public domain. Verse timings are our own, computed from the recording.</li>
+          <li>Dates of the books: <a href={DATES_SOURCE.url} target="_blank" rel="noopener">Bart Ehrman’s synopsis of each book ↗</a>; for the Gospels, <a href={GOSPEL_DATES.url} target="_blank" rel="noopener">{GOSPEL_DATES.source} ↗</a>.</li>
+          <li>Early canon lists: Bruce Metzger, <i>The Canon of the New Testament</i>; Lee McDonald, <i>The Formation of the Biblical Canon</i>; Bart Ehrman, <i>Lost Scriptures</i>.</li>
           <li>Parallel passages: adapted from Burton H. Throckmorton Jr., <i>Gospel Parallels</i>, 5th ed. (Thomas Nelson, 1992).</li>
-          <li>Manuscript dates: the CNTR’s own catalog (<a href="https://greekcntr.org/manuscripts/">greekcntr.org/manuscripts</a>), which draws on the INTF list and Trismegistos.</li>
+          <li>Audio: the Berean Standard Bible read by Bob Souer, from <a href="https://biblehub.com/downloads.htm">Bible Hub</a>; the narration is dedicated to the public domain. Verse timings are our own, computed from the recording.</li>
         </ul>
-        <p><b>Why “Attested”?</b> In textual criticism a reading is attested when manuscripts support it, and scholars call those manuscripts witnesses. “Attest” and “testament” share a Latin root, <i>testis</i>, a witness. The mark is a Greek capital alpha under a short line, after the overline scribes drew above sacred names in the manuscripts.</p>
+        <p><b>Why “Attested”?</b> In textual criticism a reading is attested when manuscripts support it, and scholars call those manuscripts witnesses. “Attest” and “testament” share a Latin root, <i>testis</i>, a witness. The mark is a Greek capital alpha in the style of the early manuscripts, with their bent crossbar, under the overline scribes drew above sacred names.</p>
       </section>
     </main>
   );

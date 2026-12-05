@@ -6,13 +6,17 @@
 //   "~"  prefix  word supplied by the editor (not visible in the manuscript)
 //   "="  prefix  nomen sacrum (abbreviated sacred name)
 //   "^"  after a letter: letter missing;  "%" after a letter: letter damaged
+import { useJson } from '../hooks/useData.js';
+import { msTip } from '../lib/greekTips.js';
+
 export default function ManuscriptLine({ tokens, hit, missing }) {
+  const lex = useJson('ms-words.json').data;
   return (
     <div className="line" lang="grc">
       {tokens.map((t, i) => (
         <span key={i}>
           {i > 0 && ' '}
-          <Token raw={t} hit={i === hit} />
+          <span data-tip={msTip(lex, t)}><Token raw={t} hit={i === hit} /></span>
         </span>
       ))}
       {missing && <span className="hit miss"> (word absent)</span>}

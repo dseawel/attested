@@ -1,5 +1,7 @@
+import { wordUrl } from '../lib/reference.js';
 import { useState } from 'react';
 import ManuscriptLine from './ManuscriptLine.jsx';
+import { msTip } from '../lib/greekTips.js';
 import { useJson } from '../hooks/useData.js';
 import { pronounce, SYSTEMS } from '../lib/pronounce.js';
 import { choiceFor } from '../data/choices.js';
@@ -32,7 +34,7 @@ export default function WordEvidence({ verse, word, catalog, place, pron = 'eras
   return (
     <section className="gw">
       <div className="gl">
-        <span className="g" lang="grc">{word.g}</span>
+        <span className="g" lang="grc" data-tip={`${word.l ?? word.g} · BSB “${english}”`}>{word.g}</span>
         <span className="score" style={{ color: b === 'likely' ? 'var(--ink)' : BAND_COLOR[b] }}>
           {score ?? '—'}{score != null && <small> / 100</small>}
         </span>
@@ -52,7 +54,7 @@ export default function WordEvidence({ verse, word, catalog, place, pron = 'eras
         {word.l && <> · from <span lang="grc">{word.l}</span></>}
         {' '}· {strongsUrl(word.s)
           ? <a href={strongsUrl(word.s)} target="_blank" rel="noopener" title="Open this word in the Bible Hub Greek lexicon (new tab)">Strong’s {word.s} ↗</a>
-          : <>Strong’s {word.s}</>} · BSB “{english}”
+          : <>Strong’s {word.s}</>} · <a href={wordUrl(word.s)} title="Every place this word appears, and how the BSB translates it">Word study</a> · BSB “{english}”
         <br />
         {word.n} early witness{word.n === 1 ? '' : 'es'} preserve this spot
       </p>
@@ -92,7 +94,7 @@ function WitnessRow({ w, r, verse }) {
         <span className="d">{w.date}</span>
         <span className={`st ${s.tone}`}>
           {s.label}
-          {r.r && r.st !== 'same' && <> <span lang="grc">{asMajuscule(r.r)}</span></>}
+          {r.r && r.st !== 'same' && <> <GkWord text={asMajuscule(r.r)} /></>}
         </span>
       </div>
       {r.st === 'replaced' && r.r && <VariantMeaning reading={r.r} />}
@@ -101,8 +103,8 @@ function WitnessRow({ w, r, verse }) {
       {notes.map((n, i) => (
         <p className="note" key={i}>
           {n.add != null
-            ? <>Extra words in this verse: <span lang="grc">{n.add}</span></>
-            : <>A later corrector changed <span lang="grc">{n.o || '(nothing)'}</span> to <span lang="grc">{n.c}</span></>}
+            ? <>Extra words in this verse: <GkWords text={n.add} /></>
+            : <>A later corrector changed {n.o ? <GkWords text={n.o} /> : '(nothing)'} to <GkWords text={n.c} /></>}
         </p>
       ))}
       {w.link && <a className="lk" href={w.link} target="_blank" rel="noopener">Images and transcription ↗</a>}
@@ -139,6 +141,20 @@ function EditionChips({ ed }) {
       {info && <p className="ed-info"><b>{info.name}.</b> {info.about}</p>}
     </div>
   );
+}
+
+// Manuscript words with a hover tip for what each means.
+function GkWords({ text }) {
+  const lex = useJson('ms-words.json').data;
+  return (
+    <span lang="grc">
+      {text.split(' ').map((t, i) => <span key={i}>{i > 0 && ' '}<span data-tip={msTip(lex, t)}>{t}</span></span>)}
+    </span>
+  );
+}
+function GkWord({ text }) {
+  const lex = useJson('ms-words.json').data;
+  return <span lang="grc" data-tip={msTip(lex, text)}>{text}</span>;
 }
 
 // What a manuscript's different word means: its dictionary form, the dictionary's gloss

@@ -10,6 +10,7 @@ import { useScrolledPast } from '../hooks/useScrolledPast.js';
 import SideBySide from './SideBySide.jsx';
 import Authorship from './Authorship.jsx';
 import Canon from './Canon.jsx';
+import BigTimeline from './BigTimeline.jsx';
 
 // The Study tool: the books on a timeline (in canon or written order), threads that follow one
 // question through them, guided tours of famous variants, conflicting accounts side by side, and
@@ -61,6 +62,13 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
         Dates are estimates from <a href={DATES_SOURCE.url} target="_blank" rel="noopener">Bart Ehrman’s synopsis of each book ↗</a>.
         Scholars’ dates vary, sometimes by decades, and several authors are disputed.
       </p>
+      {!only && (
+        <>
+          <h3 className="cn-h3">The first five centuries</h3>
+          <p className="books-sub">When the books were written, when the surviving copies were made, and what was happening around them.</p>
+          <BigTimeline />
+        </>
+      )}
       </section>
       {!only && <>
       <section id="study-threads" className="threads study-sec" aria-labelledby="threads-h">

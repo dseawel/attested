@@ -42,7 +42,7 @@ function read() {
     return { ...base, ...r };
   }
   if (r.profile) return { ...last.parallels, ...r };                // so does a writer's profile
-  if (r.books) return { ...last.text, from: null, to: null, ...r }; // the timeline keeps your place
+  if (r.books || r.word) return { ...last.text, from: null, to: null, ...r }; // the timeline and word studies keep your place
   last[r.tool] = r;
   save();
   return r;
@@ -78,7 +78,7 @@ if (PATH_MODE) {
   });
 }
 function locationLike(url) {
-  return /^\/(how-it-works|gp|books|study)(\/|$)|^\/[a-z0-9-]+\/\d+/.test(url.pathname);
+  return /^\/(how-it-works|gp|books|study|word)(\/|$)|^\/[a-z0-9-]+\/\d+/.test(url.pathname);
 }
 
 export function useHashRoute() {

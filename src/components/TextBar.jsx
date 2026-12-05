@@ -9,7 +9,7 @@ import { useMedia } from '../hooks/useMedia.js';
 
 // The Text tool's controls: book, chapter, reference search, and its explainer.
 // After you scroll (wider screens), the controls fold into one line with a chevron to open them.
-export default function TextBar({ route, go, order = 'canon', idPrefix = '', how = true, search = true, folded = false, onUnfold, onFold }) {
+export default function TextBar({ route, go, order = 'canon', idPrefix = '', how = true, search = true, folded = false }) {
   const book = route.book ?? BOOKS[1];
   const onBook = (e) => {
     const b = BOOKS.find((x) => x.slug === e.target.value);
@@ -32,9 +32,6 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
               {Array.from({ length: book.chapters }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
             </select>
           </label>
-          <button type="button" className="bf-more" onClick={() => onUnfold()} aria-expanded="false" aria-label="Show the book, chapter and search controls">
-            <svg className="bf-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </button>
         </div>
         <OrderLink route={route} book={book} order={order} />
         {how && <HowLink on={route.about} />}
@@ -60,11 +57,6 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
         {search && <ReferenceSearch go={go} compact />}
         <OrderLink route={route} book={book} order={order} />
       </nav>
-      {onFold && (
-        <button type="button" className="bar-unfold" onClick={onFold} aria-expanded="true" aria-label="Hide the controls">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-      )}
       {how && <HowLink on={route.about} />}
       {how && <BsbLink className="bar-bsb" />}
     </>

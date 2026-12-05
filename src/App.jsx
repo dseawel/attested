@@ -8,6 +8,9 @@ import { STUDY_TITLES } from './data/study.js';
 import { accountById } from './data/accounts.js';
 import WriterProfile from './components/WriterProfile.jsx';
 import TourCard from './components/TourCard.jsx';
+import TipLayer from './components/TipLayer.jsx';
+import { titleTip } from './lib/greekTips.js';
+import WordStudy from './components/WordStudy.jsx';
 import { tourById } from './data/tours.js';
 import { neighbor } from './data/order.js';
 import ParallelsBar from './components/ParallelsBar.jsx';
@@ -94,9 +97,20 @@ export default function App() {
     const vi = d.verses.findIndex((v) => v.v === st.v);
     if (vi < 0) return null;
     if (st.omitted) return { omitted: st.v };
-    const c = d.verses[vi].chunks?.[st.ci ?? 0];
-    return prefs.lang === 'gr' ? { vi, gi: c?.m ?? 0 } : { vi, ci: st.ci ?? 0 };
+    const chunks = d.verses[vi].chunks ?? [];
+    // A word study opens a verse at a Greek word (gi); a tour stop at a BSB phrase (ci).
+    const ci = st.gi != null ? Math.max(0, chunks.findIndex((c) => c.m === st.gi || c.g?.includes(st.gi))) : (st.ci ?? 0);
+    if (prefs.lang === 'gr') return { vi, gi: st.gi ?? chunks[ci]?.m ?? 0 };
+    return { vi, ci };
   }, [prefs.lang]);
+  // Open a verse with one Greek word selected (from a word study).
+  const openWord = useCallback((slug, c, v, gi) => {
+    const st = { book: slug, c, v, gi };
+    setTour(null);
+    if (data && book?.slug === slug && chNum === c) setSelection(stopSelection(data, st));
+    else pendingStop.current = st;
+    go({ tool: 'text', book: bookBySlug(slug), chapter: c, from: v, to: v });
+  }, [data, book, chNum, go, stopSelection]);
   const goStop = useCallback((id, i) => {
     const st = tourById(id)?.stops[i];
     if (!st) return;
@@ -142,7 +156,7 @@ export default function App() {
   // A new chapter or passage starts at the top (verse 1), unless the link points at a verse.
   useEffect(() => {
     if (!route.from && route.tool !== 'study') window.scrollTo({ top: 0, behavior: 'instant' }); // Study scrolls to its own sections
-  }, [book?.slug, chNum, passageId, route.tool, !!route.books, route.profile]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [book?.slug, chNum, passageId, route.tool, !!route.books, route.word, route.profile]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A shared link can open one word's evidence: /mark/8/34?w=12
   const opened = useRef(false);
@@ -178,7 +192,8 @@ export default function App() {
 
   const select = useCallback((s) => setSelection(s), []);
   const selectOmitted = useCallback((v) => setSelection({ omitted: v }), []);
-  const close = useCallback(() => setSelection(null), []);
+  // Closing the evidence panel also ends a tour that is under way.
+  const close = useCallback(() => { setSelection(null); setTour(null); }, []);
 
   // ← / → step through words once one is selected.
   useEffect(() => {
@@ -207,6 +222,7 @@ export default function App() {
 
   const title = route.about ? 'How it works · Attested'
     : route.books ? 'The New Testament, in canon or written order · Attested'
+    : route.word ? `Word study: Strong’s G${route.word} · Attested`
     : isStudy ? `${route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side` : STUDY_TITLES[route.section] ?? 'Study'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
     : `${parIndex.data?.passages.find((p) => p.n === passageId)?.title ?? 'Gospel Parallels'} · Gospel Parallels · Attested`;
@@ -220,15 +236,19 @@ export default function App() {
       <TopBar route={route} compact={barFolded}>
         {isStudy ? <StudyNav section={route.section} />
           : isText
-          ? <TextBar route={route} go={go} order={prefs.border} folded={barFolded} onUnfold={unfold} onFold={wide && barScrolled ? () => setBarOpen(false) : null} />
+          ? <TextBar route={route} go={go} order={prefs.border} folded={barFolded} />
           : !wide ? null
           : <ParallelsBar route={route} go={go} prefs={prefs} setPrefs={setPrefs} index={parIndex.data} writer={writer} passageId={passageId}
-            folded={barFolded} onUnfold={unfold} onFold={barScrolled ? () => setBarOpen(false) : null} />}
+            folded={barFolded} onUnfold={unfold} />}
       </TopBar>
-      {isText && !route.books && <FirstVisitHint />}
-      <FloatHow section={isPar ? 'parallels' : undefined} />
+      {isText && !route.books && !route.word && <FirstVisitHint />}
+      <TipLayer />
+      <FloatHow section={isPar ? 'parallels' : route.tool === 'study' ? 'study' : undefined} />
       {route.about && catalog.data && <ExplainerDialog catalog={catalog.data} book={book} anchor={route.anchor} onClose={closeAbout} />}
-      {isText && route.books ? (
+      {isText && route.word ? (
+        <WordStudy n={route.word} onOpen={openWord}
+          back={book ? { href: refToUrl({ tool: 'text', book, chapter: chNum }), label: chapterLabel(book, chNum) } : null} />
+      ) : isText && route.books ? (
         <Books order={prefs.border} setOrder={(border) => setPrefs({ border })}
           back={book ? { href: refToUrl({ tool: 'text', book, chapter: chNum }), label: chapterLabel(book, chNum) } : null} />
       ) : isStudy ? (
@@ -308,7 +328,7 @@ export default function App() {
           onDone={() => setVerseMenu(null)}
         />
       )}
-      {tour && isText && !route.books && !panelOpen && (
+      {tour && isText && !route.books && !route.word && !panelOpen && (
         <TourCard tour={tour} compact onGo={(i) => goStop(tour.id, i)} onEnd={() => setTour(null)} />
       )}
       <Toaster />
@@ -336,7 +356,7 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
           <div className="head-left">
             <HeadMark />
             <h1 lang={greek ? 'grc' : undefined} className={greek ? 'gr-title' : undefined}>
-              <span className="bk">{greek ? greekName(book) : book.name}</span>{book.chapters > 1 && <> <span className="cn">{chNum}</span></>}
+              <span className="bk" data-tip={greek ? titleTip(book) : undefined}>{greek ? greekName(book) : book.name}</span>{book.chapters > 1 && <> <span className="cn">{chNum}</span></>}
             </h1>
             <button type="button" className={`jump-toggle${jumpOpen ? ' open' : ''}`} aria-expanded={jumpOpen} aria-controls="jump-panel"
               aria-label={jumpOpen ? 'Hide book and chapter' : 'Go to another chapter or verse'} onClick={() => setJumpOpen((o) => !o)}>
@@ -379,13 +399,14 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
         {prefs.lang !== 'gr' && (
           <p className="translation">Berean Standard Bible · <a href={aboutUrl('bsb')}>Why this translation?</a></p>
         )}
+        {/* Inside the sticky header, so it stays in reach (smaller) after scrolling. */}
+        {greek && (
+          <label className="ilin-tog">
+            <input type="checkbox" checked={prefs.interlinear} onChange={(e) => setPrefs({ interlinear: e.target.checked })} />
+            English under each word
+          </label>
+        )}
       </header>
-      {prefs.lang === 'gr' && (
-        <label className="tog small">
-          <input type="checkbox" checked={prefs.interlinear} onChange={(e) => setPrefs({ interlinear: e.target.checked })} />
-          Show English under each word
-        </label>
-      )}
       {(
         <div id="evidence-tools" className="evidence-tools">
           <p className="sub">Every word is checked against the earliest surviving manuscripts. Select any word to see them.</p>

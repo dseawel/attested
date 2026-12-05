@@ -11,6 +11,7 @@ import { usePassage } from '../hooks/useData.js';
 import { GOSPELS, orderById } from '../data/gospels.js';
 import { analyze, chunkMatch, pct, sourcesFor, wordMatch, passagesFor } from '../lib/parallels.js';
 import { bookBySlug, greekName } from '../data/books.js';
+import { titleTip } from '../lib/greekTips.js';
 
 const SLUG = { mt: 'matthew', mk: 'mark', lk: 'luke' };
 // The Gospel's name, as the Greek manuscripts title it when reading in Greek (Κατὰ Μᾶρκον).
@@ -116,7 +117,7 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
       <div className="par-tabs seg" role="group" aria-label="Show column">
         {columns.map((g) => (
           <button key={g} type="button" aria-pressed={tab === g} onClick={() => setTab(g)}>
-            <span lang={prefs.lang === 'gr' ? 'grc' : undefined}>{gospelName(g, prefs.lang)}</span>{g === writer ? ' (you)' : ''}
+            <span lang={prefs.lang === 'gr' ? 'grc' : undefined} data-tip={prefs.lang === 'gr' ? titleTip(bookBySlug(SLUG[g])) : undefined}>{gospelName(g, prefs.lang)}</span>{g === writer ? ' (you)' : ''}
           </button>
         ))}
       </div>
@@ -137,7 +138,7 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
                 <h2>
                   <span className="gname">
                     <span className="dot" style={{ background: GOSPELS[g].color }} />
-                    <span lang={prefs.lang === 'gr' ? 'grc' : undefined}>{gospelName(g, prefs.lang)}</span>
+                    <span lang={prefs.lang === 'gr' ? 'grc' : undefined} data-tip={prefs.lang === 'gr' ? titleTip(bookBySlug(SLUG[g])) : undefined}>{gospelName(g, prefs.lang)}</span>
                   </span>
                   <span className="ref">{meta.refs[g]}</span>
                 </h2>
