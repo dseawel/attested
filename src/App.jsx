@@ -89,6 +89,12 @@ export default function App() {
   const [seek, setSeek] = useState(null); // { v, n }: ask the player to start at verse v
   const [verseMenu, setVerseMenu] = useState(null); // { v, x, y }: the menu by a tapped verse number
   const hasAudio = isText && !!book && AUDIO.has(book.slug);
+  // Leaving the New Testament tab stops the audio and closes the player; where it stopped is kept,
+  // so Listen on the same chapter picks up there.
+  const stoppedAt = useRef(null); // { slug, chapter, t }
+  useEffect(() => {
+    if (!isText && listening) { setListening(false); setPlaying(false); }
+  }, [isText]); // eslint-disable-line react-hooks/exhaustive-deps
   const panelOpen = selection != null;
 
   // Guided tours (data/tours.js): the current stop, and the selection to open once its chapter loads.
@@ -276,7 +282,13 @@ export default function App() {
         >
           <div className="main-col">
             <ChapterHead book={book} chNum={chNum} data={data} catalog={catalog.data} prefs={prefs} setPrefs={setPrefs}
-              listen={hasAudio ? { on: listening, playing, toggle: () => setListening((l) => !l) } : null}
+              listen={hasAudio ? { on: listening, playing, toggle: () => {
+                if (!listening) {
+                  const at = stoppedAt.current;
+                  setSeek(at && at.slug === book.slug && at.chapter === chNum ? { t: at.t, n: Date.now() } : null);
+                }
+                setListening((l) => !l);
+              } } : null}
               jump={<TextBar route={route} go={go} order={prefs.border} idPrefix="jump-" how={false} search={false} />} />
             {chapter.error && <Failure what={chapterLabel(book, chNum)} />}
             {!data && !chapter.error && <p className="loading">Loading {chapterLabel(book, chNum)}…</p>}
@@ -334,7 +346,8 @@ export default function App() {
         <TourCard tour={tour} compact onGo={(i) => goStop(tour.id, i)} onEnd={() => setTour(null)} />
       )}
       <Toaster />
-      {listening && hasAudio && <Narrator book={book} chapter={chNum} go={go} seek={seek} onPlaying={setPlaying} onClose={() => { setListening(false); setPlaying(false); }} />}
+      {listening && hasAudio && <Narrator book={book} chapter={chNum} go={go} seek={seek} onPlaying={setPlaying}
+        onStop={(t) => { stoppedAt.current = { slug: book.slug, chapter: chNum, t }; }} onClose={() => { setListening(false); setPlaying(false); }} />}
     </>
   );
 }

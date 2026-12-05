@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import About from './About.jsx';
+import { SUGGEST_URL } from '../config.js';
 
 // "How it works" floats over the page, so closing it leaves you exactly where you were.
 export default function ExplainerDialog({ catalog, anchor, onClose, book }) {
@@ -20,6 +21,11 @@ export default function ExplainerDialog({ catalog, anchor, onClose, book }) {
       <div className="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
         <div className="dlg-head">
           <h2 id="dlg-title">How Attested works</h2>
+          {SUGGEST_URL && (
+            <a className="dlg-feedback" href={SUGGEST_URL} target="_blank" rel="noopener" title="Report a mistake or suggest something (opens a short form)">
+              Send feedback ↗
+            </a>
+          )}
           <button ref={closeBtn} type="button" className="close" aria-label="Close" onClick={onClose}>×</button>
         </div>
         <div className="dlg-body" ref={body}>

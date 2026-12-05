@@ -9,7 +9,7 @@ const clock = (s) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${pad(Math.flo
 // The audio reader: Bob Souer's public-domain BSB narration, with the verse (and, in English,
 // the phrase) being read highlighted in the text, and the page following along.
 // Timings come from pipeline/audio_align.py. Tapping a verse number jumps the audio there.
-export default function Narrator({ book, chapter, go, seek, onClose, onPlaying }) {
+export default function Narrator({ book, chapter, go, seek, onClose, onPlaying, onStop }) {
   const audio = useRef(null);
   const timingsPath = `audio/${book.slug}-${pad(chapter)}.json`;
   const loaded = useJson(timingsPath);
@@ -95,12 +95,29 @@ export default function Narrator({ book, chapter, go, seek, onClose, onPlaying }
   }, []);
 
   // "Listen from here" in the verse menu: start at that verse once its timings are in.
+  // Or, reopening the player where it was stopped, at that moment.
+  const sought = useRef(null);
   useEffect(() => {
+    if (seek?.t != null) {
+      if (sought.current === seek.n) return;
+      sought.current = seek.n;
+      audio.current.currentTime = seek.t;
+      audio.current.play().catch(() => {});
+      return;
+    }
     const row = seek && timings.data?.v.find((x) => x[0] === seek.v);
     if (!row) return;
     audio.current.currentTime = row[1];
     audio.current.play().catch(() => {});
   }, [seek, timings.data]);
+
+  // When the player goes away (closed, or the tab changed), say where it stopped.
+  const stopRef = useRef(onStop);
+  stopRef.current = onStop;
+  useEffect(() => {
+    const a = audio.current;
+    return () => { a.pause(); stopRef.current?.(a.currentTime); };
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.add('has-player');

@@ -1208,3 +1208,6 @@ td .cn-m.s-Y { background: color-mix(in srgb, var(--tool) 9%, transparent); }
 .ws-bkr .ws-places { padding: 6px 0 4px; }
 @media (max-width: 600px) { .ws-bkrow { grid-template-columns: 8em minmax(0, 1fr) 3em; } .ws-bkopen { padding-left: 0; } }
 .ws-bar i[class^="ws-c"] { background: var(--c); }
+.dlg-feedback { margin-left: auto; font: 500 13.5px/1 var(--sans); color: var(--tool); text-decoration: none; border: 1px solid color-mix(in srgb, var(--tool) 35%, transparent); border-radius: 999px; padding: 7px 12px; white-space: nowrap; }
+.dlg-feedback:hover { background: color-mix(in srgb, var(--tool) 8%, transparent); }
+.dlg-head .dlg-feedback + .close { margin-left: 0; }
