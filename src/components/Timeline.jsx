@@ -8,6 +8,7 @@ const START = 50, END = 600;
 const x = (year) => `${((year - START) / (END - START)) * 100}%`;
 const w = (lo, hi) => `${Math.max(((hi - lo) / (END - START)) * 100, 0.6)}%`;
 const TICKS = [100, 200, 300, 400, 500, 600];
+const LATE = 470; // a bar ending after this has no room for its date on the right
 
 export default function Timeline({ catalog, book, compact = false }) {
   const comp = compositionFor(book.slug, book.name);
@@ -50,8 +51,11 @@ export default function Timeline({ catalog, book, compact = false }) {
                 : <><b>{m.sig}</b> <span>{m.name}</span></>}
             </span>
             <div className="tl-track">
-              <span className={`tl-bar c${m.cls}`} style={{ left: x(m.lo), width: w(m.lo, m.hi) }} title={`${m.name}, ${m.date}`} />
-              <span className="tl-date" style={{ left: `calc(${x(m.hi)} + 6px)` }}>{m.date}</span>
+              {/* Clamped to the chart; late copies put their date before the bar so nothing runs off the right. */}
+              <span className={`tl-bar c${m.cls}${m.hi > END ? ' runs-on' : ''}`} style={{ left: x(Math.min(m.lo, END)), width: w(Math.min(m.lo, END), Math.min(m.hi, END)) }} title={`${m.name}, ${m.date}`} />
+              {Math.min(m.hi, END) > LATE
+                ? <span className="tl-date before" style={{ right: `calc(100% - ${x(Math.min(m.lo, END))} + 6px)` }}>{m.date}</span>
+                : <span className="tl-date" style={{ left: `calc(${x(m.hi)} + 6px)` }}>{m.date}</span>}
             </div>
           </div>
         ))}

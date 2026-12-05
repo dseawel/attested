@@ -1211,3 +1211,5 @@ td .cn-m.s-Y { background: color-mix(in srgb, var(--tool) 9%, transparent); }
 .dlg-feedback { margin-left: auto; font: 500 13.5px/1 var(--sans); color: var(--tool); text-decoration: none; border: 1px solid color-mix(in srgb, var(--tool) 35%, transparent); border-radius: 999px; padding: 7px 12px; white-space: nowrap; }
 .dlg-feedback:hover { background: color-mix(in srgb, var(--tool) 8%, transparent); }
 .dlg-head .dlg-feedback + .close { margin-left: 0; }
+.tl-date.before { left: auto; text-align: right; }
+.tl-bar.runs-on { border-top-right-radius: 0; border-bottom-right-radius: 0; }
