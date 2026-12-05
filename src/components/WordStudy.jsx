@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useJson } from '../hooks/useData.js';
 import { BOOKS } from '../data/books.js';
 import { pronounce } from '../lib/pronounce.js';
@@ -18,6 +18,11 @@ const color = (ri) => `ws-c${ri >= 0 && ri < TOP ? ri : 'x'}`;
 const label = (w, ri) => (ri >= 0 ? `“${w.r[ri][0]}”` : 'not translated word for word');
 const GROUPS = ['gospel', 'paul', 'pauline', 'other'];
 
+// A translation to open when the word study next loads (from a "The BSB elsewhere" pill in the evidence panel).
+let wanted = null;
+export const openWithRendering = (text) => { wanted = text; };
+const norm = (t) => String(t).replace(/[[\]]/g, '').trim().toLowerCase();
+
 // Every place a Greek word appears, and every way the BSB translates it. Each place opens the
 // verse with the word selected. It sits on the same tinted sheet as the timeline, with a × back.
 export default function WordStudy({ n, onOpen, back }) {
@@ -28,6 +33,16 @@ export default function WordStudy({ n, onOpen, back }) {
   const [open, setOpen] = useState(null); // which rendering's places are showing
   const [more, setMore] = useState(false);
   const [openBook, setOpenBook] = useState(null); // which book's breakdown is showing
+  useEffect(() => {
+    if (!w || wanted == null) return;
+    let ri = w.r.findIndex(([t]) => norm(t) === norm(wanted));
+    wanted = null;
+    // Not one of its translations (an "it" or "the" the BSB supplies): those places are in the
+    // "Not translated word for word" row.
+    if (ri < 0) { if (!w.o.some((o) => o[4] === -1)) return; ri = -1; }
+    setOpen(ri);
+    requestAnimationFrame(() => document.getElementById(`ws-r-${ri}`)?.scrollIntoView({ block: 'center' }));
+  }, [w]);
 
   return (
     <div className="books-sheet">
@@ -74,7 +89,7 @@ export default function WordStudy({ n, onOpen, back }) {
                   const places = w.o.filter((o) => o[4] === ri);
                   const isOpen = open === ri;
                   return (
-                    <li key={text} className={isOpen ? 'open' : undefined}>
+                    <li key={text} id={`ws-r-${ri}`} className={isOpen ? 'open' : undefined}>
                       <button type="button" className="ws-r" aria-expanded={isOpen} onClick={() => { setOpen(isOpen ? null : ri); setMore(false); }}>
                         <span className="ws-t"><i className={`ws-sw ${color(ri)}`} aria-hidden="true" />“{text}”</span>
                         <span className="ws-bar"><i className={ri < TOP ? color(ri) : undefined} style={{ width: `${(100 * count) / w.r[0][1]}%` }} /></span>
@@ -101,7 +116,7 @@ export default function WordStudy({ n, onOpen, back }) {
                   if (!places.length) return null;
                   const isOpen = open === -1;
                   return (
-                    <li className={`ws-loose${isOpen ? ' open' : ''}`}>
+                    <li id="ws-r--1" className={`ws-loose${isOpen ? ' open' : ''}`}>
                       <button type="button" className="ws-r" aria-expanded={isOpen} onClick={() => { setOpen(isOpen ? null : -1); setMore(false); }}>
                         <span className="ws-t"><i className="ws-sw ws-cx" aria-hidden="true" />Not translated word for word</span>
                         <span className="ws-note">The BSB rephrases the sentence, or leaves the word implied</span>

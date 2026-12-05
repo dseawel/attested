@@ -745,7 +745,8 @@ a { color: var(--sel); }
 .tr-none { color: var(--mute); font-style: italic; }
 .tr-else { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
 .tr-k { color: var(--mute); }
-.tr-chip { padding: 2px 8px; border-radius: 999px; background: var(--soft); }
+.tr-chip { padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--ink); text-decoration: none; }
+.tr-chip:hover, .tr-chip:focus-visible { background: color-mix(in srgb, var(--tool) 14%, var(--soft)); color: var(--tool); }
 .tr-chip small { color: var(--mute); font-variant-numeric: tabular-nums; }
 .tr-choice { margin-bottom: 10px; padding: 10px 12px; border-radius: 10px; background: var(--tc-bg); color: var(--tc-ink); }
 .tr-tag { font: 600 12px/1 var(--sans); }

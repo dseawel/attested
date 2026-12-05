@@ -1,4 +1,5 @@
 import { wordUrl } from '../lib/reference.js';
+import { openWithRendering } from './WordStudy.jsx';
 import { useState } from 'react';
 import ManuscriptLine from './ManuscriptLine.jsx';
 import { msTip } from '../lib/greekTips.js';
@@ -207,7 +208,10 @@ function Translation({ word, english, choice }) {
       {all.length > 1 && (
         <p className="tr-else">
           <span className="tr-k">The BSB elsewhere ({total}×):</span>{' '}
-          {all.slice(0, 6).map(([e, c]) => <span key={e} className="tr-chip">{e} <small>{c}</small></span>)}
+          {all.slice(0, 6).map(([e, c]) => (
+            <a key={e} className="tr-chip" href={wordUrl(word.s)} onClick={() => openWithRendering(e)}
+              title={`Every place the BSB translates this word “${e}”`}>{e} <small>{c}</small></a>
+          ))}
         </p>
       )}
     </div>
