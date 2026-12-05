@@ -4,6 +4,8 @@ import { bookBySlug } from '../data/books.js';
 import { useState } from 'react';
 import { refToUrl, studyUrl } from '../lib/reference.js';
 import { sharedCounts, wordMark } from '../lib/compare.js';
+import ShareButton from './ShareButton.jsx';
+import { shareUrl } from '../lib/share.js';
 
 const NAME = { matthew: 'Matthew', mark: 'Mark', luke: 'Luke', john: 'John', acts: 'Acts' };
 const file = (slug, c) => `${slug}-${String(c).padStart(2, '0')}.json`;
@@ -53,7 +55,17 @@ function Account({ account, lang }) {
   return (
     <div className="sbs-account">
       <p className="sbs-back"><a href={studyUrl('side-by-side')}>← All accounts</a></p>
-      <h3 className="sbs-title">{account.title}</h3>
+      <div className="sbs-title-row">
+        <h3 className="sbs-title">{account.title}</h3>
+        <ShareButton
+          label={`Share ${account.title}, side by side`}
+          get={() => ({
+            title: `${account.title}, side by side · Attested`,
+            text: `${account.title}: ${account.cols.map(colLabel).join(', ')}, side by side with no commentary:`,
+            url: shareUrl({ tool: 'study', section: 'side-by-side', item: account.id }),
+          })}
+        />
+      </div>
       {loaded.error && <p className="failure">Couldn’t load the text. Check your connection and reload the page.</p>}
       {!byFile && !loaded.error && <p className="loading">Loading…</p>}
       {byFile && (

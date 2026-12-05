@@ -1247,3 +1247,8 @@ mark.sbs-shared, .sbs-key i.sbs-shared { background: light-dark(#c7ecdf, #1f4d40
 .te-note { font-size: 14.5px; color: var(--mute); margin: 8px 0 0; line-height: 1.5; }
 .te-note a { color: var(--tool); white-space: nowrap; }
 @media (max-width: 600px) { .te-pair { grid-template-columns: 1fr; } }
+/* Share buttons on Study and Gospel Parallels pages */
+.sbs-title-row, .thread-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sbs-title-row .sbs-title, .thread-head h3 { margin-right: auto; }
+.tour-head .share-btn { margin-left: auto; }
+.tour-head .share-btn + .tour-start { margin-left: 0; }

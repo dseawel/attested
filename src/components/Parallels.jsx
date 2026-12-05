@@ -102,7 +102,7 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
               label="Share this passage"
               get={() => ({
                 title: `${meta.title} · Gospel Parallels · Attested`,
-                text: `${meta.title} (${Object.entries(meta.refs).map(([g, r]) => `${GOSPELS[g].name} ${r}`).join(', ')}): see, word by word, what each Gospel writer copied.`,
+                text: `${meta.title} (${Object.entries(meta.refs).map(([g, r]) => `${GOSPELS[g].name} ${r}`).join(', ')}): see, word by word in the Greek, how the Gospels’ authors used one another.`,
                 url: shareUrl({ tool: 'parallels', passage: meta.n, writer }),
               })}
             />

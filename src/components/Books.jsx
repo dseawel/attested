@@ -11,6 +11,8 @@ import SideBySide from './SideBySide.jsx';
 import Authorship from './Authorship.jsx';
 import Canon from './Canon.jsx';
 import BigTimeline from './BigTimeline.jsx';
+import ShareButton from './ShareButton.jsx';
+import { shareUrl } from '../lib/share.js';
 
 // The Study tool: the books on a timeline (in canon or written order), threads that follow one
 // question through them, guided tours of famous variants, conflicting accounts side by side, and
@@ -84,6 +86,10 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
             <article key={t.id} className="thread tour">
               <div className="tour-head">
                 <h3>{t.title}</h3>
+                <ShareButton
+                  label={`Share the tour: ${t.title}`}
+                  get={() => ({ title: `${t.title}: a guided tour · Attested`, text: `A guided tour of the manuscripts, “${t.title}”. ${t.blurb}`, url: shareUrl({ tool: 'study', section: 'tours' }) })}
+                />
                 <button type="button" className="btn tour-start" onClick={() => onTour(t.id, 0)}>Start the tour →</button>
               </div>
               <p>{t.blurb}</p>
@@ -203,7 +209,13 @@ function Thread({ thread }) {
     .sort((a, b) => a.date.mid - b.date.mid);
   return (
     <article className="thread">
-      <h3>{thread.title}</h3>
+      <div className="thread-head">
+        <h3>{thread.title}</h3>
+        <ShareButton
+          label={`Share the thread: ${thread.title}`}
+          get={() => ({ title: `${thread.title} · Attested`, text: `${thread.title} Follow the question through the New Testament, in the order the books were written:`, url: shareUrl({ tool: 'study', section: 'threads' }) })}
+        />
+      </div>
       <p>{thread.intro}</p>
       <ol className="stops">
         {stops.map((s) => (

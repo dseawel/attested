@@ -4,6 +4,8 @@ import { bookBySlug } from '../data/books.js';
 import { WRITERS, WRITERS_SOURCE, writersNames } from '../data/writers.js';
 import { profileUrl, refToUrl } from '../lib/reference.js';
 import TellingEdits from './TellingEdits.jsx';
+import ShareButton from './ShareButton.jsx';
+import { shareUrl } from '../lib/share.js';
 
 const BOOK = { mk: 'mark', mt: 'matthew', lk: 'luke' };
 const NAME = { mk: 'Mark', mt: 'Matthew', lk: 'Luke' };
@@ -44,6 +46,16 @@ export default function WriterProfile({ writer, index, back }) {
               <a key={w} href={profileUrl(w)} aria-current={w === writer ? 'page' : undefined} className="seg-link">{NAME[w]}</a>
             ))}
           </div>
+          <ShareButton
+            label={`Share the author’s choices in ${NAME[writer]}`}
+            get={() => ({
+              title: `How the Gospel of ${NAME[writer]} changes Mark · Attested`,
+              text: writer === 'mk'
+                ? 'Mark, the first Gospel: what Matthew and Luke kept, cut and changed, word by word in the Greek:'
+                : `What the author(s) of the Gospel of ${NAME[writer]} kept, cut and rewrote from Mark, word by word in the Greek:`,
+              url: shareUrl({ tool: 'parallels', profile: writer }),
+            })}
+          />
           {back && <a className="close books-close" href={back.href} aria-label={`Close the author’s choices and return to ${back.label}`} title={`Back to ${back.label}`}>×</a>}
         </div>
       </header>

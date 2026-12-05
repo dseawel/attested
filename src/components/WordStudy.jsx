@@ -3,6 +3,8 @@ import { useJson } from '../hooks/useData.js';
 import { BOOKS } from '../data/books.js';
 import { pronounce } from '../lib/pronounce.js';
 import { kindOf, KINDS } from '../data/order.js';
+import ShareButton from './ShareButton.jsx';
+import { shareUrl } from '../lib/share.js';
 
 // The books in word-study data order (pipeline/wordstudy.py): canonical.
 const ORDER = ['matthew', 'mark', 'luke', 'john', 'acts', 'romans', '1-corinthians', '2-corinthians', 'galatians', 'ephesians',
@@ -35,6 +37,16 @@ export default function WordStudy({ n, onOpen, back }) {
             {w ? <span lang="grc">{w.l}</span> : 'Word study'}
           </h1>
           <div className="books-actions">
+            {w && (
+              <ShareButton
+                label={`Share the word study for ${w.l}`}
+                get={() => ({
+                  title: `${w.l}: every use in the New Testament · Attested`,
+                  text: `${w.l} appears ${w.n} times in the New Testament, and the BSB translates it ${w.r.length} different ways. See them all, book by book:`,
+                  url: shareUrl({ tool: 'text', word: String(n) }),
+                })}
+              />
+            )}
             {back && <a className="close books-close" href={back.href} aria-label={`Close the word study and return to ${back.label}`} title={`Back to ${back.label}`}>×</a>}
           </div>
         </header>

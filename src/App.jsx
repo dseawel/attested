@@ -393,7 +393,7 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
             <ShareButton
               className="ch-share"
               label={`Share ${chapterLabel(book, chNum)}`}
-              get={() => ({ title: `${chapterLabel(book, chNum)} · Attested`, text: `${chapterLabel(book, chNum)} (BSB), with the manuscript evidence behind every word:`, url: shareUrl({ tool: 'text', book, chapter: chNum }) })}
+              get={() => ({ title: `${chapterLabel(book, chNum)} · Attested`, text: greek ? `${chapterLabel(book, chNum)} in Greek, with the manuscript evidence behind every word:` : `${chapterLabel(book, chNum)} (BSB), with the manuscript evidence behind every word:`, url: shareUrl({ tool: 'text', book, chapter: chNum }) })}
             />
             {listen && (
               // Phones, once the header has shrunk: a round play/pause button in place of the BSB link.
