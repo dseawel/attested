@@ -8,6 +8,7 @@ import { refLabel, refToUrl } from '../lib/reference.js';
 import { useEffect, useState } from 'react';
 import { useScrolledPast } from '../hooks/useScrolledPast.js';
 import SideBySide from './SideBySide.jsx';
+import Authorship from './Authorship.jsx';
 
 // The Study tool: the books on a timeline (in canon or written order), threads that follow one
 // question through them, guided tours of famous variants, conflicting accounts side by side, and
@@ -18,7 +19,7 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
   const only = !!back;
   // In Study the switch only changes how the timeline is shown; under the New Testament header it
   // sets the reading order (the book menu and the chapter arrows).
-  const [shown, setShown] = useState(readingOrder);
+  const [shown, setShown] = useState('written'); // Study opens on the order they were written
   const order = only ? readingOrder : shown;
   const setOrder = only ? setReadingOrder : setShown;
   const written = order === 'written';
@@ -93,6 +94,9 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       )}
       <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
         <SideBySide item={item} lang={lang} />
+      </section>
+      <section id="study-authorship" className="threads study-sec" aria-labelledby="authorship-h">
+        <Authorship />
       </section>
       <section id="study-choices" className="threads study-sec" aria-labelledby="choices-h">
         <h2 id="choices-h">Translation choices</h2>

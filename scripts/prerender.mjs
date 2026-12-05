@@ -164,6 +164,7 @@ const STUDY = [
   ['/threads', 'Threads through the New Testament', 'Follow one question through the books in the order they were written.'],
   ['/tours', 'Guided tours of famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
   ['/side-by-side', 'Side by side: conflicting accounts', 'Accounts of the same event, in columns, with no commentary.'],
+  ['/authorship', 'Who wrote Paul’s letters? Authorship evidence for the disputed letters', 'What the Greek can measure about Ephesians, Colossians, 2 Thessalonians and the Pastoral Letters, with the case for and against Paul.'],
   ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
   ...ACCOUNTS.map((a) => [`/side-by-side/${a.id}`, `${a.title}, side by side`, `${a.title}: the accounts in columns, with no commentary.`]),
 ];
