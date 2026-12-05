@@ -1252,3 +1252,13 @@ mark.sbs-shared, .sbs-key i.sbs-shared { background: light-dark(#c7ecdf, #1f4d40
 .sbs-title-row .sbs-title, .thread-head h3 { margin-right: auto; }
 .tour-head .share-btn { margin-left: auto; }
 .tour-head .share-btn + .tour-start { margin-left: 0; }
+/* Papyri: the oldest copies, marked in one amber color throughout */
+:root { --pap: light-dark(#7a5230, #c9a27a); }
+.ptag { font: 600 10.5px/1 var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--pap); border: 1px solid color-mix(in srgb, var(--pap) 55%, transparent); border-radius: 999px; padding: 2px 6px; }
+.no-pap { font-size: 13px; color: var(--mute); margin: 6px 0 0; }
+.strip-pap { display: flex; height: 3px; margin-top: 10px; gap: 0; }
+.strip-pap i { flex: 1; }
+.strip-pap i.on { background: var(--pap); }
+.strip-pap + .strip { margin-top: 2px; }
+.pap-key { display: inline-block; width: 14px; height: 3px; background: var(--pap); vertical-align: middle; margin: 0 5px 0 2px; border-radius: 2px; }
+.tl-dot.pap { background: var(--pap); border: 0; }

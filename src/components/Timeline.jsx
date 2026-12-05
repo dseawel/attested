@@ -24,7 +24,7 @@ export default function Timeline({ catalog, book, compact = false }) {
         <div className="tl-track">
           {consensus && <span className="tl-band" style={{ left: x(consensus.lo), width: w(consensus.lo, consensus.hi) }} />}
           {witnesses.map((m) => (
-            <span key={m.id} className={`tl-dot c${m.cls}`} style={{ left: x((m.lo + m.hi) / 2) }} />
+            <span key={m.id} className={`tl-dot c${m.cls}${/^Papyrus/.test(m.kind ?? '') ? ' pap' : ''}`} style={{ left: x((m.lo + m.hi) / 2) }} />
           ))}
         </div>
         <span className="mini-cap">

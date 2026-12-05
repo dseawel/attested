@@ -428,7 +428,7 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
             <span>no line: 90+</span>
             <span><i className="sw-tc">◆</i>translation choice</span>
           </div>
-          {data && <ConfidenceStrip chapter={data} />}
+          {data && <ConfidenceStrip chapter={data} catalog={catalog} />}
           {catalog && <Timeline catalog={catalog} book={book} compact />}
         </div>
       )}

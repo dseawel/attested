@@ -58,6 +58,10 @@ export default function WordEvidence({ verse, word, catalog, place, pron = 'eras
         <br />
         {word.n} early witness{word.n === 1 ? '' : 'es'} preserve this spot
       </p>
+      {covered.length > 0 && !covered.some(isPapyrus) && (() => {
+        const first = [...covered].sort((a, z) => a.lo - z.lo)[0];
+        return <p className="no-pap">No papyrus survives for this spot. The evidence here starts with {first.name} ({first.sig}), {first.date}.</p>;
+      })()}
       <Translation word={word} english={english} choice={place ? choiceFor(word, place.slug, place.chapter, verse.v) : null} />
       <div className="meter" aria-hidden="true"><i style={{ width: `${score ?? 0}%`, background: BAND_COLOR[b] }} /></div>
 
@@ -82,6 +86,9 @@ export default function WordEvidence({ verse, word, catalog, place, pron = 'eras
   );
 }
 
+// The papyri: the oldest surviving copies, mostly fragments.
+const isPapyrus = (w) => /^Papyrus/.test(w.kind ?? '');
+
 function WitnessRow({ w, r, verse }) {
   const s = STATUS[r.st];
   const tokens = verse.wd[w.id];
@@ -90,6 +97,7 @@ function WitnessRow({ w, r, verse }) {
     <li>
       <div className="mh">
         <b>{w.sig}</b>
+        {isPapyrus(w) && <span className="ptag" title="Copied on papyrus: among the oldest surviving copies">papyrus</span>}
         <WitnessName w={w} />
         <span className="d">{w.date}</span>
         <span className={`st ${s.tone}`}>
