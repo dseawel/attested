@@ -1387,3 +1387,5 @@ main.books.profile, main.gp-sources { --bg: var(--rose); --soft: light-dark(#fff
 .pr-order .pr-try { align-self: flex-start; }
 /* Go deeper pages: the sticky header carries the title, so the body starts with the intro. */
 .gp-page-body { margin-top: 4px; }
+/* Phones: the full chapter header scrolls with the page; only the compact bar pins (see ChapterHead). */
+@media (max-width: 760px) { .ch-head:not(.compact) { position: relative; } }

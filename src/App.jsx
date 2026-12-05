@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react';
 import TopBar from './components/TopBar.jsx';
 import FloatHow from './components/FloatHow.jsx';
 import TextBar from './components/TextBar.jsx';
@@ -377,9 +377,22 @@ export default function App() {
 // Once you scroll a little they shrink; the evidence key, strip and timeline below scroll away.
 function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen }) {
   const greek = prefs.lang === 'gr';
-  const compact = useScrolledPast(90);
-  const settled = useHasBeen(compact);
+  // On phones the full header is tall. It scrolls away like the page, and turns into the pinned compact bar
+  // only once just a bar's height of it is left on screen, so the space it keeps below it is already off
+  // screen and nothing jumps or gapes. Wider screens shrink it in place after a short scroll.
+  const phone = useMedia('(max-width: 760px)');
   const headRef = useRef(null);
+  const [swap, setSwap] = useState(90);
+  const compact = useScrolledPast(phone ? swap : 90, phone ? swap - 8 : 30);
+  const settled = useHasBeen(compact);
+  const barH = useRef(52);
+  useLayoutEffect(() => {
+    const el = headRef.current;
+    if (!phone || !el) return;
+    if (compact) { barH.current = el.offsetHeight; return; }
+    const at = Math.max(90, Math.round(el.getBoundingClientRect().top + scrollY + el.offsetHeight - barH.current));
+    if (at !== swap) setSwap(at);
+  });
   useSteadyHeader(headRef, compact);
   // On phones the top bar (with the book, chapter and search) scrolls away; once it has,
   // a chevron in this pinned header opens those controls here.
