@@ -12,6 +12,7 @@ Inputs: bsb-data (BSB text + Greek alignment, public domain), pipeline/passages.
         src/data/gospels-layout.json (BSB section headings and paragraph starts).
 Output: public/data/parallels/index.json and public/data/parallels/p-NNN.json
 """
+from collections import Counter
 import csv, json, os, re, sys, unicodedata
 
 ROOT = os.environ.get("ATTESTED_SOURCES", "/home/claude")
@@ -21,6 +22,14 @@ OUT = os.path.join(APP, "public", "data", "parallels")
 
 BOOKS = {"mt": ("MAT", "Matthew"), "mk": ("MRK", "Mark"), "lk": ("LUK", "Luke")}
 FUNCTION_WORDS = {"G3588", "G2532", "G1161", "G1063", "G846", "G1722", "G1519", "G3754"}  # the, and, but, for, he/him, in, into, that
+# Everyday verbs and words matched only near the same spot, never from across the passage:
+# another, one, how, become, answer, come, go, do, have, take, give, see, hear, know, there.
+COMMON = {"G243", "G1520", "G4459", "G1096", "G611", "G2064", "G4198", "G4160", "G2192", "G2983", "G1325",
+    "G3708", "G1492", "G191", "G1097", "G1563", "G3568", "G5119", "G2400"}
+# Not matched when moved: the little words above, plus pronouns, "be", "say" and common prepositions and particles.
+MOVE_SKIP = FUNCTION_WORDS | {"G1510", "G3004", "G2036", "G2046", "G3739", "G3778", "G1473", "G4771", "G3756", "G3361",
+    "G5100", "G3956", "G1565", "G3767", "G235", "G1537", "G575", "G4314", "G1909", "G1223", "G3326", "G2596", "G5613",
+    "G1438", "G3762", "G5101", "G2443", "G3704", "G1487", "G1437", "G3753", "G5037", "G3303", "G4012", "G3844", ""}
 
 
 def norm(s):
@@ -132,6 +141,31 @@ def align(a, b):
         if a[ai]["s"] in FUNCTION_WORDS and c == "v":
             if not (out.get(ai - 1, (0, ""))[1] == "v" or out.get(ai + 1, (0, ""))[1] == "v"):
                 del out[ai]
+    # Second pass: words a writer moved. The in-order alignment can't match a word that was taken
+    # but put somewhere else in the sentence ("Jesus was baptized" for "Jesus came ... and was
+    # baptized"). Match the words still left over, one to one, to the same word in the other text,
+    # nearest position first; ordinary little words are left out so chance matches don't count.
+    used = {bi for bi, _ in out.values()}
+    sa = Counter(w["s"] for w in a); sb = Counter(w["s"] for w in b)
+    for want in ("v", "e"):
+        for ai, wa in enumerate(a):
+            if ai in out or wa["s"] in MOVE_SKIP:
+                continue
+            best = None
+            for bi, wb in enumerate(b):
+                if bi in used:
+                    continue
+                # Same dictionary word, and for "verbatim" the same spelling too (ἕν "one" isn't ἐν "in").
+                ok = wa["s"] == wb["s"] and (wa["n"] == wb["n"] if want == "v" else True)
+                dist = abs(ai / max(n, 1) - bi / max(m, 1))
+                # A word used once on each side is a safe match wherever it sits; a word that recurs
+                # must come from about the same point in the passage.
+                once = sa[wa["s"]] == 1 and sb[wb["s"]] == 1 and wa["s"] not in COMMON
+                if ok and (once or dist <= 0.3) and (best is None or dist < best[0]):
+                    best = (dist, bi)
+            if best:
+                out[ai] = (best[1], want)
+                used.add(best[1])
     return out
 
 
