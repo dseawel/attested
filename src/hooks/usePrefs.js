@@ -5,14 +5,20 @@ const KEY = 'attested-prefs';
 const DEFAULTS = {
   lang: 'en', // 'en' = read the BSB, 'gr' = read the Greek
   border: 'canon', // book order: 'canon' (as printed) or 'written' (by date)
-  pron: 'erasmian', // how Greek words are spelled out to say: 'erasmian' or 'modern'
+  pron: 'modern', // how Greek words are spelled out to say: 'modern' (default) or 'erasmian'
   interlinear: false, // in Greek mode, show the BSB English under each word
   pwriter: 'lk', // Parallels: the Gospel you are writing (the last in the default order)
   porder: 'mk-mt-lk', // Parallels: the order the Gospels were written (Markan priority by default)
 };
 
 function load() {
-  try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return DEFAULTS; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+    // Every preference used to be saved at once, so a stored pronunciation may be the old default rather than a
+    // choice. Keep it only if it was picked (pronChosen); otherwise use today's default.
+    if (!saved.pronChosen) delete saved.pron;
+    return { ...DEFAULTS, ...saved };
+  } catch { return DEFAULTS; }
 }
 
 export function usePrefs() {

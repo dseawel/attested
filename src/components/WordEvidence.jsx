@@ -19,7 +19,7 @@ const CLASS_LABEL = {
 const strongsUrl = (s) => { const n = String(s ?? '').replace(/\D/g, ''); return n ? `https://biblehub.com/greek/${Number(n)}.htm` : null; };
 
 // Everything known about one Greek word: score, editions, and each witness's reading.
-export default function WordEvidence({ verse, word, catalog, place, pron = 'erasmian', setPron }) {
+export default function WordEvidence({ verse, word, catalog, place, pron = 'modern', setPron }) {
   const score = word.c;
   const b = band(score);
   const english = word.e === '-' || word.e === 'vvv' ? '(not translated)'

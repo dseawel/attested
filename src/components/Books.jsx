@@ -47,8 +47,12 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       <section id="study-timeline" className="study-sec" aria-labelledby="timeline-h">
       {/* The order switch stays pinned only while the book list is on screen. */}
       <div className="books-order">
-      <header className={`books-head${only && stuck ? ' stuck' : ''}`}>
-        <h1 id="timeline-h">The New Testament</h1>
+      {/* In Study the section is "Timeline", with the book list and the five-centuries chart as its two parts,
+          and the order switch beside the part it reorders. Opened from the New Testament's order control,
+          it's just the book list, under "The New Testament". */}
+      {!only && <h1 id="timeline-h" className="study-h1">Timeline</h1>}
+      <header className={`books-head${only && stuck ? ' stuck' : ''}${only ? '' : ' books-subhead'}`}>
+        {only ? <h1 id="timeline-h">The New Testament</h1> : <h3 className="cn-h3">The books of the New Testament</h3>}
         <div className="books-actions">
           <div className="seg" role="group" aria-label="Book order">
             <button type="button" aria-pressed={!written} onClick={() => setOrder('canon')}>Canonical order</button>

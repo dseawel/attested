@@ -347,7 +347,7 @@ export default function App() {
               ot={quotations?.ot}
               top={tour && <TourCard key={`${tour.id}-${tour.i}`} tour={tour} onGo={(i) => goStop(tour.id, i)} onEnd={() => setTour(null)} />}
               pron={prefs.pron}
-              setPron={(pron) => setPrefs({ pron })}
+              setPron={(pron) => setPrefs({ pron, pronChosen: true })}
             />
           )}
         </main>

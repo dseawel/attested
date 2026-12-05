@@ -8,7 +8,7 @@ import { useJson } from '../hooks/useData.js';
 import { englishFor } from '../lib/evidence.js';
 
 // The side panel (a bottom sheet on phones). Its header stays pinned while the evidence scrolls.
-export default function EvidencePanel({ book, chapter, catalog, selection, open, onClose, quotes, ot, top = null, pron = 'erasmian', setPron }) {
+export default function EvidencePanel({ book, chapter, catalog, selection, open, onClose, quotes, ot, top = null, pron = 'modern', setPron }) {
   const sheet = useSwipeDown(onClose);
 
   // Each time the panel opens, or shows a different word, it starts from the top.

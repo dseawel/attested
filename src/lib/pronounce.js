@@ -106,7 +106,7 @@ function sayModern(u, sy) {
 }
 
 // The reader's chosen system, set by the app from their preferences (so tooltips can use it).
-let current = 'erasmian';
+let current = 'modern';
 export const setPronunciation = (system) => { current = system === 'modern' ? 'modern' : 'erasmian'; };
 
 // "doo-NAY-seh-tai". Returns '' for anything that isn't a Greek word.
