@@ -13,7 +13,7 @@ const SHOW = 60;
 const TOP = 5; // the five commonest translations get their own color; the rest share one
 const color = (ri) => `ws-c${ri >= 0 && ri < TOP ? ri : 'x'}`;
 // A place where the BSB has no English word for this Greek one has rendering index -1.
-const label = (w, ri) => (ri >= 0 ? `“${w.r[ri][0]}”` : 'not translated as a separate word');
+const label = (w, ri) => (ri >= 0 ? `“${w.r[ri][0]}”` : 'not translated word for word');
 const GROUPS = ['gospel', 'paul', 'pauline', 'other'];
 
 // Every place a Greek word appears, and every way the BSB translates it. Each place opens the
@@ -84,6 +84,33 @@ export default function WordStudy({ n, onOpen, back }) {
                     </li>
                   );
                 })}
+                {(() => {
+                  const places = w.o.filter((o) => o[4] === -1);
+                  if (!places.length) return null;
+                  const isOpen = open === -1;
+                  return (
+                    <li className={`ws-loose${isOpen ? ' open' : ''}`}>
+                      <button type="button" className="ws-r" aria-expanded={isOpen} onClick={() => { setOpen(isOpen ? null : -1); setMore(false); }}>
+                        <span className="ws-t"><i className="ws-sw ws-cx" aria-hidden="true" />Not translated word for word</span>
+                        <span className="ws-note">The BSB rephrases the sentence, or leaves the word implied</span>
+                        <span className="ws-n">{places.length}</span>
+                      </button>
+                      {isOpen && (
+                        <div className="ws-places">
+                          {(more ? places : places.slice(0, SHOW)).map(([b, c, v, gi]) => {
+                            const book = bookOf(b);
+                            return (
+                              <button key={`${b}-${c}-${v}-${gi}`} type="button" onClick={() => onOpen(book.slug, c, v, gi)}>
+                                {book.chapters === 1 ? `${book.name} ${v}` : `${book.name} ${c}:${v}`}
+                              </button>
+                            );
+                          })}
+                          {!more && places.length > SHOW && <button type="button" className="ws-more" onClick={() => setMore(true)}>Show all {places.length}</button>}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })()}
               </ul>
             </section>
 
