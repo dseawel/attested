@@ -1396,3 +1396,7 @@ main.books.profile, main.gp-sources { --bg: var(--rose); --soft: light-dark(#fff
 .books-subhead .cn-h3 { margin: 0; }
 .books-head.books-subhead { padding: 10px 0; }
 
+/* Phones: the compact title clips long names (…); room below keeps the tails of p, g and y. */
+@media (max-width: 760px) {
+  .ch-head.compact h1 .bk { padding-bottom: 0.18em; margin-bottom: -0.18em; }
+}

@@ -17,8 +17,8 @@ export default function SourcesMenu({ writer, route }) {
   }, [open]);
   const here = route.profile ? 'profile' : route.q ? 'q' : route.first ? 'first' : null;
   const items = [
-    NAME[writer] && { id: 'profile', href: profileUrl(writer), title: 'Author’s choices', sub: `What ${NAME[writer]} kept, cut and changed` },
     { id: 'first', href: gpFirstUrl(), title: 'Which Gospel came first?', sub: 'The orders of authorship, and why scholars hold them' },
+    NAME[writer] && { id: 'profile', href: profileUrl(writer), title: 'Author’s choices', sub: `What ${NAME[writer]} kept, cut and changed` },
     { id: 'q', href: gpQUrl(), title: 'What about Q?', sub: 'A lost source, or did Luke copy Matthew?' },
   ].filter(Boolean);
   return (
