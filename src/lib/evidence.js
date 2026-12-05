@@ -95,3 +95,10 @@ export function gloss(e) {
   if (e === '. . .') return '…';
   return e.replace(/[[\]{}]/g, '');
 }
+
+// The BSB's English for one Greek word, cleaned up; null when the BSB leaves it untranslated.
+export function englishFor(word) {
+  if (!word.e || word.e === '-' || word.e === 'vvv') return null;
+  if (word.e === '. . .') return null;
+  return word.e.replace(/[[\]{}]/g, '');
+}

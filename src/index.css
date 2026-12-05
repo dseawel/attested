@@ -124,6 +124,15 @@ a { color: var(--sel); }
 /* ---------- chapter head ---------- */
 .ch-head { position: sticky; top: var(--top, 0px); z-index: 20; background: var(--bg); padding: 22px 0 12px; margin-bottom: 6px; }
 .ch-head.compact { padding: 8px 0; box-shadow: 0 1px 0 var(--line); }
+/* The pinned header's background reaches past its own edges, so no text (a hanging verse
+   number, an open quote) shows beside it. On wide screens it stops short of the evidence panel. */
+.ch-head, .ch-head.compact { box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -28px 0 -100vmax); }
+.ch-head.compact::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); box-shadow: 0 0 0 100vmax var(--line); clip-path: inset(0 -28px 0 -100vmax); }
+/* With no evidence panel open, it can run to both edges. */
+.wrap:not(.with-panel) .ch-head, .wrap:not(.with-panel) .ch-head.compact::after { clip-path: inset(0 -100vmax); }
+@media (max-width: 700px) {
+  .ch-head, .ch-head.compact, .ch-head.compact::after { clip-path: inset(0 -100vmax); }
+}
 .ch-head.compact h1 { font-size: 24px; }
 .ch-head.compact .translation, .ch-head.compact .pill:not(.bsb):not(.listen) { display: none; }
 .ch-head.compact .seg button, .ch-head.compact .pill { min-height: 30px; font-size: 13px; }
@@ -231,6 +240,8 @@ a { color: var(--sel); }
 .panel-title { flex: 1; display: flex; flex-direction: column; }
 .panel-title .ref { font: 600 13px/1.2 var(--sans); color: var(--mute); }
 .panel-title .eng { font: 600 21px/1.25 var(--serif); margin-top: 3px; }
+.panel-title .gloss-line { font: 400 15px/1.35 var(--sans); color: var(--mute); margin-top: 3px; }
+.panel-title .gloss-line b { font-weight: 600; color: var(--ink); }
 .close { width: 44px; height: 44px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--mute); border-radius: 8px; flex: none; }
 .close:hover { background: var(--soft); color: var(--ink); }
 .grab { display: none; }
@@ -316,6 +327,8 @@ a { color: var(--sel); }
 .tl { margin: 18px 0; }
 .tl-rows { display: grid; gap: 4px; }
 .tl-row { display: flex; align-items: center; gap: 10px; }
+.tl-name a { color: inherit; text-decoration: none; }
+.tl-name a:hover span { text-decoration: underline; text-underline-offset: 3px; color: var(--sel); }
 .tl-name { width: 210px; flex: none; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tl-name span { color: var(--mute); }
 .tl-row .tl-track { background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / calc(100% / 11) 100%; }
@@ -573,7 +586,6 @@ a { color: var(--sel); }
 /* Sharing */
 .share-btn { flex: none; width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); display: inline-grid; place-items: center; padding: 0; cursor: pointer; }
 .share-btn:hover { border-color: var(--tool); color: var(--tool); }
-.panel-share { width: 32px; height: 32px; margin-top: 2px; }
 .verse-menu { position: fixed; z-index: 60; min-width: 200px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.16); display: flex; flex-direction: column; }
 .verse-menu button { display: flex; align-items: center; gap: 10px; border: 0; background: none; text-align: left; padding: 10px 12px; border-radius: 7px; font: 500 14.5px/1.2 var(--sans); color: var(--ink); cursor: pointer; }
 .verse-menu button:hover { background: var(--soft); }
@@ -583,3 +595,70 @@ a { color: var(--sel); }
 @media (max-width: 760px) {
   .ch-head.compact .ch-share { display: none; }
 }
+
+/* Pinned headers fade between their full and compact forms instead of snapping.
+   Only opacity moves (never height), so the page doesn't jump. Two names so the
+   animation replays each time the header changes state. */
+@keyframes head-fade-a { from { opacity: 0.15; } to { opacity: 1; } }
+@keyframes head-fade-b { from { opacity: 0.15; } to { opacity: 1; } }
+.ch-head.compact > *, .par-head.compact > * { animation: head-fade-a 0.22s ease-out; }
+.ch-head.settled:not(.compact) > *, .par-head.settled:not(.compact) > * { animation: head-fade-b 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .ch-head > *, .par-head > * { animation: none !important; }
+}
+
+/* ---------- wider screens: BSB in the tool bar, "How it works" as a floating ? ---------- */
+.float-how { display: none; }
+.bar-bsb { margin-left: 4px; }
+.bsb-wrap { position: relative; display: inline-flex; }
+.bsb-tip { position: absolute; z-index: 60; top: calc(100% + 8px); right: 0; width: 280px; background: var(--ink); color: var(--bg); padding: 10px 12px; border-radius: 8px;
+  font: 400 13px/1.45 var(--sans); text-align: left; box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); visibility: hidden; opacity: 0; transition: opacity 0.12s 0.15s; pointer-events: none; }
+.bsb-tip b { font-weight: 600; }
+.bsb-wrap:hover .bsb-tip, .bsb-wrap:focus-within .bsb-tip { visibility: visible; opacity: 1; }
+@media (hover: none) { .bsb-tip { display: none; } }
+@media (min-width: 701px) {
+  .subbar .howlink { display: none; }
+  .ch-head .pill.bsb, .par-head .pill.bsb { display: none; }
+  .bar-bsb { margin-left: auto; align-self: center; }
+  .float-how { display: grid; place-items: center; position: fixed; right: 20px; bottom: 20px; z-index: 44; width: 44px; height: 44px; border-radius: 999px;
+    background: var(--bg); color: var(--tool); border: 1.5px solid var(--tool); box-shadow: 0 4px 14px rgb(0 0 0 / 0.14); text-decoration: none; font: 700 19px/1 var(--sans); }
+  .float-how:hover { background: var(--tool); color: light-dark(#ffffff, #0f1114); }
+}
+@media (min-width: 701px) and (max-width: 920px) {
+  body:has(.narrator) .float-how { bottom: 84px; }
+}
+@media (max-width: 700px) { .bsb-wrap.bar-bsb { display: none; } }
+
+/* ---------- Gospel Parallels: the folded tool bar ---------- */
+.topbar.folded .subbar-in { padding-top: 6px; padding-bottom: 6px; }
+.bar-fold { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px 18px; border: 0; background: none; padding: 4px 0; cursor: pointer; color: var(--ink); font: 500 13.5px/1.3 var(--sans); text-align: left; }
+.bar-fold > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.bar-fold > span:nth-child(3) { flex: 0 1 auto; }
+.bar-fold .bf-k { color: var(--mute); font-weight: 600; font-size: 11.5px; margin-right: 4px; }
+.bar-fold .bf-chev { flex: none; color: var(--mute); }
+.bar-fold:hover .bf-chev, .bar-unfold:hover { color: var(--tool); }
+.bar-unfold { align-self: flex-end; width: 34px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--mute); cursor: pointer; padding: 0; }
+
+/* After scrolling: the passage arrows ride beside the title, and the side ones step away. */
+@media (min-width: 701px) {
+  .par-head.compact .title-chev { display: inline-grid; width: 30px; height: 30px; }
+  .par-head.compact .head-left { gap: 8px; }
+  .par-wrap:has(.par-head.compact) .pager > .chev { visibility: hidden; }
+}
+.par-head.compact .par-key { gap: 4px 14px; font-size: 12px; margin-top: 4px; }
+.par-head.compact .par-key .sw-copy, .par-head.compact .par-key .sw-both { width: 16px; height: 10px; }
+
+/* Words a writer found in two sources at once: both colors, split top and bottom. */
+.pm-v.pm-both, .par-col.page .pm-v.pm-both {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 34%, transparent) 50%, color-mix(in srgb, var(--c2) 34%, transparent) 50%);
+  box-shadow: none; border-radius: 3px;
+}
+.pm-e.pm-both { text-decoration-color: var(--c); border-bottom: 2.5px dotted var(--c2); padding-bottom: 1px; }
+.sw-both { width: 22px; height: 14px; border-radius: 3px; background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 40%, transparent) 50%, color-mix(in srgb, var(--c2) 40%, transparent) 50%); }
+
+/* "Match above / below": jumps to a clicked word's partner when it's off screen. */
+.jump-tag { position: absolute; right: 14px; top: 100%; transform: translateY(-50%); z-index: 6; padding: 6px 11px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg);
+  font: 600 12.5px/1 var(--sans); cursor: pointer; box-shadow: 0 3px 10px rgb(0 0 0 / 0.2); animation: head-fade-a 0.2s ease-out; }
+
+/* Text: the folded tool bar */
+.bar-fold.text-fold { flex: 0 1 auto; }

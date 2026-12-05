@@ -12,6 +12,13 @@ export function useScrolledPast(px, back = Math.round(px / 3)) {
   return past;
 }
 
+// True once `on` has been true: the header only fades back to full size after it has shrunk once.
+export function useHasBeen(on) {
+  const [was, setWas] = useState(on);
+  useEffect(() => { if (on) setWas(true); }, [on]);
+  return was;
+}
+
 // Publishes an element's height as a CSS variable on <html>, so things below it can sit under it.
 export function usePublishHeight(ref, name) {
   useEffect(() => {

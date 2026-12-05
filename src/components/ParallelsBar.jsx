@@ -1,10 +1,12 @@
 import { GOSPELS, ORDERS, orderById } from '../data/gospels.js';
 import PassagePicker from './PassagePicker.jsx';
 import HowLink from './HowLink.jsx';
+import BsbLink from './BsbLink.jsx';
 
 // The Parallels tool's controls: the order the Gospels were written in, which one you're authoring,
 // which passage, and the tool's explainer.
-export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer, passageId }) {
+// After you scroll, the dropdowns fold into one line of small text with a chevron to open them again.
+export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer, passageId, folded, onUnfold, onFold }) {
   const passages = (index?.passages ?? []).filter((p) => p.refs[writer]);
   const toPassage = (p, w = writer) => go({ tool: 'parallels', passage: p.n, writer: w });
   // Switch who's writing, staying on this passage if that Gospel has it.
@@ -13,6 +15,23 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
     const cur = (index?.passages ?? []).find((p) => p.n === passageId);
     go({ tool: 'parallels', passage: cur?.refs[w] ? passageId : null, writer: w });
   };
+
+  const order = orderById(prefs.porder);
+  const cur = (index?.passages ?? []).find((p) => p.n === passageId);
+  if (folded) {
+    return (
+      <>
+        <button type="button" className="bar-fold" onClick={onUnfold} aria-expanded="false" aria-label="Show the order, writer and passage controls">
+          <span><span className="bf-k">Order</span> {order.order.map((g) => GOSPELS[g].name).join(' → ')}</span>
+          <span><span className="bf-k">Authoring</span> {GOSPELS[writer].name}</span>
+          {cur && <span><span className="bf-k">Passage</span> {cur.refs[writer]} · {cur.title}</span>}
+          <svg className="bf-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <HowLink section="parallels" on={route.about} />
+        <BsbLink className="bar-bsb" />
+      </>
+    );
+  }
 
   return (
     <>
@@ -39,7 +58,13 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
           <PassagePicker inputId="passage-picker" passages={passages} writer={writer} value={passageId} onPick={(p) => toPassage(p)} />
         </div>
       </nav>
+      {onFold && (
+        <button type="button" className="bar-unfold" onClick={onFold} aria-expanded="true" aria-label="Hide the controls">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      )}
       <HowLink section="parallels" on={route.about} />
+      <BsbLink className="bar-bsb" />
     </>
   );
 }

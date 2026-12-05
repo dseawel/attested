@@ -5,7 +5,7 @@ const KEY = 'attested-prefs';
 const DEFAULTS = {
   lang: 'en', // 'en' = read the BSB, 'gr' = read the Greek
   interlinear: false, // in Greek mode, show the BSB English under each word
-  pwriter: 'mt', // Parallels: the Gospel you are writing
+  pwriter: 'lk', // Parallels: the Gospel you are writing (the last in the default order)
   porder: 'mk-mt-lk', // Parallels: the order the Gospels were written (Markan priority by default)
 };
 

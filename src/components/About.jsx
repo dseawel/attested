@@ -214,7 +214,7 @@ function WorkedExample({ catalog }) {
         <tbody>
           {rows.map(({ w, st }) => (
             <tr key={w.id}>
-              <td>{w.sig} {w.name}</td>
+              <td>{w.link ? <a href={w.link} target="_blank" rel="noopener">{w.sig} {w.name}</a> : <>{w.sig} {w.name}</>}</td>
               <td>{credit(st) ? 'Yes' : 'No'}</td>
               <td className="r">{w.wt.toFixed(2)}</td>
             </tr>

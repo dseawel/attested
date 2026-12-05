@@ -4,8 +4,8 @@ import ManuscriptLine from './ManuscriptLine.jsx';
 import { chunkWords } from '../lib/evidence.js';
 import { notesFor } from '../data/scholarship.js';
 import { verseLabel } from '../data/books.js';
-import ShareButton from './ShareButton.jsx';
-import { shareUrl } from '../lib/share.js';
+import { useJson } from '../hooks/useData.js';
+import { englishFor } from '../lib/evidence.js';
 
 // The side panel (a bottom sheet on phones). Its header stays pinned while the evidence scrolls.
 export default function EvidencePanel({ book, chapter, catalog, selection, open, onClose }) {
@@ -18,7 +18,10 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
     return () => removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  let title = null, body = null, shareIt = null;
+  // A short dictionary meaning for each Greek word (STEPBible), loaded once a Greek word is chosen.
+  const lexicon = useJson(selection?.gi != null ? 'lexicon.json' : null).data;
+
+  let title = null, body = null;
   if (selection?.omitted) {
     const v = chapter.verses.find((x) => x.v === selection.omitted);
     title = { ref: `${verseLabel(book, chapter.chapter, v.v)}`, text: 'Verse not in the BSB' };
@@ -26,8 +29,10 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
   } else if (selection?.gi != null) {
     const v = chapter.verses[selection.vi];
     const w = v.words[selection.gi];
-    title = { ref: `${verseLabel(book, chapter.chapter, v.v)} · Greek`, text: w.g, greek: true };
-    shareIt = { v: v.v, word: w.g, params: { g: selection.gi } };
+    const meaning = lexicon?.[String(w.s).replace(/\D/g, '')];
+    // When the BSB folds this word into a phrase, show the phrase it belongs to.
+    const phrase = v.chunks.find((c) => c.m === selection.gi || c.g?.includes(selection.gi))?.t;
+    title = { ref: `${verseLabel(book, chapter.chapter, v.v)} · Greek`, text: w.g, greek: true, bsb: englishFor(w) ?? phrase, meaning };
     body = (
       <>
         <WordEvidence key={`${selection.vi}-${selection.gi}`} verse={v} word={w} catalog={catalog} />
@@ -38,7 +43,6 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
     const v = chapter.verses[selection.vi];
     const c = v.chunks[selection.ci];
     title = { ref: `${verseLabel(book, chapter.chapter, v.v)} · BSB`, text: c.t };
-    shareIt = { v: v.v, word: `“${c.t}”`, params: { w: selection.ci } };
     body = (
       <>
         {chunkWords(c).map((gi) => (
@@ -57,20 +61,16 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
           <div className="panel-title">
             <span className="ref">{title.ref}</span>
             <span className="eng" lang={title.greek ? 'grc' : undefined}>{title.text}</span>
+            {title.greek && (title.bsb || title.meaning) && (
+              <span className="gloss-line">
+                {title.bsb && <>BSB <b>“{title.bsb}”</b></>}
+                {title.bsb && title.meaning && ' · '}
+                {title.meaning && <>means <b>{title.meaning}</b></>}
+              </span>
+            )}
           </div>
         ) : (
           <div className="panel-title"><span className="ref">Evidence</span></div>
-        )}
-        {shareIt && (
-          <ShareButton
-            className="panel-share"
-            label="Share this evidence"
-            get={() => ({
-              title: `${verseLabel(book, chapter.chapter, shareIt.v)} · Attested`,
-              text: `${shareIt.word} in ${verseLabel(book, chapter.chapter, shareIt.v)}: what do the earliest manuscripts say?`,
-              url: shareUrl({ tool: 'text', book, chapter: chapter.chapter, from: shareIt.v, to: shareIt.v }, shareIt.params),
-            })}
-          />
         )}
         <button type="button" className="close" aria-label="Close evidence panel" onClick={onClose}>×</button>
       </div>

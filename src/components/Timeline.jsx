@@ -44,7 +44,11 @@ export default function Timeline({ catalog, book, compact = false }) {
         </div>
         {witnesses.map((m) => (
           <div className="tl-row" key={m.id}>
-            <span className="tl-name"><b>{m.sig}</b> <span>{m.name}</span></span>
+            <span className="tl-name">
+              {m.link
+                ? <a href={m.link} target="_blank" rel="noopener" title={`See ${m.name} in its catalog (opens a new tab)`}><b>{m.sig}</b> <span>{m.name}</span></a>
+                : <><b>{m.sig}</b> <span>{m.name}</span></>}
+            </span>
             <div className="tl-track">
               <span className={`tl-bar c${m.cls}`} style={{ left: x(m.lo), width: w(m.lo, m.hi) }} title={`${m.name}, ${m.date}`} />
               <span className="tl-date" style={{ left: `calc(${x(m.hi)} + 6px)` }}>{m.date}</span>

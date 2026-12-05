@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import TopBar from './components/TopBar.jsx';
+import FloatHow from './components/FloatHow.jsx';
 import TextBar from './components/TextBar.jsx';
 import ParallelsBar from './components/ParallelsBar.jsx';
 import Parallels from './components/Parallels.jsx';
@@ -10,7 +11,7 @@ import Narrator from './components/Narrator.jsx';
 import ShareButton, { Toaster } from './components/ShareButton.jsx';
 import { quote, share, shareUrl, verseText } from './lib/share.js';
 import { useMedia } from './hooks/useMedia.js';
-import { useScrolledPast, useSteadyHeader } from './hooks/useScrolledPast.js';
+import { useScrolledPast, useHasBeen, useSteadyHeader } from './hooks/useScrolledPast.js';
 import EvidencePanel from './components/EvidencePanel.jsx';
 import ConfidenceStrip from './components/ConfidenceStrip.jsx';
 import Timeline from './components/Timeline.jsx';
@@ -38,9 +39,17 @@ export default function App() {
   // Gospel Parallels lays two or three Gospels side by side, so it needs a wide screen:
   // a tablet, a computer, or a large phone turned sideways.
   const wide = useMedia('(min-width: 700px)');
+  // Once you scroll, the tool bar folds to one line of small text (its chevron opens it again).
+  // Same thresholds as each tool's own header, so the two fold together.
+  const scrolledText = useScrolledPast(90);
+  const scrolledPar = useScrolledPast(120);
+  const barScrolled = isText ? scrolledText : scrolledPar;
+  const [barOpen, setBarOpen] = useState(false);
+  useEffect(() => { if (!barScrolled) setBarOpen(false); }, [barScrolled]);
+  const barFolded = wide && barScrolled && !barOpen;
   const chapter = useChapter(!isText ? null : book?.slug, chNum);
   const parIndex = useParallelIndex(route.tool === 'parallels');
-  const writer = route.writer ?? prefs.pwriter ?? 'mt';
+  const writer = route.writer ?? prefs.pwriter ?? 'lk';
   const passageId = route.tool === 'parallels' ? (route.passage ?? defaultPassage(parIndex.data, writer)) : null;
   const data = chapter.data;
 
@@ -127,13 +136,15 @@ export default function App() {
 
   return (
     <>
-      <TopBar route={route}>
+      <TopBar route={route} compact={barFolded}>
         {isText
-          ? <TextBar route={route} go={go} />
+          ? <TextBar route={route} go={go} folded={barFolded} onUnfold={() => setBarOpen(true)} onFold={wide && barScrolled ? () => setBarOpen(false) : null} />
           : !wide ? null
-          : <ParallelsBar route={route} go={go} prefs={prefs} setPrefs={setPrefs} index={parIndex.data} writer={writer} passageId={passageId} />}
+          : <ParallelsBar route={route} go={go} prefs={prefs} setPrefs={setPrefs} index={parIndex.data} writer={writer} passageId={passageId}
+            folded={barFolded} onUnfold={() => setBarOpen(true)} onFold={barScrolled ? () => setBarOpen(false) : null} />}
       </TopBar>
       {isText && <FirstVisitHint />}
+      <FloatHow section={isText ? undefined : 'parallels'} />
       {route.about && catalog.data && <ExplainerDialog catalog={catalog.data} book={book} anchor={route.anchor} onClose={closeAbout} />}
       {!isText ? (
         !wide ? <NeedsWide go={go} /> : <main className="par-wrap">
@@ -209,6 +220,7 @@ export default function App() {
 function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen }) {
   const greek = prefs.lang === 'gr';
   const compact = useScrolledPast(90);
+  const settled = useHasBeen(compact);
   const headRef = useRef(null);
   useSteadyHeader(headRef, compact);
   // On phones the top bar (with the book, chapter and search) scrolls away; once it has,
@@ -217,7 +229,7 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
   useEffect(() => { setJumpOpen(false); }, [chNum, book.slug, compact]);
   return (
     <>
-      <header className={`ch-head${compact ? ' compact' : ''}`} ref={headRef}>
+      <header className={`ch-head${compact ? ' compact' : ''}${settled ? ' settled' : ''}`} ref={headRef}>
         <div className="ch-title">
           <div className="head-left">
             <HeadMark />
@@ -364,20 +376,13 @@ function Failure({ what }) {
   return <p className="failure">Couldn’t load {what}. Check your connection and reload the page.</p>;
 }
 
-// Opening Parallels without a passage: follow your place in Text (a chapter of Matthew, Mark
-// or Luke), else the first passage.
-const SYNOPTIC = { matthew: 'mt', mark: 'mk', luke: 'lk' };
+// Opening Parallels without a passage starts at the Baptism of Jesus (passage 6),
+// else the writer's first passage.
+const HOME_PASSAGE = '6';
 function defaultPassage(index, writer) {
   if (!index) return null;
   const ps = index.passages.filter((p) => p.refs[writer]);
-  const t = lastPlace('text');
-  const g = SYNOPTIC[t?.book?.slug];
-  if (g) {
-    const inCh = (p) => p.span[g] && p.span[g][0] === t.chapter;
-    const hit = ps.find(inCh) ?? index.passages.find(inCh);
-    if (hit) return hit.n;
-  }
-  return ps[0]?.n ?? null;
+  return (ps.find((p) => p.n === HOME_PASSAGE) ?? ps[0])?.n ?? null;
 }
 
 // Move the selection one word (Greek) or phrase (English) forward or back, across verses.

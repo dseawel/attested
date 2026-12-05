@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { aboutUrl } from '../lib/reference.js';
-import { useScrolledPast, usePublishHeight, useSteadyHeader } from '../hooks/useScrolledPast.js';
+import { useScrolledPast, useHasBeen, usePublishHeight, useSteadyHeader } from '../hooks/useScrolledPast.js';
 import Tooltip from './Tooltip.jsx';
 import Pager from './Pager.jsx';
 import HeadMark from './HeadMark.jsx';
@@ -42,11 +42,14 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
     [passage, writer, sources.join()], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const deskRef = useRef(null);
-  const lit = useLinkedHighlight(deskRef, links);
+  const [pin, setPin] = useState(0); // bumps each time a word is clicked (or the click is cleared)
+  const lit = useLinkedHighlight(deskRef, links, () => setPin((n) => n + 1));
+  const jumps = useOffscreenMatches(deskRef, pin);
   useColumnHeights(deskRef, passage);
 
   const headRef = useRef(null);
   const compact = useScrolledPast(120);
+  const settled = useHasBeen(compact);
   usePublishHeight(headRef, '--phead');
   useSteadyHeader(headRef, compact);
 
@@ -72,7 +75,7 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
 
   return (
     <div className="par">
-      <header className={`par-head${compact ? ' compact' : ''}`} ref={headRef}>
+      <header className={`par-head${compact ? ' compact' : ''}${settled ? ' settled' : ''}`} ref={headRef}>
         <div className="ch-title">
           <div className="head-left">
             <HeadMark />
@@ -100,7 +103,6 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
                 url: shareUrl({ tool: 'parallels', passage: meta.n, writer }),
               })}
             />
-            <a className="pill bsb" href={aboutUrl('bsb')} title="Berean Standard Bible: what it is and why Attested uses it" aria-label="About the Berean Standard Bible">BSB<span className="q-sm" aria-hidden="true">?</span></a>
           </div>
         </div>
         <p className="translation">
@@ -146,6 +148,11 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
                     On your desk{st && !off.has(g) ? ` · ${pct(st.v + st.e, st.total)}% used` : ''}
                   </label>
                 )}
+                {jumps[g] && (
+                  <button type="button" className={`jump-tag ${jumps[g].dir}`} onClick={(e) => { e.stopPropagation(); jumps[g].el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
+                    {jumps[g].dir === 'up' ? '↑ Match above' : '↓ Match below'}
+                  </button>
+                )}
               </header>
               <Column verses={passage.cols[g]} map={map} gospel={g} isWriter={isWriter} lang={prefs.lang} />
             </section>
@@ -188,8 +195,8 @@ function Summary({ result, writer, sources, allSources, meta, order }) {
         {sources.map((s) => (
           <span key={s}><i className="sw-copy" style={{ '--c': GOSPELS[s].color }} />word for word from {GOSPELS[s].name}</span>
         ))}
+        {sources.length > 1 && <span><i className="sw-both" style={{ '--c': GOSPELS[sources[0]].color, '--c2': GOSPELS[sources[1]].color }} />in both</span>}
         <span><i className="sw-adapt" />same word, changed form</span>
-        <span><i className="sw-own" />{W.name}’s own words</span>
       </div>
     </>
   );
@@ -199,12 +206,15 @@ function Summary({ result, writer, sources, allSources, meta, order }) {
 function Column({ verses, map, gospel, isWriter, lang }) {
   const tip = useTooltip();
   const greek = lang === 'gr';
-  const cls = (m) => (m ? `pm pm-${m.cls}` : '');
   const color = (m) => (m ? GOSPELS[isWriter ? m.from?.[0] : gospel]?.color : undefined);
+  // A word that came from two sources at once wears both their colors, split top and bottom.
+  const both = (m) => isWriter && m?.from?.length > 1;
+  const look = (m) => (both(m) ? { '--c': color(m), '--c2': GOSPELS[m.from[1]].color } : { '--c': color(m) });
+  const cls = (m) => (m ? `pm pm-${m.cls}${both(m) ? ' pm-both' : ''}` : '');
   const describe = (m) => {
     if (!m) return isWriter ? 'Your own words' : 'Not used by the writer';
     const from = isWriter ? m.from.map((s) => GOSPELS[s].name).join(' and ') : null;
-    if (m.cls === 'v') return isWriter ? `Word for word from ${from}` : 'Copied word for word';
+    if (m.cls === 'v') return isWriter ? `Word for word from ${from}${m.from.length > 1 ? ' (both have it)' : ''}` : 'Copied word for word';
     return isWriter ? `Adapted from ${from} (same word, different form)` : 'Used, in a different form';
   };
 
@@ -219,7 +229,7 @@ function Column({ verses, map, gospel, isWriter, lang }) {
               return (
                 <span key={gi}>
                   {gi > 0 && ' '}
-                  <span className={cls(m)} style={{ '--c': color(m) }} data-k={`${gospel}:${v.o + gi}`}
+                  <span className={cls(m)} style={look(m)} data-k={`${gospel}:${v.o + gi}`}
                     onMouseEnter={(e) => tip.show(e.currentTarget, <><div className="tip-m">{transliterate(w.g)}</div><div className="tip-e">“{gloss(w.e)}”</div><div>{describe(m)}</div></>)}
                     onMouseLeave={tip.hide}>{w.g}</span>
                 </span>
@@ -231,7 +241,7 @@ function Column({ verses, map, gospel, isWriter, lang }) {
               return (
                 <span key={ci}>
                   {ci > 0 && ' '}{c.pre}
-                  <span className={cls(m)} style={{ '--c': color(m) }} data-k={ids.map((x) => `${gospel}:${v.o + x}`).join(' ')}
+                  <span className={cls(m)} style={look(m)} data-k={ids.map((x) => `${gospel}:${v.o + x}`).join(' ')}
                     onMouseEnter={(e) => tip.show(e.currentTarget, <>
                       <div className="tip-g">{ids.map((x) => v.words[x].g).join(' ')}</div>
                       <div className="tip-m">{ids.map((x) => transliterate(v.words[x].g)).join(' ')}</div>
@@ -269,9 +279,9 @@ function linkWords(passage, writer, sources) {
 // Hover (or tap) a copied word and its partners light up in every book on the desk:
 // on your page, the source words it came from; in a source, where your page used it
 // and the matching words in any other source.
-function useLinkedHighlight(deskRef, links) {
+function useLinkedHighlight(deskRef, links, onPin) {
   const pinned = useRef(null);
-  const clear = () => deskRef.current?.querySelectorAll('.lit, .lit-self').forEach((el) => el.classList.remove('lit', 'lit-self'));
+  const clear = () => deskRef.current?.querySelectorAll('.lit, .lit-self').forEach((el) => el.classList.remove('lit', 'lit-self', 'pinned'));
   const light = (el) => {
     clear();
     const own = el?.dataset.k?.split(' ') ?? [];
@@ -296,8 +306,9 @@ function useLinkedHighlight(deskRef, links) {
     onClick: (e) => {
       // Taps (phones, tablets) keep the highlight until you tap elsewhere.
       const el = target(e);
-      if (el && el !== pinned.current && el.classList.contains('pm')) { pinned.current = el; light(el); }
+      if (el && el !== pinned.current && el.classList.contains('pm')) { pinned.current = el; light(el); el.classList.add('pinned'); }
       else { pinned.current = null; clear(); }
+      onPin?.();
     },
   };
 }
@@ -313,4 +324,38 @@ function useColumnHeights(deskRef, passage) {
     cols.forEach((c) => ro.observe(c));
     return () => ro.disconnect();
   }, [deskRef, passage]);
+}
+
+// After you click a word, a column whose matching words are all off screen gets a small
+// "Match above / below" tag; clicking it scrolls the match into view.
+function useOffscreenMatches(deskRef, pin) {
+  const [jumps, setJumps] = useState({});
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const desk = deskRef.current;
+      const out = {};
+      if (desk?.querySelector('.pinned')) {
+        const top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 0)
+          + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--phead')) || 0);
+        for (const col of desk.querySelectorAll('.par-col')) {
+          const hits = [...col.querySelectorAll('.lit')];
+          if (!hits.length) continue;
+          const head = col.querySelector('.par-col-head')?.getBoundingClientRect().bottom ?? top;
+          const floor = Math.max(top, head);
+          if (hits.some((el) => { const r = el.getBoundingClientRect(); return r.bottom > floor && r.top < innerHeight; })) continue;
+          const first = hits[0];
+          out[col.dataset.g] = { dir: first.getBoundingClientRect().top < floor ? 'up' : 'down', el: first };
+        }
+      }
+      setJumps((prev) => (JSON.stringify(Object.entries(prev).map(([k, v]) => [k, v.dir])) === JSON.stringify(Object.entries(out).map(([k, v]) => [k, v.dir])) ? prev : out));
+    };
+    const soon = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    addEventListener('scroll', soon, { passive: true });
+    addEventListener('resize', soon);
+    return () => { removeEventListener('scroll', soon); removeEventListener('resize', soon); cancelAnimationFrame(raf); };
+  }, [deskRef, pin]);
+  return jumps;
 }

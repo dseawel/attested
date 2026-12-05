@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useSteadyHeader } from '../hooks/useScrolledPast.js';
 import Logo from './Logo.jsx';
 import { lastPlace } from '../hooks/useHashRoute.js';
 import { refToUrl } from '../lib/reference.js';
@@ -10,9 +11,10 @@ const TOOLS = [
 
 // Global bar: the brand on the left, pill tool tabs on the right, over a full-width
 // line in the current tool's color. Each tool's own controls live in the row below.
-export default function TopBar({ route, children }) {
+export default function TopBar({ route, compact = false, children }) {
   const tool = route.tool ?? 'text';
   const ref = useRef(null);
+  useSteadyHeader(ref, compact); // folding the bar mustn't pull the page up
   // Publish the bar's height (0 when it isn't sticky) so pinned headers can sit just below it.
   useEffect(() => {
     const el = ref.current;
@@ -31,7 +33,7 @@ export default function TopBar({ route, children }) {
     ? refToUrl({ ...lastPlace('text'), from: null, to: null })
     : refToUrl(lastPlace('parallels')));
   return (
-    <header className="topbar" data-tool={tool} ref={ref}>
+    <header className={`topbar${compact ? ' folded' : ''}`} data-tool={tool} ref={ref}>
       <div className="toprow">
         <div className="topbar-in">
           <a className="brand" href={href('text')} aria-label="Attested, home">
