@@ -1,7 +1,7 @@
 import { useJson } from '../hooks/useData.js';
 import { bookBySlug } from '../data/books.js';
 import { DISPUTED, AUTHORSHIP_NOTES } from '../data/authorship.js';
-import { refToUrl } from '../lib/reference.js';
+import { refToUrl, gpFirstUrl, gpQUrl } from '../lib/reference.js';
 import { NAMED, UNNAMED, GOSPELS, NAMING, OTHER_LETTERS, REVELATION } from '../data/authors.js';
 
 const GROUPS = [
@@ -44,6 +44,10 @@ export default function Authorship() {
       <ol className="aw-steps">
         {NAMING.map((n) => <li key={n.when}><b>{n.when}</b><span>{n.text}</span></li>)}
       </ol>
+      <p className="aw-more">
+        How do the first three Gospels depend on each other? Go deeper in Gospel Parallels:{' '}
+        <a href={gpFirstUrl()}>Which Gospel came first?</a> and <a href={gpQUrl()}>What about Q?</a>
+      </p>
 
       <h3 className="cn-h3" id="aw-paul">Paul’s letters</h3>
       <p className="books-sub">
@@ -70,7 +74,7 @@ export default function Authorship() {
   );
 }
 
-function RefLink({ r }) {
+export function RefLink({ r }) {
   if (!r) return null;
   const l = verseLink([r[0], r[1], r[2], r[3] ?? r[2]]);
   return <a className="aw-ref" href={l.href}>{l.label}</a>;

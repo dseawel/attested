@@ -208,7 +208,7 @@ const STUDY = [
   ['/maps', 'Maps of the New Testament: where the books were written, and where the copies survived', 'Where Paul’s letters were sent, where the books were written (when we know), and where the earliest manuscripts were found, from Oxyrhynchus to Sinai.'],
   ['/variants', 'Famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
   ['/side-by-side', 'Side by side: conflicting accounts', 'Accounts of the same event, in columns, with no commentary.'],
-  ['/q', 'What about Q? The case for and against a lost Gospel source', 'Matthew and Luke share dozens of passages Mark lacks. Was there a lost source called Q, or did Luke copy Matthew? The evidence each side points to, including Mark Goodacre’s case against Q.'],
+  ['/apocalypse', 'What is an apocalypse? Daniel, Revelation and the end-time passages', 'What makes a book an apocalypse, where the genre appears in and around the New Testament, who it was written for, whether Jesus was an apocalyptic prophet, and how Revelation has been read.'],
   ['/authorship', 'Who wrote the New Testament? Gospels, Paul’s letters, the other letters and Revelation', 'What each book says about its writer, what early tradition added, and where scholars stand today.'],
   ['/canon', 'The New Testament canon: which early lists included which books', 'Marcion, the Muratorian Fragment, Eusebius, Athanasius, the great codices and the Syriac Bible: which books each included, and which books were debated.'],
   ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
@@ -218,10 +218,11 @@ for (const [sub, t, d] of STUDY) {
   page({ path: `/study${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>${list}` });
   urls.push(`/study${sub}`);
 }
-// "What about Q?" also opens inside Gospel Parallels; the Study page is the one to index.
+// "What about Q?" lives in Gospel Parallels (it moved there from Study; /study/q redirects).
 {
-  const q = STUDY.find(([sub]) => sub === '/q');
-  page({ path: '/gp/q', canonical: '/study/q', title: `${q[1]} · Gospel Parallels · Attested`, description: q[2], body: `${nav}<h1>${esc(q[1])}</h1><p>${esc(q[2])}</p>` });
+  const q = ['/q', 'What about Q? The case for and against a lost Gospel source', 'Matthew and Luke share dozens of passages Mark lacks. Was there a lost source called Q, or did Luke copy Matthew? The evidence each side points to, including Mark Goodacre’s case against Q.'];
+  page({ path: '/gp/q', title: `${q[1]} · Gospel Parallels · Attested`, description: q[2], body: `${nav}<h1>${esc(q[1])}</h1><p>${esc(q[2])}</p>` });
+  urls.push('/gp/q');
 }
 page({ path: '/gp/first', title: 'Which Gospel came first? Markan priority, Griesbach, Farrer and more · Gospel Parallels · Attested',
   description: 'Mark first, Matthew first or Luke first? The orders of authorship scholars have proposed for the first three Gospels, the evidence each rests on, and the replies.',

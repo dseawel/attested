@@ -1299,7 +1299,7 @@ mark.sbs-shared, .sbs-key i.sbs-shared { background: light-dark(#c7ecdf, #1f4d40
 }
 @media (prefers-reduced-motion: reduce) { .study-pin, .study-pin.show { transition: none; } }
 
-/* ---------- Study › Q and other lost sources ---------- */
+/* ---------- What about Q? (Gospel Parallels › Go deeper) ---------- */
 .qs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 8px; }
 .qs-stats > div { background: var(--soft); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
 .qs-stats b { font: 600 26px/1.1 var(--serif); }
@@ -1529,3 +1529,19 @@ main.books.profile, main.gp-sources { --bg: var(--rose); --soft: light-dark(#fff
   .aw-grid { grid-template-columns: minmax(0, 1fr); }
   .aw-steps li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+
+/* ---------- Study › Apocalypse ---------- */
+.ap-traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.ap-traits p, .ap-p { margin: 0; line-height: 1.55; font-size: 15px; }
+.ap-where { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 24px; }
+.ap-where .aw-h4 { margin-top: 4px; }
+.ap-where ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.ap-where li { line-height: 1.55; }
+.ap-where li b { font-weight: 600; margin-right: 4px; }
+.ap-where li .aw-ref + .aw-ref, .ap-where li .aw-ref { margin-left: 4px; }
+.ap-sides { margin-top: 4px; }
+.ap-sides ul { margin: 0; }
+@media (max-width: 600px) { .ap-where, .ap-traits { grid-template-columns: minmax(0, 1fr); } }
+.ap-sides .aw-card-h { font: 600 19px/1.2 var(--serif); margin: 0 0 4px; color: var(--ink); }
+.aw-more { margin: 14px 0 0; padding: 10px 14px; background: var(--soft); border-radius: 10px; line-height: 1.5; font-size: 15px; }
+.aw-more a { color: var(--tool); }
