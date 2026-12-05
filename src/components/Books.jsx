@@ -2,6 +2,7 @@ import { BOOKS } from '../data/books.js';
 import { booksIn, kindOf, KINDS } from '../data/order.js';
 import { bookDate, DATES_SOURCE } from '../data/scholarship.js';
 import { THREADS } from '../data/threads.js';
+import { CHOICES, exampleOf } from '../data/choices.js';
 import { refLabel, refToUrl } from '../lib/reference.js';
 
 // Every book of the New Testament, in canon order or in the order they were probably written,
@@ -12,10 +13,14 @@ export default function Books({ order, setOrder }) {
     <main className="books">
       <header className="books-head">
         <h1>The New Testament</h1>
-        <div className="seg" role="group" aria-label="Book order">
-          <button type="button" aria-pressed={!written} onClick={() => setOrder('canon')}>Canon order</button>
-          <button type="button" aria-pressed={written} onClick={() => setOrder('written')}>Written order</button>
-        </div>
+        <label className="sort-by">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h11M4 12h8M4 18h5M18 5v14m0 0-3-3m3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <span>Order by</span>
+          <select value={order} onChange={(e) => setOrder(e.target.value)}>
+            <option value="canon">Bible order</option>
+            <option value="written">Date written</option>
+          </select>
+        </label>
       </header>
       <p className="books-sub">
         {written
@@ -33,6 +38,25 @@ export default function Books({ order, setOrder }) {
         <h2 id="threads-h">Threads</h2>
         <p className="books-sub">Follow one question through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
         {THREADS.map((t) => <Thread key={t.id} thread={t} />)}
+      </section>
+      <section className="threads" aria-labelledby="choices-h">
+        <h2 id="choices-h">Translation choices</h2>
+        <p className="books-sub">Words where turning the Greek into English takes a judgment call that shapes belief or practice. In the text they’re marked <span className="tc-inline">◆</span>; select one to see the choice.</p>
+        <ul className="choices">
+          {CHOICES.map((c) => {
+            const [slug, chapter, verse] = exampleOf(c);
+            const book = BOOKS.find((b) => b.slug === slug);
+            return (
+              <li key={c.id}>
+                <a href={refToUrl({ tool: 'text', book, chapter: chapter ?? 1, from: verse ?? null, to: verse ?? null })}>
+                  <span className="ch-g" lang="grc">{c.word}</span>
+                  <span className="ch-opts">{c.options.join(' · ')}</span>
+                  <span className="ch-ref">{refLabel({ book, chapter: chapter ?? 1, from: verse ?? null, to: verse ?? null })}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </section>
     </main>
   );

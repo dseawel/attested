@@ -2,6 +2,7 @@ import { useState } from 'react';
 import ManuscriptLine from './ManuscriptLine.jsx';
 import { useJson } from '../hooks/useData.js';
 import { pronounce, SYSTEMS } from '../lib/pronounce.js';
+import { choiceFor } from '../data/choices.js';
 import {
   BAND_COLOR, EDITION_GROUPS, STATUS, asMajuscule, band, editionSummary, statusFor, transliterate,
 } from '../lib/evidence.js';
@@ -16,7 +17,7 @@ const CLASS_LABEL = {
 const strongsUrl = (s) => { const n = String(s ?? '').replace(/\D/g, ''); return n ? `https://biblehub.com/greek/${Number(n)}.htm` : null; };
 
 // Everything known about one Greek word: score, editions, and each witness's reading.
-export default function WordEvidence({ verse, word, catalog, pron = 'erasmian', setPron }) {
+export default function WordEvidence({ verse, word, catalog, place, pron = 'erasmian', setPron }) {
   const score = word.c;
   const b = band(score);
   const english = word.e === '-' || word.e === 'vvv' ? '(not translated)'
@@ -55,6 +56,7 @@ export default function WordEvidence({ verse, word, catalog, pron = 'erasmian', 
         <br />
         {word.n} early witness{word.n === 1 ? '' : 'es'} preserve this spot
       </p>
+      <Translation word={word} english={english} choice={place ? choiceFor(word, place.slug, place.chapter, verse.v) : null} />
       <div className="meter" aria-hidden="true"><i style={{ width: `${score ?? 0}%`, background: BAND_COLOR[b] }} /></div>
 
       <EditionChips ed={word.ed} />
@@ -153,5 +155,37 @@ function VariantMeaning({ reading }) {
       Means <b>“{gloss || english}”</b>
       {' '}(<span lang="grc">{lemma}</span>{bsb && <>; elsewhere the BSB has “{bsb}”</>})
     </p>
+  );
+}
+
+// How this word is put into English: the King James here, every way the BSB renders it across the
+// New Testament, and, for words marked ◆, the choice a translator has to make.
+function Translation({ word, english, choice }) {
+  const { data: renderings } = useJson('renderings.json');
+  const n = String(Number(String(word.s ?? '').replace(/\D/g, '')) || '');
+  const all = renderings?.[n] ?? [];
+  const total = all.reduce((t, [, c]) => t + c, 0);
+  return (
+    <div className="tr">
+      {choice && (
+        <div className="tr-choice">
+          <span className="tr-tag">◆ Translation choice</span>
+          <p className="tr-range">{choice.range}</p>
+          <p className="tr-opts">Rendered as: {choice.options.map((o, i) => <span key={o}>{i > 0 && ' · '}<b>{o}</b></span>)}</p>
+          <p className="tr-why">{choice.why}</p>
+          <p className="tr-src">Sources: {choice.sources.join('; ')}</p>
+        </div>
+      )}
+      <dl className="tr-here">
+        <dt>BSB here</dt><dd>{english}</dd>
+        <dt>KJV (1611)</dt><dd>{word.k ?? <span className="tr-none">no matching word (the KJV follows a later Greek text)</span>}</dd>
+      </dl>
+      {all.length > 1 && (
+        <p className="tr-else">
+          <span className="tr-k">The BSB elsewhere ({total}×):</span>{' '}
+          {all.slice(0, 6).map(([e, c]) => <span key={e} className="tr-chip">{e} <small>{c}</small></span>)}
+        </p>
+      )}
+    </div>
   );
 }

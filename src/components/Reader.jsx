@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
 import { band, chunkWords, gloss } from '../lib/evidence.js';
 import { pronounce } from '../lib/pronounce.js';
+import { choiceFor } from '../data/choices.js';
 import Tooltip from './Tooltip.jsx';
 import { useTooltip } from '../hooks/useTooltip.js';
 
 // The chapter text. In English mode each BSB phrase is hoverable (shows its Greek) and selectable;
 // in Greek mode each Greek word is (shows its English). Selecting opens the evidence panel.
-export default function Reader({ chapter, lang, interlinear, selection, onSelect, onSelectOmitted, highlight, evidence }) {
+export default function Reader({ chapter, slug, lang, interlinear, selection, onSelect, onSelectOmitted, highlight, evidence }) {
   const tip = useTooltip();
 
   // Scroll a highlighted verse range into view when the route asks for one.
@@ -28,6 +29,10 @@ export default function Reader({ chapter, lang, interlinear, selection, onSelect
 
   const inRange = (n) => highlight?.from && n >= highlight.from && n <= (highlight.to ?? highlight.from);
   const greek = lang === 'gr';
+  // ◆ marks a word where the English takes a judgment call (see data/choices.js).
+  const choice = (v, gi) => (slug ? choiceFor(v.words[gi], slug, chapter.chapter, v.v) : null);
+  // A small ◆ after the word (which is also tinted purple; see .tcw in index.css).
+  const mark = <sup className="tc" aria-label="translation choice" title="Translation choice: select the word to see it">◆</sup>;
   const cls = ['text', evidence ? 'shade-full' : 'shade-soft', greek && 'greek', greek && interlinear && 'interlinear']
     .filter(Boolean).join(' ');
 
@@ -70,8 +75,8 @@ export default function Reader({ chapter, lang, interlinear, selection, onSelect
                     return (
                       <span key={gi}>
                         {gi > 0 && ' '}
-                        <span className={`gk b-${band(w.c)}${on ? ' on' : ''}`} {...wordProps(vi, gi, on, greekTip(w))}>
-                          <span className="gk-g">{w.g}</span>
+                        <span className={`gk b-${band(w.c)}${on ? ' on' : ''}${choice(v, gi) ? ' tcw' : ''}`} {...wordProps(vi, gi, on, greekTip(w))}>
+                          <span className="gk-g">{w.g}</span>{choice(v, gi) && mark}
                           {interlinear && <span className="gk-e" lang="en">{gloss(w.e)}</span>}
                         </span>
                       </span>
@@ -84,8 +89,8 @@ export default function Reader({ chapter, lang, interlinear, selection, onSelect
                       <span key={ci}>
                         {ci > 0 && ' '}
                         {c.pre}
-                        <span className={`ch b-${band(v.words[c.m].c)}${on ? ' on' : ''}`} {...wordProps(vi, ci, on, englishTip(v, c))}>
-                          {c.t}
+                        <span className={`ch b-${band(v.words[c.m].c)}${on ? ' on' : ''}${chunkWords(c).some((gi) => choice(v, gi)) ? ' tcw' : ''}`} {...wordProps(vi, ci, on, englishTip(v, c))}>
+                          {c.t}{chunkWords(c).some((gi) => choice(v, gi)) && mark}
                         </span>
                         {c.p}
                       </span>

@@ -40,7 +40,7 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
     title = { ref: `${verseLabel(book, chapter.chapter, v.v)} · Greek`, text: w.g, greek: true, bsb: englishFor(w) ?? phrase, meaning };
     body = (
       <>
-        <WordEvidence key={`${selection.vi}-${selection.gi}`} verse={v} word={w} catalog={catalog} pron={pron} setPron={setPron} />
+        <WordEvidence key={`${selection.vi}-${selection.gi}`} verse={v} word={w} catalog={catalog} place={{ slug: book.slug, chapter: chapter.chapter }} pron={pron} setPron={setPron} />
         {notesFor(book.slug, chapter.chapter, v.v).map((n) => <GoDeeper key={n.title} note={n} />)}
       </>
     );
@@ -51,7 +51,7 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
     body = (
       <>
         {chunkWords(c).map((gi) => (
-          <WordEvidence key={`${selection.vi}-${gi}`} verse={v} word={v.words[gi]} catalog={catalog} pron={pron} setPron={setPron} />
+          <WordEvidence key={`${selection.vi}-${gi}`} verse={v} word={v.words[gi]} catalog={catalog} place={{ slug: book.slug, chapter: chapter.chapter }} pron={pron} setPron={setPron} />
         ))}
         {notesFor(book.slug, chapter.chapter, v.v).map((n) => <GoDeeper key={n.title} note={n} />)}
       </>

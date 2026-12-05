@@ -66,6 +66,10 @@ Each `mark-NN.json` has `verses`. A verse is either `{ v, omitted: true, wd }` (
 
 `pipeline/parallels.py` reads `pipeline/passages.json` (the table of parallel passages, from the gospelorigin project, adapted from Burton H. Throckmorton Jr., *Gospel Parallels: A Comparison of the Synoptic Gospels*, 5th ed., Thomas Nelson, 1992; only the passage divisions are used, none of the book's NRSV text) and the BSB's Greek, aligns the Greek of each pair of Gospels in a passage (identical forms first, then same Strong's number), and writes `public/data/parallels/`. Titles use the BSB's section heading where one begins at the passage, else the table's title. `src/lib/parallels.js` combines the pairs for the chosen writer and order.
 
+## Translation data
+
+`pipeline/kjv.py` adds the King James Version's English for each Greek word (field `k` in the chapter files) and builds `public/data/renderings.json`, every way the BSB translates each Greek word, with counts. The KJV is public domain; its Strong's tagging comes from tahmmee/interlinear_bibledata (public domain, from camertron/cskit-strongs-rb). Run it after rebuilding chapters: `python3 pipeline/kjv.py <interlinear_bibledata/x>`. The words marked ◆ (translation choices) are written by hand in `src/data/choices.js`.
+
 ## Audio
 
 Every book is read by Bob Souer (public-domain BSB narration from Bible Hub). To refresh a book:

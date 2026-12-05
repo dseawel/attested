@@ -188,6 +188,7 @@ export default function App() {
               {data && catalog.data && (
                 <Reader
                   chapter={data}
+                  slug={book.slug}
                   lang={prefs.lang}
                   interlinear={prefs.interlinear}
                   evidence
@@ -308,6 +309,7 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
             <span><i className="sw b-contested" />50–69 contested</span>
             <span><i className="sw b-doubtful" />under 50 doubtful</span>
             <span>no line: 90+</span>
+            <span><i className="sw-tc">◆</i>translation choice</span>
           </div>
           {data && <ConfidenceStrip chapter={data} />}
           {catalog && <Timeline catalog={catalog} book={book} compact />}
