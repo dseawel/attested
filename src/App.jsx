@@ -4,6 +4,8 @@ import FloatHow from './components/FloatHow.jsx';
 import TextBar from './components/TextBar.jsx';
 import Books from './components/Books.jsx';
 import WriterProfile from './components/WriterProfile.jsx';
+import TourCard from './components/TourCard.jsx';
+import { tourById } from './data/tours.js';
 import { neighbor } from './data/order.js';
 import ParallelsBar from './components/ParallelsBar.jsx';
 import Parallels from './components/Parallels.jsx';
@@ -24,7 +26,7 @@ import { useCatalog, useChapter, prefetchChapter, useParallelIndex, useJson } fr
 import { usePrefs } from './hooks/usePrefs.js';
 import { refLabel, aboutUrl, refToUrl } from './lib/reference.js';
 import { passagesFor } from './lib/parallels.js';
-import { AUDIO, chapterLabel, fullName, greekName, verseLabel } from './data/books.js';
+import { AUDIO, bookBySlug, chapterLabel, fullName, greekName, verseLabel } from './data/books.js';
 import { setPronunciation } from './lib/pronounce.js';
 
 const isPhone = () => matchMedia('(max-width: 980px)').matches;
@@ -80,6 +82,26 @@ export default function App() {
   const hasAudio = isText && !!book && AUDIO.has(book.slug);
   const panelOpen = selection != null;
 
+  // Guided tours (data/tours.js): the current stop, and the selection to open once its chapter loads.
+  const [tour, setTour] = useState(null); // { id, i }
+  const pendingStop = useRef(null);
+  const stopSelection = useCallback((d, st) => {
+    const vi = d.verses.findIndex((v) => v.v === st.v);
+    if (vi < 0) return null;
+    if (st.omitted) return { omitted: st.v };
+    const c = d.verses[vi].chunks?.[st.ci ?? 0];
+    return prefs.lang === 'gr' ? { vi, gi: c?.m ?? 0 } : { vi, ci: st.ci ?? 0 };
+  }, [prefs.lang]);
+  const goStop = useCallback((id, i) => {
+    const st = tourById(id)?.stops[i];
+    if (!st) return;
+    setTour({ id, i });
+    const b = bookBySlug(st.book);
+    if (data && book?.slug === st.book && chNum === st.c) setSelection(stopSelection(data, st));
+    else pendingStop.current = st;
+    go({ tool: 'text', book: b, chapter: st.c, from: st.v, to: st.to ?? st.v });
+  }, [data, book, chNum, go, stopSelection]);
+
   // A new chapter starts as a plain reading page. Switching language keeps the evidence open:
   // the selected English phrase becomes its main Greek word, and a Greek word its English phrase.
   const seenData = useRef(data);
@@ -98,6 +120,12 @@ export default function App() {
         }
         return sel;
       });
+      return;
+    }
+    const st = pendingStop.current;
+    if (st && data && book?.slug === st.book && data.chapter === st.c) {
+      pendingStop.current = null;
+      setSelection(stopSelection(data, st));
       return;
     }
     setSelection(null);
@@ -194,7 +222,7 @@ export default function App() {
       <FloatHow section={isText ? undefined : 'parallels'} />
       {route.about && catalog.data && <ExplainerDialog catalog={catalog.data} book={book} anchor={route.anchor} onClose={closeAbout} />}
       {isText && route.books ? (
-        <Books order={prefs.border} setOrder={(border) => setPrefs({ border })}
+        <Books order={prefs.border} setOrder={(border) => setPrefs({ border })} onTour={goStop}
           back={book ? { href: refToUrl({ tool: 'text', book, chapter: chNum }), label: chapterLabel(book, chNum) } : null} />
       ) : !isText && route.profile ? (
         <WriterProfile writer={route.profile} index={parIndex.data}
@@ -251,6 +279,7 @@ export default function App() {
               onClose={close}
               quotes={quotes}
               ot={quotations?.ot}
+              top={tour && <TourCard key={`${tour.id}-${tour.i}`} tour={tour} onGo={(i) => goStop(tour.id, i)} onEnd={() => setTour(null)} />}
               pron={prefs.pron}
               setPron={(pron) => setPrefs({ pron })}
             />
@@ -267,6 +296,9 @@ export default function App() {
           onListen={() => { setListening(true); setSeek({ v: verseMenu.v, n: Date.now() }); setVerseMenu(null); }}
           onDone={() => setVerseMenu(null)}
         />
+      )}
+      {tour && isText && !route.books && !panelOpen && (
+        <TourCard tour={tour} compact onGo={(i) => goStop(tour.id, i)} onEnd={() => setTour(null)} />
       )}
       <Toaster />
       {listening && hasAudio && <Narrator book={book} chapter={chNum} go={go} seek={seek} onPlaying={setPlaying} onClose={() => { setListening(false); setPlaying(false); }} />}

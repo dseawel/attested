@@ -917,3 +917,41 @@ a { color: var(--sel); }
 }
 .word-list.three li { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) auto; }
 .profile-sub a { color: var(--tool); }
+
+/* ---------- guided tours ---------- */
+.tour-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.tour-head h3 { margin: 0; }
+.tour-start { min-height: 38px; font-size: 14px; }
+.tour-stops { list-style: none; margin: 10px 0 0; padding: 0; counter-reset: stop; columns: 2 260px; column-gap: 24px; }
+.tour-stops li { counter-increment: stop; break-inside: avoid; }
+.tour-stops button { display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 8px 0; cursor: pointer; color: var(--ink); font: inherit; }
+.tour-stops button::before { content: counter(stop); flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--soft); color: var(--mute); font: 600 11.5px/20px var(--sans); text-align: center; }
+.tour-stops button:hover .ts-title { color: var(--tool); }
+.ts-title { font-size: 15px; }
+.ts-ref { margin-left: auto; font-size: 12.5px; color: var(--mute); white-space: nowrap; }
+.tour-card { border: 1px solid color-mix(in srgb, var(--tool) 35%, var(--line)); background: color-mix(in srgb, var(--tool) 5%, var(--bg)); border-radius: 12px; padding: 12px 14px 14px; margin: 0 0 16px; }
+.tc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tc-k { font: 600 11.5px/1.3 var(--sans); color: var(--tool); letter-spacing: 0.01em; }
+.tc-x { border: 0; background: none; font-size: 20px; line-height: 1; color: var(--mute); cursor: pointer; padding: 2px 4px; border-radius: 6px; }
+.tc-x:hover { color: var(--ink); background: var(--soft); }
+.tour-card h3 { font: 600 18px/1.3 var(--serif); margin: 6px 0 6px; }
+.tour-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 12px; }
+.tc-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tc-back { border: 0; background: none; color: var(--mute); font: 500 14px/1 var(--sans); cursor: pointer; padding: 8px 0; }
+.tc-back:hover { color: var(--ink); }
+.tc-next { min-height: 38px; font-size: 13.5px; margin-left: auto; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tour-pill { position: fixed; left: 16px; bottom: 16px; z-index: 45; display: flex; align-items: center; background: var(--bg); border: 1px solid color-mix(in srgb, var(--tool) 40%, var(--line)); border-radius: 999px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.12); }
+.tour-pill button { border: 0; background: none; cursor: pointer; font: 500 13.5px/1 var(--sans); color: var(--ink); padding: 11px 6px 11px 16px; }
+.tour-pill .tp-k { color: var(--tool); font-weight: 600; margin-right: 4px; }
+.tour-pill .tp-x { padding: 8px 14px 8px 8px; font-size: 18px; color: var(--mute); }
+
+/* Folded bar: menus that look like the line's text. */
+.bar-fold .bf-sel { display: inline-flex; align-items: center; gap: 4px; padding: 0 0 0 8px; margin: 0 2px; border-radius: 6px; min-width: 0; cursor: pointer; }
+.bar-fold .bf-sel:first-child { margin-left: -8px; }
+.bar-fold .bf-sel:hover { background: var(--soft); }
+.bar-fold .bf-sel .bf-k { margin-right: 0; }
+.bar-fold .bf-sel select { appearance: none; -webkit-appearance: none; border: 0; background: none; font: inherit; color: inherit; padding: 5px 8px 5px 0; cursor: pointer; field-sizing: content; min-width: 0; max-width: 22ch; text-overflow: ellipsis; }
+.bar-fold .bf-sel select:focus-visible { outline: 2px solid var(--sel); outline-offset: 1px; border-radius: 4px; }
+.text-fold + .order-wrap { margin-left: auto; }
+.text-fold + .order-wrap .order-pill { height: auto; font-size: 13.5px; }
+.text-fold + .order-wrap ~ .bar-bsb { margin-left: 22px; }

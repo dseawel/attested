@@ -21,12 +21,22 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
     return (
       <>
         <div className="bar-fold text-fold">
-          <button type="button" onClick={() => onUnfold(`${idPrefix}book`)} aria-label={`Book: ${book.name}. Change it`}><span className="bf-k">Book</span> {book.name}</button>
-          <button type="button" onClick={() => onUnfold(`${idPrefix}chapter`)} aria-label={`Chapter ${route.chapter ?? 1}. Change it`}><span className="bf-k">Chapter</span> {route.chapter ?? 1}</button>
+          {/* Real menus dressed as text: a click opens them directly, in every browser. */}
+          <label className="bf-sel"><span className="bf-k">Book</span>
+            <select value={book.slug} onChange={onBook}>
+              {booksIn(order).map((b) => <option key={b.slug} value={b.slug} disabled={!AVAILABLE.has(b.slug)}>{b.name}</option>)}
+            </select>
+          </label>
+          <label className="bf-sel"><span className="bf-k">Chapter</span>
+            <select value={route.chapter ?? 1} onChange={(e) => go({ tool: 'text', book, chapter: Number(e.target.value) })}>
+              {Array.from({ length: book.chapters }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+            </select>
+          </label>
           <button type="button" className="bf-more" onClick={() => onUnfold()} aria-expanded="false" aria-label="Show the book, chapter and search controls">
             <svg className="bf-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>
+        <OrderLink route={route} book={book} order={order} />
         {how && <HowLink on={route.about} />}
         {how && <BsbLink className="bar-bsb" />}
       </>
@@ -48,19 +58,7 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
           {Array.from({ length: book.chapters }, (_, i) => <option key={i} value={i + 1}>{narrow ? 'Ch.' : 'Chapter'} {i + 1}</option>)}
         </select>
         {search && <ReferenceSearch go={go} compact />}
-        {/* "Canonical order ⌄". A toggle that looks like a menu: it opens the timeline, where the order
-            is chosen (same words on its switch), and on the timeline it takes you back to your chapter. */}
-        <span className="order-wrap">
-          <a className={`order-pill${route.books ? ' on' : ''}`}
-            href={route.books ? refToUrl({ tool: 'text', book, chapter: route.chapter ?? 1 }) : booksUrl()}
-            aria-pressed={!!route.books} role="button"
-            title={route.books ? `Back to ${book.name} ${route.chapter ?? 1}` : 'Change the book order on the timeline'}
-            aria-label={route.books ? `Close the timeline and return to ${book.name} ${route.chapter ?? 1}` : `${order === 'written' ? 'Written' : 'Canonical'} order. Open the timeline to change it`}>
-            <span className="op-long">{order === 'written' ? 'Written order' : 'Canonical order'}</span>
-            <span className="op-short">{order === 'written' ? 'Written' : 'Canonical'}</span>
-            <svg className="op-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </a>
-        </span>
+        <OrderLink route={route} book={book} order={order} />
       </nav>
       {onFold && (
         <button type="button" className="bar-unfold" onClick={onFold} aria-expanded="true" aria-label="Hide the controls">
@@ -70,5 +68,23 @@ export default function TextBar({ route, go, order = 'canon', idPrefix = '', how
       {how && <HowLink on={route.about} />}
       {how && <BsbLink className="bar-bsb" />}
     </>
+  );
+}
+
+// "Canonical order ⌄". A toggle that looks like a menu: it opens the timeline, where the order is
+// chosen (same words on its switch), and on the timeline it takes you back to your chapter.
+function OrderLink({ route, book, order }) {
+  return (
+    <span className="order-wrap">
+      <a className={`order-pill${route.books ? ' on' : ''}`}
+        href={route.books ? refToUrl({ tool: 'text', book, chapter: route.chapter ?? 1 }) : booksUrl()}
+        aria-pressed={!!route.books} role="button"
+        title={route.books ? `Back to ${book.name} ${route.chapter ?? 1}` : 'Change the book order on the timeline'}
+        aria-label={route.books ? `Close the timeline and return to ${book.name} ${route.chapter ?? 1}` : `${order === 'written' ? 'Written' : 'Canonical'} order. Open the timeline to change it`}>
+        <span className="op-long">{order === 'written' ? 'Written order' : 'Canonical order'}</span>
+        <span className="op-short">{order === 'written' ? 'Written' : 'Canonical'}</span>
+        <svg className="op-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </a>
+    </span>
   );
 }

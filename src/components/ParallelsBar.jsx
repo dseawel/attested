@@ -19,20 +19,35 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
     go({ tool: 'parallels', passage: cur?.refs[w] ? passageId : null, writer: w });
   };
 
-  const order = orderById(prefs.porder);
+  // A new order puts you at the desk of whoever wrote last in it.
+  const toOrder = (id) => {
+    const o = orderById(id);
+    setPrefs({ porder: o.id });
+    toWriter(o.order[o.order.length - 1]);
+  };
   const cur = (index?.passages ?? []).find((p) => p.n === passageId);
   if (folded) {
     return (
       <>
         <div className="bar-fold">
-          <button type="button" onClick={() => onUnfold('par-order')} aria-label="Change the order of authorship"><span className="bf-k">Order</span> {order.order.map((g) => GOSPELS[g].name).join(' → ')}</button>
-          <button type="button" onClick={() => onUnfold('par-writer')} aria-label="Change who is authoring"><span className="bf-k">Authoring</span> {GOSPELS[writer].name}</button>
+          {/* Real menus dressed as text: a click opens them directly, in every browser. */}
+          <label className="bf-sel"><span className="bf-k">Order</span>
+            <select value={prefs.porder} onChange={(e) => toOrder(e.target.value)}>
+              {ORDERS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+            </select>
+          </label>
+          <label className="bf-sel"><span className="bf-k">Authoring</span>
+            <select value={writer} onChange={(e) => toWriter(e.target.value)}>
+              {Object.values(GOSPELS).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+            </select>
+          </label>
           {cur && <button type="button" onClick={() => onUnfold('passage-picker')} aria-label="Choose another passage"><span className="bf-k">Passage</span> {cur.refs[writer]} · {cur.title}</button>}
           <button type="button" className="bf-more" onClick={() => onUnfold()} aria-expanded="false" aria-label="Show the order, writer and passage controls">
             <svg className="bf-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </div>
         <HowLink section="parallels" on={route.about} />
+        {WRITERS[writer] && <a className={`profile-link${route.profile ? ' on' : ''}`} href={profileUrl(writer)}>{GOSPELS[writer].name}’s choices</a>}
         <BsbLink className="bar-bsb" />
       </>
     );
@@ -43,12 +58,7 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
       <nav className="nav labelled" aria-label="Choose a parallel passage">
         <label className="fld">
           <span>Order of authorship</span>
-          <select id="par-order" value={prefs.porder} onChange={(e) => {
-            // A new order puts you at the desk of whoever wrote last in it.
-            const o = orderById(e.target.value);
-            setPrefs({ porder: o.id });
-            toWriter(o.order[o.order.length - 1]);
-          }}>
+          <select id="par-order" value={prefs.porder} onChange={(e) => toOrder(e.target.value)}>
             {ORDERS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
           </select>
         </label>

@@ -2,6 +2,7 @@ import { BOOKS } from '../data/books.js';
 import { booksIn, kindOf, KINDS } from '../data/order.js';
 import { bookDate, DATES_SOURCE } from '../data/scholarship.js';
 import { THREADS } from '../data/threads.js';
+import { TOURS } from '../data/tours.js';
 import { CHOICES, exampleOf } from '../data/choices.js';
 import { refLabel, refToUrl } from '../lib/reference.js';
 import { useScrolledPast } from '../hooks/useScrolledPast.js';
@@ -9,7 +10,7 @@ import { useScrolledPast } from '../hooks/useScrolledPast.js';
 // Every book of the New Testament, in canon order or in the order they were probably written,
 // with threads that follow one question through the books in written order.
 // `back`: { href, label } of the chapter you came from; the × returns there without changing anything.
-export default function Books({ order, setOrder, back }) {
+export default function Books({ order, setOrder, back, onTour }) {
   const written = order === 'written';
   // The heading stays pinned under the top bar; once the page scrolls it gets a dividing line.
   const stuck = useScrolledPast(40);
@@ -42,6 +43,34 @@ export default function Books({ order, setOrder, back }) {
         <p className="books-sub">Follow one question through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
         {THREADS.map((t) => <Thread key={t.id} thread={t} />)}
       </section>
+      {onTour && (
+        <section className="threads" aria-labelledby="tours-h">
+          <h2 id="tours-h">Guided tours of famous variants</h2>
+          <p className="books-sub">Walk through the places where the manuscripts famously disagree. Each stop opens the verse with the evidence showing.</p>
+          {TOURS.map((t) => (
+            <article key={t.id} className="thread tour">
+              <div className="tour-head">
+                <h3>{t.title}</h3>
+                <button type="button" className="btn tour-start" onClick={() => onTour(t.id, 0)}>Start the tour →</button>
+              </div>
+              <p>{t.blurb}</p>
+              <ol className="tour-stops">
+                {t.stops.map((st, i) => {
+                  const book = BOOKS.find((b) => b.slug === st.book);
+                  return (
+                    <li key={st.title}>
+                      <button type="button" onClick={() => onTour(t.id, i)}>
+                        <span className="ts-title">{st.title}</span>
+                        <span className="ts-ref">{refLabel({ book, chapter: st.c, from: st.v, to: st.to ?? st.v })}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </article>
+          ))}
+        </section>
+      )}
       <section className="threads" aria-labelledby="choices-h">
         <h2 id="choices-h">Translation choices</h2>
         <p className="books-sub">Words where turning the Greek into English takes a judgment call that shapes belief or practice. In the text they’re marked <span className="tc-inline">◆</span>; select one to see the choice.</p>

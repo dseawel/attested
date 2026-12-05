@@ -8,7 +8,7 @@ import { useJson } from '../hooks/useData.js';
 import { englishFor } from '../lib/evidence.js';
 
 // The side panel (a bottom sheet on phones). Its header stays pinned while the evidence scrolls.
-export default function EvidencePanel({ book, chapter, catalog, selection, open, onClose, quotes, ot, pron = 'erasmian', setPron }) {
+export default function EvidencePanel({ book, chapter, catalog, selection, open, onClose, quotes, ot, top = null, pron = 'erasmian', setPron }) {
   const sheet = useSwipeDown(onClose);
 
   // Each time the panel opens, or shows a different word, it starts from the top.
@@ -28,7 +28,11 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
 
   let title = null, body = null;
   const quote = selection?.quote ? quotes?.find((q) => q.id === selection.quote) : null;
-  if (quote) {
+  // A selection from the previous chapter can arrive with the new one for a moment: skip it.
+  const stale = selection && (selection.omitted ? !chapter.verses.some((x) => x.v === selection.omitted) : selection.vi != null && !chapter.verses[selection.vi]);
+  if (stale) {
+    // nothing to show yet
+  } else if (quote) {
     title = { ref: `${verseLabel(book, chapter.chapter, quote.v)} · ${quote.kind === 'quote' ? 'Quotation' : 'Echo'}`, text: quote.refs.join(' + ') };
     body = <QuoteCard quote={quote} chapter={chapter} ot={ot ?? {}} />;
   } else if (selection?.omitted) {
@@ -84,6 +88,7 @@ export default function EvidencePanel({ book, chapter, catalog, selection, open,
         <button type="button" className="close" aria-label="Close evidence panel" onClick={onClose}>×</button>
       </div>
       <div className="panel-body" aria-live="polite" ref={bodyRef}>
+        {top}
         {body ?? <p className="hint">Select any word to see its Greek and what the earliest manuscripts say.</p>}
       </div>
     </aside>
