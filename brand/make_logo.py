@@ -1,7 +1,9 @@
 """Build the Attested logo as outlined SVG paths (no font needed to display it).
 
 Design: EB Garamond Medium (500).
-  Mark      Greek capital Alpha under a spaced overline (the scribes' line over sacred names).
+  Mark      Greek capital Alpha under a spaced overline (the scribes' line over sacred names). The Alpha
+            is EB Garamond's, with its straight crossbar swapped for the bent crossbar of the early
+            majuscule hands (Codex Sinaiticus, Vaticanus): see brand/uncial.py. Needs shapely.
   Wordmark  ATTESTED, tracked +0.36em.
 Usage: python3 brand/make_logo.py /path/to/EBGaramond[wght].ttf
 Writes brand/*.svg (the app header imports brand/attested-lockup.svg) and public/favicon.svg. Icons (PNG) are rendered separately by brand/render_icons.py.
@@ -59,7 +61,8 @@ mark_cap = ay1 * ms
 bar_w, bar_h, bar_gap = mark_cap * 0.92, mark_cap * 0.10, mark_cap * 0.23
 base = bar_h + bar_gap + mark_cap          # alpha baseline
 mark_h = base + max(0, -ay0) * ms          # include serif overshoot below baseline
-alpha_path = glyph_path(alpha, -ax0 * ms, MARK_SIZE, base)
+from uncial import uncial_alpha, to_svg_path
+alpha_path = to_svg_path(uncial_alpha(gs, alpha), ms, -ax0 * ms, base)
 bar_x = (mark_w - bar_w) / 2
 bar = f'<rect x="{bar_x:.2f}" y="0" width="{bar_w:.2f}" height="{bar_h:.2f}" rx="{bar_h/2:.2f}"/>'
 

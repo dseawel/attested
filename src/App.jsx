@@ -367,7 +367,7 @@ function NeedsWide({ go }) {
         Open it on a computer or tablet, or turn a large phone sideways.
       </p>
       <p className="needs-wide-actions">
-        <button type="button" className="btn" onClick={() => go({ tool: 'text', ...lastPlace('text'), from: null, to: null })}>Read the Text instead</button>
+        <button type="button" className="btn" onClick={() => go({ tool: 'text', ...lastPlace('text'), from: null, to: null })}>Read the New Testament instead</button>
         <a href={aboutUrl('parallels')}>How Gospel Parallels works</a>
       </p>
     </main>

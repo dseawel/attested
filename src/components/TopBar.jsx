@@ -5,7 +5,7 @@ import { lastPlace } from '../hooks/useHashRoute.js';
 import { refToUrl } from '../lib/reference.js';
 
 const TOOLS = [
-  { id: 'text', label: 'Text' },
+  { id: 'text', label: 'New Testament', short: 'NT' },
   { id: 'parallels', label: 'Gospel Parallels', short: 'Parallels' },
 ];
 
@@ -42,7 +42,7 @@ export default function TopBar({ route, compact = false, children }) {
           </a>
           <nav className="tabs" aria-label="Tools">
             {TOOLS.map((t) => (
-              <a key={t.id} href={href(t.id)} data-tool={t.id} aria-current={tool === t.id ? 'page' : undefined}>
+              <a key={t.id} href={href(t.id)} data-tool={t.id} aria-label={t.label} aria-current={tool === t.id ? 'page' : undefined}>
                 {t.short ? <><span className="tab-long">{t.label}</span><span className="tab-short">{t.short}</span></> : t.label}
               </a>
             ))}
