@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useJson } from '../hooks/useData.js';
 import { chapterLabel, verseLabel } from '../data/books.js';
 
@@ -23,12 +23,19 @@ export default function Narrator({ book, chapter, go, seek, onClose, onPlaying }
   const userScrolled = useRef(0);
   const src = `./audio/${book.slug}-${pad(chapter)}.mp3`;
 
-  // New chapter: load it, and keep playing if we were.
-  useEffect(() => {
+  // Whether audio is actually coming out: a new src stops the old one without a pause event,
+  // so this is kept by hand and checked when the chapter changes.
+  const live = useRef(false);
+  const show = (on) => { live.current = on; setPlaying(on); onPlaying?.(on); };
+
+  // New chapter (by the arrows, the menus, a tour or the end of the last one): start it from the
+  // top, playing if the old one was. A layout effect, so it runs before the old audio's events.
+  useLayoutEffect(() => {
     const a = audio.current;
     a.playbackRate = rate;
     setTime(0);
-    if (autoplay.current) a.play().catch(() => setPlaying(false));
+    if (autoplay.current || live.current) a.play().catch(() => show(false));
+    else show(false);
     autoplay.current = false;
   }, [src]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -134,8 +141,8 @@ export default function Narrator({ book, chapter, go, seek, onClose, onPlaying }
         ref={audio}
         src={src}
         preload="metadata"
-        onPlay={() => { setPlaying(true); onPlaying?.(true); }}
-        onPause={() => { setPlaying(false); onPlaying?.(false); }}
+        onPlay={() => show(true)}
+        onPause={() => { if (!audio.current.ended || chapter >= book.chapters) show(false); }}
         onEnded={ended}
       />
       <div className="nar-controls">
