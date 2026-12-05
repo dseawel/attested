@@ -53,7 +53,7 @@ const ABBR = {
 const LAYERS = [['events', 'Events'], ['books', 'Books'], ['codices', 'Codices'], ['papyri', 'Papyri']];
 
 export default function BigTimeline() {
-  const [on, setOn] = useState({ events: true, books: true, papyri: false, codices: true });
+  const [on, setOn] = useState({ events: true, books: true, papyri: true, codices: true });
   const [pick, setPick] = useState(null);
   const [tip, setTip] = useState(null);
   const chart = useRef(null);
@@ -66,6 +66,7 @@ export default function BigTimeline() {
   const msPick = (m) => setPick({ title: m.name, date: m.date, note: `${m.kind}. ${contents(m)}.`, link: m.link, linkText: 'More about it ↗', external: true });
   const msCard = (m) => ({ title: m.sig, sub: m.name !== m.sig ? m.name : '', lines: [m.date, m.kind, contents(m)] });
   const cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t);
+  const eventCard = (e) => ({ title: e.t, lines: [e.d, e.note] });
   const bookCard = ({ b, d }) => ({ title: b.name, lines: [d.label, cap(d.author), d.note].filter(Boolean) });
   const bookPick = ({ b, d }) => setPick({ title: b.name, date: d.label, note: `${cap(d.author)}.`, link: refToUrl({ tool: 'text', book: b, chapter: 1 }), linkText: `Read ${b.name} →` });
   const catalog = useCatalog();
@@ -102,7 +103,9 @@ export default function BigTimeline() {
             <div className="bt-track" style={{ height: `${lanes(events) * 22}px` }}>
               {events.map((e) => (
                 <button key={e.t} type="button" className="bt-ev" style={{ left: pct(e.y), top: `${e.lane * 22}px` }}
-                  onClick={() => setPick({ title: e.t, date: e.d, note: e.note })}>{e.t}</button>
+                  onClick={() => setPick({ title: e.t, date: e.d, note: e.note })}
+                  onMouseEnter={(ev) => hover(eventCard(e), ev.currentTarget, ev.clientX)} onMouseLeave={() => hover(null)}
+                  onFocus={(ev) => hover(eventCard(e), ev.currentTarget)} onBlur={() => hover(null)}>{e.t}</button>
               ))}
             </div>
           </section>
