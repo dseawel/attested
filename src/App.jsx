@@ -225,7 +225,7 @@ export default function App() {
           : <ParallelsBar route={route} go={go} prefs={prefs} setPrefs={setPrefs} index={parIndex.data} writer={writer} passageId={passageId}
             folded={barFolded} onUnfold={unfold} onFold={barScrolled ? () => setBarOpen(false) : null} />}
       </TopBar>
-      {isText && <FirstVisitHint />}
+      {isText && !route.books && <FirstVisitHint />}
       <FloatHow section={isPar ? 'parallels' : undefined} />
       {route.about && catalog.data && <ExplainerDialog catalog={catalog.data} book={book} anchor={route.anchor} onClose={closeAbout} />}
       {isText && route.books ? (
@@ -261,6 +261,7 @@ export default function App() {
             <Pager
               prev={chapterStep(-1)}
               next={chapterStep(1)}
+              keys={!selection}
             >
               {data && catalog.data && (
                 <Reader

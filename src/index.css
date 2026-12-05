@@ -1076,3 +1076,9 @@ td .cn-m.s-Y { background: color-mix(in srgb, var(--tool) 9%, transparent); }
   .cn-table .cn-book { width: 8.8em; min-width: 0; }
   .cn-head { font-size: 11.5px; padding: 10px 2px 8px; }
 }
+
+/* The timeline opened from the order control: the control's panel. */
+.books-sheet { --sheet: color-mix(in srgb, var(--tool) 5%, var(--bg)); background: var(--sheet); min-height: calc(100vh - var(--top, 0px)); }
+.books-sheet .books-head { background: var(--sheet); box-shadow: 0 0 0 100vmax var(--sheet); }
+.books-sheet .seg { background: var(--bg); }
+.books-sheet .era-label, .books-sheet .eras { background: transparent; }

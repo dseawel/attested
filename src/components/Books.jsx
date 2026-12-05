@@ -33,7 +33,10 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
     const t = setTimeout(() => document.getElementById(`study-${section}`)?.scrollIntoView({ block: 'start', behavior: 'instant' }), 60);
     return () => clearTimeout(t);
   }, [section, item, only]);
+  // Opened from the order control, the timeline sits on a tinted sheet under a blue rule, so it
+  // reads as the control's open panel. (Not in Study, where it's simply part of the page.)
   return (
+    <div className={only ? 'books-sheet' : undefined}>
     <main className={`books${only ? '' : ' study'}`}>
       <section id="study-timeline" className="study-sec" aria-labelledby="timeline-h">
       <header className={`books-head${only && stuck ? ' stuck' : ''}`}>
@@ -123,6 +126,7 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       </section>
       </>}
     </main>
+    </div>
   );
 }
 
