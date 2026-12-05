@@ -1545,3 +1545,39 @@ main.books.profile, main.gp-sources { --bg: var(--rose); --soft: light-dark(#fff
 .ap-sides .aw-card-h { font: 600 19px/1.2 var(--serif); margin: 0 0 4px; color: var(--ink); }
 .aw-more { margin: 14px 0 0; padding: 10px 14px; background: var(--soft); border-radius: 10px; line-height: 1.5; font-size: 15px; }
 .aw-more a { color: var(--tool); }
+
+/* ---------- Origins › Maps › Paul's travels ---------- */
+.maps-frame.paul, .maps-bar.paul { --pin: var(--ink); }
+.paul-bar { margin-top: -2px; }
+.paul-bar .maps-key { flex-wrap: wrap; gap: 4px 12px; }
+.pk { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pk i { width: 16px; height: 0; border-top: 3px solid var(--c); border-radius: 2px; }
+.pk.planned i { border-top-style: dashed; border-top-width: 2.5px; }
+.pk-x { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pk-x b, .pp-clash h4 b { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--clash); color: #fff; font: 700 11px/1 var(--sans); }
+.maps-frame, .maps-bar { --j-early: #8a8f98; --j-j1: #1d9e75; --j-j2: #378add; --j-j3: #d85a30; --j-rome: #7f77dd; --j-paul: #a8660e; --clash: #c2410c; }
+.pk-early, .pr-early { --c: var(--j-early); } .pk-j1, .pr-j1 { --c: var(--j-j1); } .pk-j2, .pr-j2 { --c: var(--j-j2); }
+.pk-j3, .pr-j3 { --c: var(--j-j3); } .pk-rome, .pr-rome { --c: var(--j-rome); } .pk-paul, .pr-paul { --c: var(--j-paul); }
+.mp-route { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.85; }
+.mp-route.planned { stroke-dasharray: 5 5; stroke-width: 2; }
+.maps-frame.paul .mp-pin i { width: 10px; height: 10px; border-width: 2px; }
+.maps-frame.paul .mp-pin.minor i { width: 7px; height: 7px; border-width: 1.5px; }
+.maps-frame.paul .mp-pin.clash i { width: 17px; height: 17px; border: 0; background: var(--clash); color: #fff; font: 700 12px/17px var(--sans); font-style: normal; text-align: center; }
+.mp-pop .pp-note { color: var(--mute); margin: 0 0 8px; font-size: 13.5px; }
+.pp-clash { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--clash) 8%, var(--bg)); }
+.pp-clash h4 { display: flex; align-items: center; gap: 6px; font: 600 13.5px var(--sans); margin: 0 0 6px; }
+.pp-clash dl { margin: 0; display: grid; gap: 6px; }
+.pp-clash dl > div { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 6px; }
+.pp-clash dt { font: 600 12px/1.6 var(--sans); color: var(--mute); text-transform: uppercase; letter-spacing: 0.05em; }
+.pp-clash dd { margin: 0; }
+.pp-sides { display: grid; gap: 6px; }
+.pp-side h4 { font: 600 12px var(--sans); color: var(--mute); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 2px; }
+.pp-side p { margin: 0; }
+.pp-side.on h4 { color: var(--ink); }
+.mp-pop h3 { margin-right: 22px; }
+button.pk { border: 0; background: none; padding: 2px 0; font: inherit; color: inherit; cursor: pointer; }
+button.pk:hover { color: var(--ink); }
+button.pk[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
+.pk.off { opacity: 0.4; }
+.mp-route.off { opacity: 0.08; }
+.maps-frame.paul .mp-pin.minor { z-index: 0; }
