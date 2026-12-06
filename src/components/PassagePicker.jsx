@@ -78,11 +78,6 @@ export default function PassagePicker({ passages, writer, value, onPick, inputId
             >
               <span className="picker-ref">{p.refs[writer]}</span>
               <span className="picker-title">{p.title}</span>
-              {/* Under the reference: which of your sources have this passage, a dot in each one's color; a ring means it's your own. */}
-              <span className="picker-dots" aria-hidden="true">
-                {sources.filter((g) => p.refs[g]).map((g) => <i key={g} style={{ background: GOSPELS[g].color }} />)}
-                {sources.length > 0 && !sources.some((g) => p.refs[g]) && <i className="own" />}
-              </span>
               <span className="picker-also">
                 {Object.keys(GOSPELS).filter((g) => g !== writer && p.refs[g]).map((g, k) => (
                   <span key={g}>{k > 0 && ' · '}<i className={`pk-dot${sources.includes(g) ? ' src' : ''}`} style={{ '--c': GOSPELS[g].color }} aria-hidden="true" />{SHORT[g]} {p.refs[g]}</span>

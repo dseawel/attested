@@ -92,7 +92,7 @@ a { color: var(--sel); }
 .picker-ref { font-variant-numeric: tabular-nums; color: var(--mute); font-size: 14px; padding-top: 1px; }
 .picker-title { font-size: 15.5px; }
 .picker-also { grid-column: 2; font-size: 12.5px; color: var(--mute); }
-.picker-also:empty { visibility: hidden; }
+.picker-also:empty { display: none; }
 .picker-none { padding: 10px; color: var(--mute); font-size: 14px; }
 .howlink { font-size: 15px; font-weight: 500; text-decoration: none; padding: 8px 0; margin-left: auto; display: inline-flex; align-items: center; gap: 7px; }
 .howlink .q { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid currentColor; font: 700 13px/1 var(--sans); }
@@ -1731,10 +1731,26 @@ main:focus { outline: none; }
 .par-head.compact .copy-strip { display: none; }
 
 /* The passage list: which of your sources have each passage */
-.picker-dots { grid-column: 1; display: flex; gap: 3px; align-items: center; align-self: center; }
-.picker-dots i { width: 9px; height: 9px; border-radius: 50%; }
-.picker-dots i.own { background: none; border: 1.5px solid var(--mute); box-sizing: border-box; }
 .pk-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; border: 1.5px solid var(--c); box-sizing: border-box; }
 .pk-dot.src { background: var(--c); }
 .picker-key { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 6px 10px 8px; font-size: 12px; color: var(--mute); border-bottom: 1px solid var(--line); margin-bottom: 4px; }
 .picker-key span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* Order and Authoring: the closed menus show each Gospel with its color dot */
+.dsel { position: relative; display: inline-flex; min-width: 0; }
+.fld .dsel { display: flex; }
+.dsel select { color: transparent !important; }
+.nav .dsel select { padding-left: calc(12px + var(--dots)); }
+.bar-fold .bf-sel .dsel select { padding-left: var(--dots); max-width: none; }
+.dsel select option { color: var(--ink); text-indent: 0; }
+.dsel-face { position: absolute; inset: 0; right: 30px; display: flex; align-items: center; gap: 0; pointer-events: none; white-space: nowrap; overflow: hidden; color: var(--ink); font-size: 16px; }
+.bar-fold .dsel-face { font: inherit; right: 4px; }
+.dsel-g { display: inline-flex; align-items: center; gap: 4px; }
+.dsel-g i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dsel-sep { color: var(--mute); padding: 0 5px; }
+.dsel select:focus-visible + .dsel-face { color: var(--ink); }
+/* the wrapper is a span inside a labelled field: keep the field-label styles off it */
+.fld > .dsel { display: flex !important; font: 400 16px var(--sans); letter-spacing: normal; color: var(--ink); }
+.dsel-face { font: inherit; }
+.nav .dsel select { width: 100%; }
+.dsel-face > * { flex: none; }

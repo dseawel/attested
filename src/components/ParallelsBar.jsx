@@ -1,5 +1,6 @@
 import { GOSPELS, ORDERS, orderById } from '../data/gospels.js';
 import PassagePicker from './PassagePicker.jsx';
+import DotSelect from './DotSelect.jsx';
 import { passagesFor } from '../lib/parallels.js';
 import SourcesMenu from './SourcesMenu.jsx';
 import { gpFirstUrl } from '../lib/reference.js';
@@ -9,6 +10,11 @@ import BsbLink from './BsbLink.jsx';
 // The Parallels tool's controls: the order the Gospels were written in, which one you're authoring,
 // which passage, and the tool's explainer.
 // After you scroll, the dropdowns fold into one line of small text with a chevron to open them again.
+const ORDER_OPTS = ORDERS.map((o) => ({ value: o.id, label: o.label }));
+const WRITER_OPTS = Object.values(GOSPELS).map((g) => ({ value: g.id, label: g.name }));
+const orderFace = (id) => orderById(id).order.flatMap((g, i) => (i ? ['→', [g, GOSPELS[g].name]] : [[g, GOSPELS[g].name]]));
+const writerFace = (g) => [[g, GOSPELS[g].name]];
+
 export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer, passageId, folded, onUnfold }) {
   const passages = passagesFor(index, writer);
   const toPassage = (p, w = writer) => go({ tool: 'parallels', passage: p.n, writer: w });
@@ -32,14 +38,10 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
         <div className="bar-fold">
           {/* Real menus dressed as text: a click opens them directly, in every browser. */}
           <label className="bf-sel"><span className="bf-k">Order</span>
-            <select value={prefs.porder} onChange={(e) => toOrder(e.target.value)}>
-              {ORDERS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-            </select>
+            <DotSelect value={prefs.porder} onChange={(e) => toOrder(e.target.value)} options={ORDER_OPTS} face={orderFace} />
           </label>
           <label className="bf-sel"><span className="bf-k">Authoring</span>
-            <select value={writer} onChange={(e) => toWriter(e.target.value)}>
-              {Object.values(GOSPELS).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-            </select>
+            <DotSelect value={writer} onChange={(e) => toWriter(e.target.value)} options={WRITER_OPTS} face={writerFace} />
           </label>
           {cur && <button type="button" onClick={() => onUnfold('passage-picker')} aria-label="Choose another passage"><span className="bf-k">Passage</span> {cur.refs[writer]} · {cur.title}</button>}
         </div>
@@ -55,15 +57,11 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
       <nav className="nav labelled" aria-label="Choose a parallel passage">
         <label className="fld">
           <span>Order of authorship · <a className="fld-link" href={gpFirstUrl()}>Which came first?</a></span>
-          <select id="par-order" value={prefs.porder} onChange={(e) => toOrder(e.target.value)}>
-            {ORDERS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-          </select>
+          <DotSelect id="par-order" value={prefs.porder} onChange={(e) => toOrder(e.target.value)} options={ORDER_OPTS} face={orderFace} />
         </label>
         <label className="fld">
           <span>Authoring</span>
-          <select id="par-writer" value={writer} onChange={(e) => toWriter(e.target.value)}>
-            {Object.values(GOSPELS).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-          </select>
+          <DotSelect id="par-writer" value={writer} onChange={(e) => toWriter(e.target.value)} options={WRITER_OPTS} face={writerFace} />
         </label>
         <div className="fld grow">
           <label htmlFor="passage-picker">Passage</label>
