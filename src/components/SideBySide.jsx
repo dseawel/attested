@@ -14,7 +14,7 @@ const rangeLabel = ([c, f, t]) => `${c}:${f}${t > f ? `–${t}` : ''}`;
 const colLabel = (col) => `${NAME[col.book]} ${col.ranges.map(rangeLabel).join(', ')}`;
 
 // Conflicting accounts, side by side, with no commentary: the list, or one account in columns.
-export default function SideBySide({ item, lang }) {
+export default function SideBySide({ item, lang, setLang }) {
   const account = item ? accountById(item) : null;
   return (
     <>
@@ -31,7 +31,7 @@ export default function SideBySide({ item, lang }) {
               })}
             />} />
           <p className="sbs-back"><a href={studyUrl('side-by-side')}>← All accounts</a></p>
-          <Account account={account} lang={lang} />
+          <Account account={account} lang={lang} setLang={setLang} />
         </>
       ) : (
         <>
@@ -53,7 +53,7 @@ export default function SideBySide({ item, lang }) {
   );
 }
 
-function Account({ account, lang }) {
+function Account({ account, lang, setLang }) {
   const files = [...new Set(account.cols.flatMap((c) => c.ranges.map(([ch]) => file(c.book, ch))))];
   const loaded = useJsonMany(files);
   const greek = lang === 'gr';
@@ -75,6 +75,12 @@ function Account({ account, lang }) {
       {byFile && (
         <>
           <div className="sbs-tools">
+            {setLang && (
+              <div className="seg sbs-lang" role="group" aria-label="Reading language">
+                <button type="button" aria-pressed={!greek} onClick={() => setLang('en')}>English</button>
+                <button type="button" aria-pressed={greek} onClick={() => setLang('gr')} lang="grc">Ἑλληνικά</button>
+              </div>
+            )}
             <div className="seg" role="group" aria-label="Highlight">
               <button type="button" aria-pressed={!mode} onClick={() => setMode(null)}>No highlights</button>
               <button type="button" aria-pressed={mode === 'shared'} onClick={() => setMode('shared')}>{n > 2 ? 'What all share' : 'What both share'}</button>

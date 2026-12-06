@@ -312,7 +312,7 @@ export default function App() {
           back={book ? { href: refToUrl({ tool: 'text', book, chapter: chNum }), label: chapterLabel(book, chNum) } : null} />
       ) : isStudy ? (
         <Books order={prefs.border} setOrder={(border) => setPrefs({ border })} onTour={goStop}
-          section={route.section} item={route.item} lang={prefs.lang} />
+          section={route.section} item={route.item} lang={prefs.lang} setLang={(l) => setPrefs({ lang: l })} />
       ) : isPar && route.q ? (
         <GpPage id="q-h" title="What about Q?" back={gpBack}
           share={{ title: 'What about Q? · Attested', text: 'Did Matthew and Luke share a lost source, or did Luke copy Matthew? The evidence for and against Q, measured in the Greek:', url: shareUrl({ tool: 'parallels', q: true }) }}>

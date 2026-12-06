@@ -1246,7 +1246,8 @@ td .cn-m.s-Y { background: color-mix(in srgb, var(--tool) 9%, transparent); }
 .ws-note { font-size: 12.5px; color: var(--mute); }
 @media (max-width: 600px) { .ws-note { display: none; } }
 /* Side by side: what only one account has */
-.sbs-tools { margin: 0 0 14px; }
+.sbs-tools { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.sbs-tools .sbs-key { flex-basis: 100%; }
 .sbs-tools .seg { margin-bottom: 2px; }
 .sbs-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 6px 0 0; font-size: 13px; color: var(--mute); }
 .sbs-key i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
@@ -1905,7 +1906,7 @@ main:focus { outline: none; }
 .msp-cx li > span { overflow-wrap: anywhere; }
 .msp-gk { font-family: var(--serif); letter-spacing: 0.03em; }
 
-/* The chapter's evidence summary: the bar, one line, and the rest under Key and details. */
+/* The chapter's evidence summary: the bar, one line, and the rest under More. */
 .evidence-tools .strip { margin-top: 2px; }
 .ev-sum { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--mute); margin: 6px 0 14px; }
 .ev-sum > span { flex: 1; min-width: 0; }
@@ -1918,3 +1919,6 @@ main:focus { outline: none; }
 .ev-details .stats { margin: 0; }
 .ev-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 14px; font-size: 14px; }
 .ev-opts a { color: var(--mute); text-underline-offset: 3px; }
+.sbs-lang { order: 2; margin-left: auto; }
+.sbs-tools .sbs-key { order: 3; }
+@media (max-width: 600px) { .sbs-lang { order: 0; margin-left: 0; } }

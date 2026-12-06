@@ -28,7 +28,7 @@ import { shareUrl } from '../lib/share.js';
 // translation choices. `section` (and `item`, an account) come from the address: /origins/variants.
 // With `back` ({ href, label }), it's the timeline alone, opened from the reading header's order
 // control: the heading stays pinned, and its × returns to your chapter.
-export default function Books({ order: readingOrder, setOrder: setReadingOrder, onTour, section, item, lang, back }) {
+export default function Books({ order: readingOrder, setOrder: setReadingOrder, onTour, section, item, lang, setLang, back }) {
   const only = !!back;
   // In Study the switch only changes how the timeline is shown; under the New Testament header it
   // sets the reading order (the book menu and the chapter arrows).
@@ -115,7 +115,7 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
         <Prophecy item={section === 'prophecy' ? item : null} />
       </section>
       <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
-        <SideBySide item={section === 'side-by-side' ? item : null} lang={lang} />
+        <SideBySide item={section === 'side-by-side' ? item : null} lang={lang} setLang={setLang} />
       </section>
       <section id="study-apocalypse" className="threads study-sec" aria-labelledby="apocalypse-h">
         <Apocalypse />
