@@ -1371,7 +1371,7 @@ mark.sbs-shared, .sbs-key i.sbs-shared { background: light-dark(#c7ecdf, #1f4d40
 .src-btn:hover, .src-btn.on, .src-btn[aria-expanded="true"] { color: var(--tool); }
 .src-btn:hover > span, .src-btn[aria-expanded="true"] > span { border-bottom: 1.5px solid var(--tool); }
 .src-btn.on > span { border-bottom: 2px solid var(--tool); }
-.src-btn[aria-expanded="true"] .op-chev { transform: rotate(180deg); }
+.src-btn[aria-expanded="true"] .op-chev, .src-btn.on .op-chev { transform: rotate(180deg); } /* up while the menu is open, or one of its pages is */
 .topbar.folded .src-btn, .text-fold ~ .src-menu .src-btn { height: auto; font-size: 13.5px; }
 .src-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; list-style: none; margin: 0; padding: 6px; width: 290px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
 .src-list a { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 8px; color: var(--ink); text-decoration: none; }
@@ -1976,3 +1976,13 @@ main:focus { outline: none; }
 .ih-x { border: 0; background: none; color: var(--mute); font-size: 22px; line-height: 1; padding: 4px 8px; cursor: pointer; }
 @keyframes ih-in { from { opacity: 0; transform: translateY(10px); } }
 @media (min-width: 761px) { .install-hint { bottom: 24px; } }
+
+/* Key items that are also switches: the parallels dots and the Origins notes. */
+.lg-tog { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 2px 0; font: inherit; color: inherit; cursor: pointer; }
+.lg-box { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--mute); box-sizing: border-box; display: grid; place-items: center; flex: none; }
+.lg-tog[aria-pressed='true'] .lg-box { background: var(--ink); border-color: var(--ink); }
+.lg-tog[aria-pressed='true'] .lg-box::after { content: ''; width: 7px; height: 4px; border: solid var(--bg); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+.lg-tog[aria-pressed='false'] > span { opacity: 0.45; }
+.lg-tog .par-mark { margin: 0; }
+.ol-mark.lg-ol { margin: 0; cursor: inherit; }
+.lg-tog:hover .ol-mark.lg-ol { text-decoration: none; }

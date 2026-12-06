@@ -591,9 +591,19 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
             <span><i className="sw b-doubtful" />under 50 doubtful</span>
             <span>no line: 90+</span>
             <span><i className="sw-tc">◆</i>translation choice</span>
+            {/* These two are also switches: tick them off to hide them in the text. */}
             {['mark', 'matthew', 'luke'].includes(book.slug) && (
-              <span><span className="par-mark" aria-hidden="true"><i className="pd-mk on" /><i className="pd-mt on" /><i className="pd-lk on" /></span>also in other Gospels</span>
+              <button type="button" className="lg-tog" aria-pressed={prefs.pdots !== false} onClick={() => setPrefs({ pdots: prefs.pdots === false })}
+                title="Show or hide the dots at passages the other Gospels share">
+                <i className="lg-box" aria-hidden="true" />
+                <span className="par-mark" aria-hidden="true"><i className="pd-mk on" /><i className="pd-mt on" /><i className="pd-lk on" /></span>Parallels
+              </button>
             )}
+            <button type="button" className="lg-tog" aria-pressed={prefs.marks !== false} onClick={() => setPrefs({ marks: prefs.marks === false })}
+              title="Show or hide the links to where Origins discusses a verse">
+              <i className="lg-box" aria-hidden="true" />
+              <span className="ol-mark lg-ol"><span aria-hidden="true">≠ ◇ ↺</span> Origins notes</span>
+            </button>
           </div>
           {prefs.details && (
             <div id="ev-details" className="ev-details">
@@ -601,30 +611,6 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
               {data && <ChapterStats chapter={data} catalog={catalog} />}
               <h3>Copies over time</h3>
               {catalog && <Timeline catalog={catalog} book={book} compact />}
-              <h3>In the text</h3>
-              <div className="ev-opts" role="group" aria-label="What to show in the text">
-                {(() => {
-                  const gp = ['mark', 'matthew', 'luke'].includes(book.slug);
-                  const on = prefs.marks !== false && (!gp || prefs.pdots !== false);
-                  return (
-                    <>
-                      <button type="button" className="ol-toggle" aria-pressed={on} onClick={() => setPrefs({ marks: !on, pdots: !on })}>
-                        <i className="ol-sw" aria-hidden="true" />All
-                      </button>
-                      <button type="button" className="ol-toggle" aria-pressed={prefs.marks !== false} onClick={() => setPrefs({ marks: prefs.marks === false })}
-                        title="Links in the text to where Origins discusses a verse">
-                        <i className="ol-sw" aria-hidden="true" />Origins notes
-                      </button>
-                      {gp && (
-                        <button type="button" className="ol-toggle" aria-pressed={prefs.pdots !== false} onClick={() => setPrefs({ pdots: prefs.pdots === false })}
-                          title="Dots at passages the other Gospels share, linking to Gospel Parallels">
-                          <i className="ol-sw" aria-hidden="true" />Gospel Parallels
-                        </button>
-                      )}
-                    </>
-                  );
-                })()}
-              </div>
             </div>
           )}
         </div>
