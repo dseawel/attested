@@ -1904,3 +1904,17 @@ main:focus { outline: none; }
 .msp-cx li { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 8px; align-items: baseline; }
 .msp-cx li > span { overflow-wrap: anywhere; }
 .msp-gk { font-family: var(--serif); letter-spacing: 0.03em; }
+
+/* The chapter's evidence summary: the bar, one line, and the rest under Key and details. */
+.evidence-tools .strip { margin-top: 2px; }
+.ev-sum { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--mute); margin: 6px 0 14px; }
+.ev-sum > span { flex: 1; min-width: 0; }
+.ev-more { display: inline-flex; align-items: center; gap: 4px; flex: none; background: none; border: 0; padding: 6px 2px; font: 500 14px var(--sans); color: var(--ink); cursor: pointer; }
+.ev-more:hover { color: var(--sel); }
+.ev-more svg { transition: transform 0.15s; }
+.ev-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ev-details { border-top: 1px solid var(--line); padding: 4px 0 14px; margin: -6px 0 16px; border-bottom: 1px solid var(--line); }
+.ev-details h3 { font: 600 12px var(--sans); text-transform: uppercase; letter-spacing: 0.06em; color: var(--mute); margin: 12px 0 6px; }
+.ev-details .stats { margin: 0; }
+.ev-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 14px; font-size: 14px; }
+.ev-opts a { color: var(--mute); text-underline-offset: 3px; }

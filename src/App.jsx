@@ -37,7 +37,8 @@ import { quote, share, shareUrl, verseText } from './lib/share.js';
 import { useMedia } from './hooks/useMedia.js';
 import { useScrolledPast, useHasBeen, useSteadyHeader } from './hooks/useScrolledPast.js';
 import EvidencePanel from './components/EvidencePanel.jsx';
-import ConfidenceStrip from './components/ConfidenceStrip.jsx';
+import ConfidenceStrip, { ChapterStats } from './components/ConfidenceStrip.jsx';
+import { stripStats } from './lib/chapterStats.js';
 import Timeline from './components/Timeline.jsx';
 import ExplainerDialog from './components/ExplainerDialog.jsx';
 import { useHashRoute, lastPlace, closeExplainer } from './hooks/useHashRoute.js';
@@ -421,6 +422,19 @@ export default function App() {
 
 // Reading-first: the chapter title and a few quiet controls, pinned under the top bar.
 // Once you scroll a little they shrink; the evidence key, strip and timeline below scroll away.
+// The one line under the chapter's bar: how much is unanimous, and how early the copies begin.
+function ChapterSummary({ chapter, catalog }) {
+  const s = stripStats(chapter, catalog);
+  const ws = [...(catalog?.witnesses ?? [])].sort((a, b) => a.lo - b.lo);
+  const earliest = ws.find((w) => w.cls === 1) ?? ws[0];
+  return (
+    <>
+      {Math.round((100 * s.full) / (s.words || 1))}% of words read the same in every early copy
+      {earliest && <> · earliest copy {earliest.date}</>}
+    </>
+  );
+}
+
 function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen }) {
   const greek = prefs.lang === 'gr';
   // On phones the full header is tall. It scrolls away like the page, and turns into the pinned compact bar
@@ -491,28 +505,42 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
           </div>
         </div>
         {jumpOpen && <div id="jump-panel" className="jump-panel">{jump}</div>}
-        {prefs.lang !== 'gr' && (
-          <p className="translation">Berean Standard Bible · <a href={aboutUrl('bsb')}>Why this translation?</a></p>
-        )}
         {/* Phones: under the title (the tool bar's BSB spot is too tight there). */}
         {greek && <IlinToggle className="under-title" checked={prefs.interlinear} onChange={(interlinear) => setPrefs({ interlinear })} />}
       </header>
       {(
         <div id="evidence-tools" className="evidence-tools">
-          <p className="sub">Every word is checked against the earliest surviving manuscripts. Select any word to see them.</p>
-          <div className="key">
-            <span><i className="sw b-likely" />70–89 likely</span>
-            <span><i className="sw b-contested" />50–69 contested</span>
-            <span><i className="sw b-doubtful" />under 50 doubtful</span>
-            <span>no line: 90+</span>
-            <span><i className="sw-tc">◆</i>translation choice</span>
-            <button type="button" className="ol-toggle" aria-pressed={prefs.marks !== false} onClick={() => setPrefs({ marks: prefs.marks === false })}
-              title="Links in the text to where Origins discusses a verse">
-              <i className="ol-sw" aria-hidden="true" />Origins notes
+          {data && <ConfidenceStrip chapter={data} catalog={catalog} />}
+          <div className="ev-sum">
+            <span>{data && <ChapterSummary chapter={data} catalog={catalog} />}</span>
+            <button type="button" className="ev-more" aria-label="More: the key, numbers and timeline for this chapter" aria-expanded={!!prefs.details} aria-controls="ev-details" onClick={() => setPrefs({ details: !prefs.details })}>
+              More
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
           </div>
-          {data && <ConfidenceStrip chapter={data} catalog={catalog} />}
-          {catalog && <Timeline catalog={catalog} book={book} compact />}
+          {prefs.details && (
+            <div id="ev-details" className="ev-details">
+              <h3>Underlines</h3>
+              <div className="key">
+                <span><i className="sw b-likely" />70–89 likely</span>
+                <span><i className="sw b-contested" />50–69 contested</span>
+                <span><i className="sw b-doubtful" />under 50 doubtful</span>
+                <span>no line: 90+</span>
+                <span><i className="sw-tc">◆</i>translation choice</span>
+              </div>
+              <h3>This chapter</h3>
+              {data && <ChapterStats chapter={data} catalog={catalog} />}
+              <h3>Copies over time</h3>
+              {catalog && <Timeline catalog={catalog} book={book} compact />}
+              <div className="ev-opts">
+                <button type="button" className="ol-toggle" aria-pressed={prefs.marks !== false} onClick={() => setPrefs({ marks: prefs.marks === false })}
+                  title="Links in the text to where Origins discusses a verse">
+                  <i className="ol-sw" aria-hidden="true" />Origins notes in the text
+                </button>
+                {!greek && <a href={aboutUrl('bsb')}>Why the Berean Standard Bible?</a>}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </>
