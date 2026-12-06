@@ -1934,8 +1934,11 @@ main:focus { outline: none; }
 }
 
 /* Origins, opened from a link in the reader: the way back to that verse. */
-.came-from { position: fixed; left: 20px; bottom: 20px; z-index: 35; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 500 14px var(--sans); text-decoration: none; box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); }
-.came-from:hover { filter: brightness(1.15); }
+.came-from { position: fixed; left: 20px; bottom: 20px; z-index: 35; display: flex; align-items: stretch; border-radius: 999px; background: var(--ink); color: var(--bg); font: 500 14px var(--sans); box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); overflow: hidden; }
+.came-from .cf-link { display: block; min-width: 0; padding: 10px 6px 10px 16px; color: inherit; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.came-from .cf-x { flex: none; width: 38px; border: 0; border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: none; color: inherit; font: 400 19px/1 var(--sans); opacity: 0.75; cursor: pointer; }
+.came-from .cf-link:hover, .came-from .cf-x:hover { background: color-mix(in srgb, currentColor 12%, transparent); opacity: 1; }
+.came-from :focus-visible { outline: 2px solid var(--bg); outline-offset: -4px; }
 @media (max-width: 760px) { .came-from { left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); white-space: nowrap; } }
 
 /* Reader: a passage Gospel Parallels covers. One dot each for Mark, Matthew and Luke, filled where it has it. */
@@ -2003,3 +2006,10 @@ main:focus { outline: none; }
 .par-head .bookbar-wrap { margin-top: 12px; }
 .about-logo { display: flex; align-items: center; gap: 28px; margin: 6px 0 18px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
 .about-logo .logo svg { display: block; }
+/* The way back sits at the bottom; the reader's back-to-top button and the install card move up above it. */
+.came-from { max-width: calc(100vw - 40px); }
+@media (max-width: 760px) {
+  body:has(.came-from) .to-top { bottom: 76px; }
+  body:has(.came-from) .install-hint { bottom: calc(136px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 760px) { .came-from { max-width: calc(100vw - 150px); font-size: 13.5px; } .came-from .cf-link { padding-left: 14px; } .came-from .cf-x { width: 36px; } }

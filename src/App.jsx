@@ -54,6 +54,14 @@ import { setPronunciation } from './lib/pronounce.js';
 
 const isPhone = () => matchMedia('(max-width: 980px)').matches;
 
+// Where you are, coarsely: a chapter, a Gospel passage, an Origins section or item.
+function placeOf(r) {
+  const tool = r.tool ?? 'text';
+  if (tool === 'text') return `${r.book?.slug}:${r.chapter}`;
+  if (tool === 'parallels') return `${r.passage}:${r.profile ?? ''}:${r.q ?? ''}:${r.first ?? ''}`;
+  return `${r.section ?? ''}:${r.item ?? ''}`;
+}
+
 export default function App() {
   const [route, go] = useHashRoute();
   const [prefs, setPrefs] = usePrefs();
@@ -68,21 +76,6 @@ export default function App() {
   const isText = route.tool === 'text' || (!route.tool && !!route.book);
   const isStudy = route.tool === 'study';
   const isPar = route.tool === 'parallels';
-  // Following a link from the reader into Origins: remember the verse it came from, so Origins can offer the way back.
-  const [cameFrom, setCameFrom] = useState(null);
-  useEffect(() => {
-    if (!isText || !book) return undefined;
-    const onClick = (e) => {
-      const a = e.target.closest?.('a[href]');
-      if (!a || !/\/(origins|study|gp)\b|#(origins|study|gp)/.test(a.getAttribute('href'))) return;
-      const vEl = a.closest('[data-v]');
-      const v = vEl ? Number(vEl.getAttribute('data-v')) : readingVerse();
-      setCameFrom({ href: refToUrl({ tool: 'text', book, chapter: chNum, ...(v ? { from: v, to: v } : {}) }), label: `${chapterLabel(book, chNum)}${v ? `:${v}` : ''}` });
-    };
-    document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
-  }, [isText, book, chNum]);
-  useEffect(() => { if (!isStudy && !isPar && !route.about) setCameFrom(null); }, [isStudy, isPar, route.about]);
   // Gospel Parallels lays two or three Gospels side by side, so it needs a wide screen:
   // a tablet, a computer, or a large phone turned sideways.
   setPronunciation(prefs.pron); // tooltips and the evidence panel spell Greek out this way
@@ -324,6 +317,46 @@ export default function App() {
   const closeAbout = useCallback(() => closeExplainer(route.tool ?? 'text'), [route.tool]);
   useEffect(() => { document.title = title; }, [title]);
 
+  // Jumping between tools (reader, Gospel Parallels, Origins) by a link in the page (not the header's tool
+  // switcher, and not the browser's own back button): remember where you were, so the
+  // place you land offers the way back. From the reader, that's the verse the link sat in (or the one you
+  // were reading). Following the way back clears it, rather than offering a way forward again.
+  const [cameFrom, setCameFrom] = useState(null);
+  const here = useRef(null);
+  const tappedVerse = useRef(null);
+  const viaBack = useRef(false);
+  const viaLink = useRef(false);
+  useEffect(() => {
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href]');
+      if (!a) return;
+      viaLink.current = !a.closest('.toprow, .came-from');
+      if (!isText) return;
+      const vEl = a.closest('[data-v]');
+      tappedVerse.current = vEl ? Number(vEl.getAttribute('data-v')) : readingVerse();
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, [isText]);
+  useEffect(() => {
+    if (route.about) return; // How it works opens over the page: not a move
+    const tool = route.tool ?? 'text';
+    const prev = here.current;
+    const place = placeOf(route);
+    if (prev && prev.tool === tool && prev.place !== place) setCameFrom(null); // moved on: the way back no longer applies
+    if (prev && prev.tool !== tool) {
+      if (viaBack.current || !viaLink.current) setCameFrom(null);
+      else if (prev.tool === 'text' && prev.book) {
+        const v = tappedVerse.current;
+        setCameFrom({ href: refToUrl({ tool: 'text', book: prev.book, chapter: prev.chapter, ...(v ? { from: v, to: v } : {}) }), label: `${chapterLabel(prev.book, prev.chapter)}${v ? `:${v}` : ''}` });
+      } else setCameFrom({ href: prev.href, label: prev.label });
+      viaBack.current = false;
+      tappedVerse.current = null;
+    }
+    viaLink.current = false;
+    here.current = { tool, place, href: refToUrl(route), label: title.replace(/ · Attested$/, '').replace(/ \(.*\)$/, ''), book: isText ? book : null, chapter: chNum };
+  }, [route, title]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (catalog.error) return <Failure what="the manuscript list" />;
 
   return (
@@ -456,7 +489,12 @@ export default function App() {
         <TourCard tour={tour} compact onGo={(i) => goStop(tour.id, i)} onEnd={() => setTour(null)} />
       )}
       <Toaster />
-      {(isStudy || isPar) && cameFrom && !route.about && <a className="came-from" href={cameFrom.href}><span aria-hidden="true">←</span> Back to {cameFrom.label}</a>}
+      {cameFrom && !route.about && (
+        <div className="came-from">
+          <a className="cf-link" href={cameFrom.href} onClick={() => { viaBack.current = true; }}><span aria-hidden="true">←</span> Back to {cameFrom.label}</a>
+          <button type="button" className="cf-x" aria-label="Dismiss" onClick={() => setCameFrom(null)}>×</button>
+        </div>
+      )}
       {isText && !route.books && !route.word && !tour && <ToTop />}
       <InstallHint chapterKey={isText && book ? `${book.slug} ${chNum}` : null} quiet={!!selection || listening || !!tour || !!route.about} />
       {listening && hasAudio && <Narrator book={book} chapter={chNum} go={go} seek={seek} onPlaying={setPlaying}
