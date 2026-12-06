@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { readingVerse, verseOnScreen } from '../lib/readingVerse.js';
 import { useJson } from '../hooks/useData.js';
 import { chapterLabel, verseLabel } from '../data/books.js';
 
@@ -124,9 +125,10 @@ export default function Narrator({ book, chapter, go, seek, onClose, onPlaying, 
     return () => document.documentElement.classList.remove('has-player');
   }, []);
 
+  const toggleRef = useRef(null);
   // The header's play/pause button (phones) talks to the player through this event.
   useEffect(() => {
-    const pp = () => (audio.current.paused ? audio.current.play() : audio.current.pause());
+    const pp = () => toggleRef.current();
     addEventListener('attested:playpause', pp);
     return () => removeEventListener('attested:playpause', pp);
   }, []);
@@ -148,7 +150,17 @@ export default function Narrator({ book, chapter, go, seek, onClose, onPlaying, 
     if (chapter < book.chapters) { autoplay.current = true; go({ tool: 'text', book, chapter: chapter + 1 }); }
     else setPlaying(false);
   };
-  const toggle = () => (audio.current.paused ? audio.current.play() : audio.current.pause());
+  // Resuming after scrolling away from the verse being read: start at the verse on screen instead.
+  const resumeHere = () => {
+    const here = readingVerse();
+    if (!here || (verse != null && verseOnScreen(verse))) return;
+    const row = timings.data?.v.find((x) => String(x[0]) === String(here));
+    if (row) audio.current.currentTime = row[1];
+  };
+  toggleRef.current = () => toggle();
+  const toggle = () => {
+    if (audio.current.paused) { resumeHere(); audio.current.play(); } else audio.current.pause();
+  };
   const skip = (s) => { audio.current.currentTime = Math.max(0, audio.current.currentTime + s); };
   const duration = timings.data?.d ?? audio.current?.duration;
 

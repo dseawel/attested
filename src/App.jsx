@@ -39,6 +39,7 @@ import { useScrolledPast, useHasBeen, useSteadyHeader } from './hooks/useScrolle
 import EvidencePanel from './components/EvidencePanel.jsx';
 import ConfidenceStrip, { ChapterStats } from './components/ConfidenceStrip.jsx';
 import { stripStats } from './lib/chapterStats.js';
+import { readingVerse } from './lib/readingVerse.js';
 import Timeline from './components/Timeline.jsx';
 import ExplainerDialog from './components/ExplainerDialog.jsx';
 import { useHashRoute, lastPlace, closeExplainer } from './hooks/useHashRoute.js';
@@ -351,8 +352,11 @@ export default function App() {
             <ChapterHead book={book} chNum={chNum} data={data} catalog={catalog.data} prefs={prefs} setPrefs={setPrefs}
               listen={hasAudio ? { on: listening, playing, toggle: () => {
                 if (!listening) {
+                  // Start where they're reading. At the top of the chapter, pick up where the audio last stopped, or start.
+                  const here = readingVerse();
                   const at = stoppedAt.current;
-                  setSeek(at && at.slug === book.slug && at.chapter === chNum ? { t: at.t, n: Date.now() } : null);
+                  setSeek(here ? { v: here, n: Date.now() }
+                    : at && at.slug === book.slug && at.chapter === chNum ? { t: at.t, n: Date.now() } : null);
                 }
                 setListening((l) => !l);
               } } : null}
