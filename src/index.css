@@ -1922,3 +1922,13 @@ main:focus { outline: none; }
 .sbs-lang { order: 2; margin-left: auto; }
 .sbs-tools .sbs-key { order: 3; }
 @media (max-width: 600px) { .sbs-lang { order: 0; margin-left: 0; } }
+
+/* Phones, reading: back to the top, centered between the chapter arrows. */
+.to-top { display: none; }
+@media (max-width: 760px) {
+  .to-top { display: grid; place-items: center; position: fixed; left: 50%; bottom: 24px; z-index: 30; width: 40px; height: 40px; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); box-shadow: 0 3px 10px rgb(0 0 0 / 0.18); cursor: pointer;
+    opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+  .to-top.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .has-player .to-top { bottom: 98px; }
+  body:has(.panel.open) .to-top { display: none; }
+}

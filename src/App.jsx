@@ -32,6 +32,7 @@ import Pager from './components/Pager.jsx';
 import HeadMark from './components/HeadMark.jsx';
 import BookName from './components/BookName.jsx';
 import Narrator from './components/Narrator.jsx';
+import ToTop from './components/ToTop.jsx';
 import ShareButton, { Toaster } from './components/ShareButton.jsx';
 import { quote, share, shareUrl, verseText } from './lib/share.js';
 import { useMedia } from './hooks/useMedia.js';
@@ -418,6 +419,7 @@ export default function App() {
         <TourCard tour={tour} compact onGo={(i) => goStop(tour.id, i)} onEnd={() => setTour(null)} />
       )}
       <Toaster />
+      {isText && !route.books && !route.word && !tour && <ToTop />}
       {listening && hasAudio && <Narrator book={book} chapter={chNum} go={go} seek={seek} onPlaying={setPlaying}
         onStop={(t) => { stoppedAt.current = { slug: book.slug, chapter: chNum, t }; }} onClose={() => { setListening(false); setPlaying(false); }} />}
     </>
