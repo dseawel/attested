@@ -1937,3 +1937,18 @@ main:focus { outline: none; }
 .came-from { position: fixed; left: 20px; bottom: 20px; z-index: 35; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 500 14px var(--sans); text-decoration: none; box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); }
 .came-from:hover { filter: brightness(1.15); }
 @media (max-width: 760px) { .came-from { left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); white-space: nowrap; } }
+
+/* Reader: a passage Gospel Parallels covers. One dot each for Mark, Matthew and Luke, filled where it has it. */
+.par-mark { display: inline-flex; align-items: center; gap: 3px; margin: 0 5px 0 0; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line); vertical-align: 2px; text-decoration: none; line-height: 1; }
+.par-mark:hover { border-color: var(--mute); }
+.par-mark i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--c); box-sizing: border-box; }
+.par-mark i.on { background: var(--c); }
+.par-mark .pd-mk { --c: var(--mk); } .par-mark .pd-mt { --c: var(--mt); } .par-mark .pd-lk { --c: var(--lk); }
+.ev-opts { margin-top: 4px; }
+.ev-opts .ol-toggle:first-child { font-weight: 600; padding-right: 14px; border-right: 1px solid var(--line); }
+.ev-bsb { margin: 12px 0 0; font-size: 14px; }
+.ev-bsb a { color: var(--mute); text-underline-offset: 3px; }
+/* Under More: one smaller size throughout. */
+.ev-details, .ev-details .key, .ev-details .stats, .ev-details .ol-toggle, .ev-details .mini-cap { font-size: 13px; }
+.ev-details .key { gap: 2px 12px; }
+.ev-details h3 { font-size: 11px; margin: 10px 0 4px; }

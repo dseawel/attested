@@ -35,6 +35,7 @@ export default function Narrator({ book, chapter, go, seek, onClose, onPlaying, 
     const a = audio.current;
     a.playbackRate = rate;
     setTime(0);
+    setVerse(null); // the intro ("Mark, chapter 6") plays before verse 1: show just the chapter until then
     if (autoplay.current || live.current) a.play().catch(() => show(false));
     else show(false);
     autoplay.current = false;

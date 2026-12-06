@@ -117,7 +117,7 @@ export default function Reader({ chapter, slug, lang, interlinear, selection, on
     const ms = marks?.get(v.v);
     if (ms) {
       const lastQ = toks[toks.length - 1]?.q;
-      ms.filter((m) => m.kind !== 'added').forEach((m) => toks.push({ v: v.v, q: lastQ, node: (
+      ms.filter((m) => m.kind !== 'added' && m.kind !== 'parallel').forEach((m) => toks.push({ v: v.v, q: lastQ, node: (
         <a key={m.href} lang="en" className={`ol-mark ol-${m.kind}`} href={m.href}>
           <span aria-hidden="true">{{ added: '+', contradiction: '≠', theme: '◇', prophecy: '↺' }[m.kind]}</span>
           {m.kind === 'contradiction' ? <><span className="sr-only">Contradiction: </span>{m.label}</> : m.label}
@@ -125,6 +125,13 @@ export default function Reader({ chapter, slug, lang, interlinear, selection, on
       ) }));
     }
     toks.unshift({ v: v.v, q: toks[0]?.q, node: <span key="vn" className="vn" id={`v${v.v}`}>{v.v}</span> });
+    // Gospel Parallels has this passage: dots for Mark, Matthew and Luke, filled where each has it.
+    const par = ms?.find((m) => m.kind === 'parallel');
+    if (par) toks.unshift({ v: v.v, q: toks[0]?.q, node: (
+      <a key="par" lang="en" className="par-mark" href={par.href} title={par.label} aria-label={par.label}>
+        {['mk', 'mt', 'lk'].map((g) => <i key={g} className={`pd-${g}${par.has[g] ? ' on' : ''}`} />)}
+      </a>
+    ) });
     toks.push({ v: v.v, q: toks[toks.length - 1]?.q, node: <span key="sp">{' '}</span> });
     return toks;
   };

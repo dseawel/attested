@@ -73,7 +73,7 @@ export default function App() {
     if (!isText || !book) return undefined;
     const onClick = (e) => {
       const a = e.target.closest?.('a[href]');
-      if (!a || !/\/(origins|study)\b|#(origins|study)/.test(a.getAttribute('href'))) return;
+      if (!a || !/\/(origins|study|gp)\b|#(origins|study|gp)/.test(a.getAttribute('href'))) return;
       const vEl = a.closest('[data-v]');
       const v = vEl ? Number(vEl.getAttribute('data-v')) : readingVerse();
       setCameFrom({ href: refToUrl({ tool: 'text', book, chapter: chNum, ...(v ? { from: v, to: v } : {}) }), label: `${chapterLabel(book, chNum)}${v ? `:${v}` : ''}` });
@@ -81,7 +81,7 @@ export default function App() {
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
   }, [isText, book, chNum]);
-  useEffect(() => { if (!isStudy && !route.about) setCameFrom(null); }, [isStudy, route.about]);
+  useEffect(() => { if (!isStudy && !isPar && !route.about) setCameFrom(null); }, [isStudy, isPar, route.about]);
   // Gospel Parallels lays two or three Gospels side by side, so it needs a wide screen:
   // a tablet, a computer, or a large phone turned sideways.
   setPronunciation(prefs.pron); // tooltips and the evidence panel spell Greek out this way
@@ -106,7 +106,8 @@ export default function App() {
     try { el.showPicker?.(); } catch { /* some browsers only open menus on a direct click */ }
   }, [barFolded, openTarget]);
   const chapter = useChapter(!isText ? null : book?.slug, chNum);
-  const parIndex = useParallelIndex(route.tool === 'parallels');
+  const GP_OF = { mark: 'mk', matthew: 'mt', luke: 'lk' };
+  const parIndex = useParallelIndex(route.tool === 'parallels' || (isText && !!GP_OF[book?.slug]));
   const writer = route.writer ?? prefs.pwriter ?? 'lk';
   const passageId = route.tool === 'parallels' ? (route.passage ?? defaultPassage(parIndex.data, writer)) : null;
   // Where the × on a Go deeper page returns: the passage you were reading.
@@ -328,7 +329,7 @@ export default function App() {
           back={book ? { href: refToUrl({ tool: 'text', book, chapter: chNum }), label: chapterLabel(book, chNum) } : null} />
       ) : isStudy ? (
         <Books order={prefs.border} setOrder={(border) => setPrefs({ border })} onTour={goStop}
-          section={route.section} item={route.item} lang={prefs.lang} setLang={(l) => setPrefs({ lang: l })} cameFrom={cameFrom} />
+          section={route.section} item={route.item} lang={prefs.lang} setLang={(l) => setPrefs({ lang: l })} />
       ) : isPar && route.q ? (
         <GpPage id="q-h" title="What about Q?" back={gpBack}
           share={{ title: 'What about Q? · Attested', text: 'Did Matthew and Luke share a lost source, or did Luke copy Matthew? The evidence for and against Q, measured in the Greek:', url: shareUrl({ tool: 'parallels', q: true }) }}>
@@ -395,7 +396,8 @@ export default function App() {
                   onSelect={select}
                   onSelectOmitted={selectOmitted}
                   quotes={quotes}
-                  marks={prefs.marks === false ? null : originsLinks(book.slug, chNum)}
+                  marks={prefs.pdots === false ? (prefs.marks === false ? null : originsLinks(book.slug, chNum))
+                    : withParallels(prefs.marks === false ? null : originsLinks(book.slug, chNum), parIndex.data, book.slug, chNum, orderById(prefs.porder)?.order)}
                   highlight={route.from ? { from: route.from, to: route.to } : null}
                 />
               )}
@@ -434,6 +436,7 @@ export default function App() {
         <TourCard tour={tour} compact onGo={(i) => goStop(tour.id, i)} onEnd={() => setTour(null)} />
       )}
       <Toaster />
+      {(isStudy || isPar) && cameFrom && !route.about && <a className="came-from" href={cameFrom.href}><span aria-hidden="true">←</span> Back to {cameFrom.label}</a>}
       {isText && !route.books && !route.word && !tour && <ToTop />}
       {listening && hasAudio && <Narrator book={book} chapter={chNum} go={go} seek={seek} onPlaying={setPlaying}
         onStop={(t) => { stoppedAt.current = { slug: book.slug, chapter: chNum, t }; }} onClose={() => { setListening(false); setPlaying(false); }} />}
@@ -444,6 +447,28 @@ export default function App() {
 // Reading-first: the chapter title and a few quiet controls, pinned under the top bar.
 // Once you scroll a little they shrink; the evidence key, strip and timeline below scroll away.
 // The one line under the chapter's bar: how much is unanimous, and how early the copies begin.
+// The reader's markers, plus one at the start of each passage Gospel Parallels covers in Matthew, Mark and
+// Luke: which of the three Gospels have it, linking to it in Gospel Parallels from this Gospel's side.
+const GP_WRITER = { mark: 'mk', matthew: 'mt', luke: 'lk' };
+const GP_NAME = { mk: 'Mark', mt: 'Matthew', lk: 'Luke' };
+function withParallels(marks, index, slug, chapter, order = ['mk', 'mt', 'lk']) {
+  const g = GP_WRITER[slug];
+  if (!g || !index) return marks;
+  const out = new Map(marks ?? []);
+  for (const p of index.passages) {
+    const sp = p.span?.[g];
+    if (!sp || sp[0] !== chapter) continue;
+    const others = ['mk', 'mt', 'lk'].filter((x) => x !== g && p.span[x]);
+    if (!others.length) continue;
+    const mark = { kind: 'parallel', has: { mk: !!p.span.mk, mt: !!p.span.mt, lk: !!p.span.lk },
+      label: `Also in ${others.map((x) => GP_NAME[x]).join(' and ')}: open “${p.title}” in Gospel Parallels`,
+      // Opened from the side of the last Gospel to write it (in the chosen order), so the earlier ones show as its sources.
+      href: refToUrl({ tool: 'parallels', passage: p.n, writer: [...(order ?? ['mk', 'mt', 'lk'])].reverse().find((x) => p.span[x]) ?? g }) };
+    out.set(sp[1], [mark, ...(out.get(sp[1]) ?? []).filter((m) => m.kind !== 'parallel')]);
+  }
+  return out;
+}
+
 function ChapterSummary({ chapter, catalog }) {
   const s = stripStats(chapter, catalog);
   const ws = [...(catalog?.witnesses ?? [])].sort((a, b) => a.lo - b.lo);
@@ -548,17 +573,37 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
                 <span><i className="sw b-doubtful" />under 50 doubtful</span>
                 <span>no line: 90+</span>
                 <span><i className="sw-tc">◆</i>translation choice</span>
+                {['mark', 'matthew', 'luke'].includes(book.slug) && (
+                  <span><span className="par-mark" aria-hidden="true"><i className="pd-mk on" /><i className="pd-mt on" /><i className="pd-lk on" /></span>also in other Gospels: opens Gospel Parallels</span>
+                )}
               </div>
               <h3>This chapter</h3>
               {data && <ChapterStats chapter={data} catalog={catalog} />}
               <h3>Copies over time</h3>
               {catalog && <Timeline catalog={catalog} book={book} compact />}
-              <div className="ev-opts">
-                <button type="button" className="ol-toggle" aria-pressed={prefs.marks !== false} onClick={() => setPrefs({ marks: prefs.marks === false })}
-                  title="Links in the text to where Origins discusses a verse">
-                  <i className="ol-sw" aria-hidden="true" />Origins notes in the text
-                </button>
-                {!greek && <a href={aboutUrl('bsb')}>Why the Berean Standard Bible?</a>}
+              <h3>In the text</h3>
+              <div className="ev-opts" role="group" aria-label="What to show in the text">
+                {(() => {
+                  const gp = ['mark', 'matthew', 'luke'].includes(book.slug);
+                  const on = prefs.marks !== false && (!gp || prefs.pdots !== false);
+                  return (
+                    <>
+                      <button type="button" className="ol-toggle" aria-pressed={on} onClick={() => setPrefs({ marks: !on, pdots: !on })}>
+                        <i className="ol-sw" aria-hidden="true" />All
+                      </button>
+                      <button type="button" className="ol-toggle" aria-pressed={prefs.marks !== false} onClick={() => setPrefs({ marks: prefs.marks === false })}
+                        title="Links in the text to where Origins discusses a verse">
+                        <i className="ol-sw" aria-hidden="true" />Origins notes
+                      </button>
+                      {gp && (
+                        <button type="button" className="ol-toggle" aria-pressed={prefs.pdots !== false} onClick={() => setPrefs({ pdots: prefs.pdots === false })}
+                          title="Dots at passages the other Gospels share, linking to Gospel Parallels">
+                          <i className="ol-sw" aria-hidden="true" />Gospel Parallels dots
+                        </button>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
             </div>
           )}
