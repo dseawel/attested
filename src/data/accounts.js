@@ -39,6 +39,14 @@ export const ACCOUNTS = [
     cols: [{ book: 'matthew', ranges: [[27, 3, 10]] }, { book: 'acts', ranges: [[1, 16, 20]] }],
   },
   {
+    id: 'cross', title: 'Carrying the cross',
+    cols: [{ book: 'mark', ranges: [[15, 20, 22]] }, { book: 'matthew', ranges: [[27, 31, 33]] }, { book: 'luke', ranges: [[23, 26, 26]] }, { book: 'john', ranges: [[19, 16, 17]] }],
+  },
+  {
+    id: 'criminals', title: 'The two crucified with Jesus',
+    cols: [{ book: 'mark', ranges: [[15, 27, 32]] }, { book: 'matthew', ranges: [[27, 38, 44]] }, { book: 'luke', ranges: [[23, 32, 33], [23, 39, 43]] }, { book: 'john', ranges: [[19, 18, 18]] }],
+  },
+  {
     id: 'sign', title: 'The sign on the cross',
     cols: [{ book: 'matthew', ranges: [[27, 37, 37]] }, { book: 'mark', ranges: [[15, 26, 26]] }, { book: 'luke', ranges: [[23, 38, 38]] }, { book: 'john', ranges: [[19, 19, 20]] }],
   },

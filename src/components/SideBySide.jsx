@@ -60,7 +60,7 @@ function Account({ account, lang }) {
   const [mode, setMode] = useState(null); // null, 'shared' or 'only'
   const byFile = loaded.data ? Object.fromEntries(files.map((f, i) => [f, loaded.data[i]])) : null;
   // Each column's verses, range by range.
-  const cols = byFile && account.cols.map((col) => col.ranges.map(([c, f, t]) => ({ c, verses: byFile[file(col.book, c)].verses.filter((v) => v.v >= f && v.v <= t) })));
+  const cols = byFile && account.cols.map((col) => col.ranges.map(([c, f, t]) => ({ c, verses: byFile[file(col.book, c)].verses.filter((v) => v.v >= f && v.v <= t && !v.omitted) }))); // (a verse the BSB leaves out, like Mark 15:28, has no text to show)
   const n = account.cols.length;
   const count = cols && sharedCounts(cols.map((rs) => rs.flatMap((r) => r.verses)));
   // An English phrase takes the strongest mark of the Greek words behind it.

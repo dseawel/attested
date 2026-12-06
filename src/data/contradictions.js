@@ -95,6 +95,7 @@ export const CONTRADICTIONS = [
       { who: 'John', text: '“Carrying His own cross, He went out” to Golgotha. Simon isn’t mentioned.', ref: ['john', 19, 17, 17] },
     ],
     harm: 'Jesus carried it at first, and Simon took over on the way.',
+    see: { sbs: 'cross' },
   },
   {
     id: 'criminals', title: 'Did both criminals mock him?', q: 'The two crucified with Jesus',
@@ -103,6 +104,7 @@ export const CONTRADICTIONS = [
       { who: 'Luke', text: 'One mocks him; the other rebukes him and is promised paradise.', ref: ['luke', 23, 39, 43] },
     ],
     harm: 'Both mocked at first, and one changed his mind.',
+    see: { sbs: 'criminals' },
   },
   {
     id: 'last-words', title: 'What were Jesus’ last words?', q: 'Three different final sayings',
