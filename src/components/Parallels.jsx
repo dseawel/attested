@@ -113,13 +113,10 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
             />
           </div>
         </div>
-        <p className="translation">
-          {prefs.lang !== 'gr' && <>Berean Standard Bible · <a href={aboutUrl('bsb')}>Why this translation?</a><br /></>}
-          Passage divisions after Burton H. Throckmorton Jr., <BookLink id="throckmorton">Gospel Parallels</BookLink> (Thomas Nelson, 1992) · <a href={aboutUrl('parallels')}>How it works</a>
-        </p>
-        <Summary result={result} writer={writer} sources={sources} allSources={allSources} meta={meta} order={order} />
         <BookBar list={list} writer={writer} sources={sourcesFor(order, writer)} current={passageId}
           go={(n) => go({ tool: 'parallels', passage: n, writer })} />
+        <Summary result={result} writer={writer} sources={sources} allSources={allSources} meta={meta} order={order}
+          more={!!prefs.gpmore} setMore={(m) => setPrefs({ gpmore: m })} />
       </header>
 
       <div className="par-tabs seg" role="group" aria-label="Show column">
@@ -180,16 +177,38 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
   );
 }
 
-function Summary({ result, writer, sources, allSources, meta, order }) {
+// Under the whole-Gospel bar: one line, the key, and the rest (full numbers, what shared wording does and
+// doesn't show, the credit) under More.
+function Summary({ result, writer, sources, allSources, meta, order, more, setMore }) {
   const W = GOSPELS[writer];
+  const credit = (
+    <p className="gp-credit">Passage divisions after Burton H. Throckmorton Jr., <BookLink id="throckmorton">Gospel Parallels</BookLink> (Thomas Nelson, 1992) · <a href={aboutUrl('parallels')}>How it works</a></p>
+  );
+  const bar = (line) => (
+    <div className="ev-sum">
+      <span>{line}</span>
+      <button type="button" className="ev-more" aria-label="More: this passage’s numbers, what they show, and sources" aria-expanded={more} aria-controls="gp-details" onClick={() => setMore(!more)}>
+        More
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+    </div>
+  );
   if (!allSources.length) {
     const first = order.order[0] === writer;
     return (
-      <p className="par-sum">
-        {first
-          ? <>In the order {order.label}, {W.name} wrote first, so it has no earlier Gospel to copy here. Choose a later Gospel to write, or another order.</>
-          : <>None of {W.name}’s sources in this order has this passage. {W.name} {meta.refs[writer]} is {W.name}’s own here.</>}
-      </p>
+      <>
+        {bar(first ? <>{W.name} wrote first in this order, so there’s nothing to compare.</> : <>{W.name} {meta.refs[writer]} is {W.name}’s own in this order.</>)}
+        {more && (
+          <div id="gp-details" className="ev-details">
+            <p className="par-sum">
+              {first
+                ? <>In the order {order.label}, {W.name} wrote first, so it has no earlier Gospel to copy here. Choose a later Gospel to write, or another order.</>
+                : <>None of {W.name}’s sources in this order has this passage.</>}
+            </p>
+            {credit}
+          </div>
+        )}
+      </>
     );
   }
   if (!result) return null;
@@ -197,23 +216,35 @@ function Summary({ result, writer, sources, allSources, meta, order }) {
   const names = sources.map((s) => GOSPELS[s].name).join(' and ');
   return (
     <>
-      <p className="par-sum">
-        {W.name} {meta.refs[writer]} has <b>{stats.total}</b> Greek words.
-        {sources.length ? <> <b>{stats.v}</b> ({pct(stats.v, stats.total)}%) are shared word for word with {names}, <b>{stats.e}</b> share a word in another form, and the rest are {W.name}’s own.</> : <> All sources are switched off.</>}
-      </p>
+      {bar(sources.length ? <>{pct(stats.v, stats.total)}% shared word for word with {names}</> : <>All sources are switched off.</>)}
       {sources.length > 0 && (
-        <p className="par-hyp">
-          Shared wording shows these Gospels are related, not who copied whom. In the order you chose ({order.label}), that means {W.name} took it from {names}.{' '}
-          <a href={gpFirstUrl()}>Which came first?</a>
-        </p>
+        <div className="par-key">
+          {sources.map((s) => (
+            <span key={s}><i className="sw-copy" style={{ '--c': GOSPELS[s].color }} />with {GOSPELS[s].name}</span>
+          ))}
+          {sources.length > 1 && <span><i className="sw-both" style={{ '--c': GOSPELS[sources[0]].color, '--c2': GOSPELS[sources[1]].color }} />in both</span>}
+          <span><i className="sw-adapt" />same word, changed form</span>
+        </div>
       )}
-      <div className="par-key">
-        {sources.map((s) => (
-          <span key={s}><i className="sw-copy" style={{ '--c': GOSPELS[s].color }} />shared word for word with {GOSPELS[s].name}</span>
-        ))}
-        {sources.length > 1 && <span><i className="sw-both" style={{ '--c': GOSPELS[sources[0]].color, '--c2': GOSPELS[sources[1]].color }} />in both</span>}
-        <span><i className="sw-adapt" />same word, changed form</span>
-      </div>
+      {more && (
+        <div id="gp-details" className="ev-details">
+          <h3>This passage</h3>
+          <p className="par-sum">
+            {W.name} {meta.refs[writer]} has <b>{stats.total}</b> Greek words.
+            {sources.length ? <> <b>{stats.v}</b> ({pct(stats.v, stats.total)}%) are shared word for word with {names}, <b>{stats.e}</b> share a word in another form, and the rest are {W.name}’s own.</> : null}
+          </p>
+          {sources.length > 0 && (
+            <>
+              <h3>What it shows</h3>
+              <p className="par-hyp">
+                Shared wording shows these Gospels are related, not who copied whom. In the order you chose ({order.label}), that means {W.name} took it from {names}.{' '}
+                <a href={gpFirstUrl()}>Which came first?</a>
+              </p>
+            </>
+          )}
+          {credit}
+        </div>
+      )}
     </>
   );
 }
@@ -257,7 +288,7 @@ function BookBar({ list, writer, sources, current, go }) {
       <p className="bookbar-note" aria-live="polite">
         {cur
           ? <><b>{cur.p.refs[writer]}</b> {cur.p.title}: {cur.have.length ? `${Math.round((100 * cur.copied) / (cur.t || 1))}% shared word for word with ${cur.have.map((s) => GOSPELS[s].name).join(' and ')}` : sources.length ? `only in ${GOSPELS[writer].name} among your sources` : 'no earlier Gospel in this order'}</>
-          : <>All of {GOSPELS[writer].name}, passage by passage{sources.length ? <>: the taller the color, the more was copied from {sources.map((s) => GOSPELS[s].name).join(' and ')}</> : null}. Click a passage to go there.</>}
+          : null}
       </p>
     </div>
   );
@@ -269,12 +300,15 @@ function BookBar({ list, writer, sources, current, go }) {
 function SideStrip({ verses, map, box, hv, setHv }) {
   const [spans, setSpans] = useState([]); // each verse's place on the page, as a fraction of the page
   const [view, setView] = useState(null); // the part of the page on screen, as fractions
+  const [short, setShort] = useState(false); // the whole page fits on screen: no map needed
   useEffect(() => {
     const el = box.current;
     if (!el) return undefined;
     const measure = () => {
       const rect = el.getBoundingClientRect();
       const H = rect.height || 1;
+      const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 0;
+      setShort(H < (window.innerHeight - top) * 0.8);
       setSpans([...el.querySelectorAll('[data-vk]')].map((n) => {
         const r = n.getClientRects();
         return r.length ? { k: n.dataset.vk, y: (r[0].top - rect.top) / H, h: (r[r.length - 1].bottom - r[0].top) / H } : null;
@@ -302,6 +336,7 @@ function SideStrip({ verses, map, box, hv, setHv }) {
   };
   const go = (k) => box.current?.querySelector(`[data-vk="${k}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   const pct = (x) => `${(x * 100).toFixed(3)}%`;
+  if (short) return null;
   return (
     <div className="vstrip" aria-hidden="true">
       <div className={`vs-map${hv ? ' hov' : ''}`} onMouseLeave={() => setHv(null)}>
