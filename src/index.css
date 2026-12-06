@@ -1932,3 +1932,8 @@ main:focus { outline: none; }
   .has-player .to-top { bottom: 98px; }
   body:has(.panel.open) .to-top { display: none; }
 }
+
+/* Origins, opened from a link in the reader: the way back to that verse. */
+.came-from { position: fixed; left: 20px; bottom: 20px; z-index: 35; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 500 14px var(--sans); text-decoration: none; box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); }
+.came-from:hover { filter: brightness(1.15); }
+@media (max-width: 760px) { .came-from { left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); white-space: nowrap; } }

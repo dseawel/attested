@@ -80,7 +80,7 @@ if (PATH_MODE) {
   });
 }
 function locationLike(url) {
-  return /^\/(how-it-works|gp|books|study|word)(\/|$)|^\/[a-z0-9-]+\/\d+/.test(url.pathname);
+  return /^\/(how-it-works|gp|books|study|origins|word)(\/|$)|^\/[a-z0-9-]+\/\d+/.test(url.pathname);
 }
 
 export function useHashRoute() {

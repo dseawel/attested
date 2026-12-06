@@ -67,6 +67,21 @@ export default function App() {
   const isText = route.tool === 'text' || (!route.tool && !!route.book);
   const isStudy = route.tool === 'study';
   const isPar = route.tool === 'parallels';
+  // Following a link from the reader into Origins: remember the verse it came from, so Origins can offer the way back.
+  const [cameFrom, setCameFrom] = useState(null);
+  useEffect(() => {
+    if (!isText || !book) return undefined;
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href]');
+      if (!a || !/\/(origins|study)\b|#(origins|study)/.test(a.getAttribute('href'))) return;
+      const vEl = a.closest('[data-v]');
+      const v = vEl ? Number(vEl.getAttribute('data-v')) : readingVerse();
+      setCameFrom({ href: refToUrl({ tool: 'text', book, chapter: chNum, ...(v ? { from: v, to: v } : {}) }), label: `${chapterLabel(book, chNum)}${v ? `:${v}` : ''}` });
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, [isText, book, chNum]);
+  useEffect(() => { if (!isStudy && !route.about) setCameFrom(null); }, [isStudy, route.about]);
   // Gospel Parallels lays two or three Gospels side by side, so it needs a wide screen:
   // a tablet, a computer, or a large phone turned sideways.
   setPronunciation(prefs.pron); // tooltips and the evidence panel spell Greek out this way
@@ -313,7 +328,7 @@ export default function App() {
           back={book ? { href: refToUrl({ tool: 'text', book, chapter: chNum }), label: chapterLabel(book, chNum) } : null} />
       ) : isStudy ? (
         <Books order={prefs.border} setOrder={(border) => setPrefs({ border })} onTour={goStop}
-          section={route.section} item={route.item} lang={prefs.lang} setLang={(l) => setPrefs({ lang: l })} />
+          section={route.section} item={route.item} lang={prefs.lang} setLang={(l) => setPrefs({ lang: l })} cameFrom={cameFrom} />
       ) : isPar && route.q ? (
         <GpPage id="q-h" title="What about Q?" back={gpBack}
           share={{ title: 'What about Q? · Attested', text: 'Did Matthew and Luke share a lost source, or did Luke copy Matthew? The evidence for and against Q, measured in the Greek:', url: shareUrl({ tool: 'parallels', q: true }) }}>
