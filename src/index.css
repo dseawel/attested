@@ -1623,3 +1623,4 @@ button.pk[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
   .study .study-sec > .item-head { position: static; }
   .item-head h2 { font-size: 22px; }
 }
+.about-q h3 { font: 600 13px var(--sans); color: var(--tool); text-transform: uppercase; letter-spacing: 0.08em; margin: 22px 0 6px; }

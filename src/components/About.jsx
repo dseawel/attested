@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
-import { aboutUrl, refToUrl, studyUrl } from '../lib/reference.js';
+import { aboutUrl, refToUrl, studyUrl, gpFirstUrl, gpQUrl } from '../lib/reference.js';
+import { GROUPS } from '../data/study.js';
+import { THREADS } from '../data/threads.js';
 import { bookBySlug } from '../data/books.js';
 import { SOURCE_URL, SUGGEST_URL } from '../config.js';
 import Timeline from './Timeline.jsx';
@@ -9,6 +11,19 @@ import { EDITION_GROUPS, STATUS, statusFor } from '../lib/evidence.js';
 import { DATES_SOURCE, FURTHER_READING, GOSPEL_DATES } from '../data/scholarship.js';
 
 // The explainer: what Attested shows, how to read it, and where everything comes from.
+// What each part of Origins is, for the How it works page, in the order of the Origins menu.
+const STUDY_ABOUT = {
+  authorship: { name: 'Authorship', text: <>What each book says about its writer, what early tradition added, and where scholars stand, for the Gospels, Paul’s letters, the general letters and Revelation, including how the anonymous Gospels came to carry names. For the six letters in Paul’s name whose authorship is disputed there is measured evidence. The main measure is new vocabulary: many random 600-word samples of each letter, counting the words that appear nowhere in Paul’s undisputed letters. Equal samples matter, because long letters naturally use more rare words. Letters nobody thinks Paul wrote (Hebrews, James, 1 Peter, 1 John) give the baseline. Rates of marker words scholars point to are shown too. The standard style test on common words can’t separate Paul from those letters at these lengths, so it is reported only as a caution.</> },
+  timeline: { name: 'Timeline', text: <>When each book was probably written, when the surviving copies were made, and what was happening around them, from Jesus’ death to the Council of Carthage. Book dates follow Bart Ehrman’s estimates; mainstream scholarship broadly agrees, though some scholars date certain books earlier. Event dates are the usual historical estimates.</> },
+  maps: { name: 'Maps', text: <>Where the books were written and sent; Paul’s travels twice over, as Acts tells them and as his own letters do, with the places where the two disagree marked ≠ and both sides shown with their verses; and where the earliest copies were found. A solid dot means the text or the find says so; a hollow one is tradition or a best guess. Routes are drawn as straight lines between stops.</> },
+  threads: { name: 'Themes', text: <>{THREADS.length} themes, such as whether Jesus is God, women in the churches, Communion, the afterlife and slavery, each followed through the books in the order they were written. Several show scribes changing the text as beliefs developed. Each ends with how scholars read it, from more than one side.</> },
+  'side-by-side': { name: 'Side by side', text: <>Accounts of the same event set in columns, without commentary, so the differences speak for themselves.</> },
+  apocalypse: { name: 'Apocalypse', text: <>The kind of writing behind Daniel, Mark 13 and Revelation: how to recognize it, where it appears, who it was written for, whether Jesus was an apocalyptic prophet, and the main ways Revelation has been read. The genre’s traits follow John J. Collins’s definition.</> },
+  canon: { name: 'Canon', text: <>Which early lists and Bibles included which books, and which books were debated, from Marcion to the Syriac Peshitta, as summarized in Bruce Metzger’s <BookLink id="metzger-canon">The Canon of the New Testament</BookLink>, Lee McDonald’s <BookLink id="mcdonald">The Formation of the Biblical Canon</BookLink> and Bart Ehrman’s <BookLink id="lost-scriptures">Lost Scriptures</BookLink>.</> },
+  tours: { name: 'Variants', text: <>The best-known places where the manuscripts disagree, in sets you can step through one verse at a time, each with its evidence open.</> },
+  choices: { name: 'Translation choices', text: <>Words where turning the Greek into English takes a judgment call that shapes belief or practice, marked ◆ in the text.</> },
+};
+
 export default function About({ catalog, book = bookBySlug('mark'), anchor, scroller }) {
   useEffect(() => {
     const el = anchor && anchor !== 'about' ? document.getElementById(anchor) : null;
@@ -128,6 +143,8 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
         <p>The comparison is made in Greek, not English. For each passage, the Greek words of two Gospels are lined up in order, matching identical word forms first and then the same word in another form (by dictionary entry). Very common words such as “the,” “and” and “but” only count when they sit next to other copied words, so coincidences don’t inflate the figures. The results are then mapped onto the BSB English through its word-by-word alignment.</p>
         <h3>The order of writing</h3>
         <p>Most scholars think Mark was written first. The most widely held view, the Two-Source Hypothesis, says Matthew and Luke each used Mark independently, plus a lost collection of sayings called Q. To see that view, choose Mark first, write Luke, and switch Matthew off as a source. Choosing Mark → Matthew → Luke with both sources on shows the Farrer hypothesis, argued by Mark Goodacre, in which Luke also knew Matthew. Other orders, such as the Griesbach hypothesis (Matthew → Luke → Mark), are there to explore too.</p>
+        <h3>Go deeper</h3>
+        <p>A menu above the columns opens three longer pages: <a href={gpFirstUrl()}>Which Gospel came first?</a>, the orders scholars have proposed and the evidence for each; <a href={gpQUrl()}>What about Q?</a>, the case for and against a lost source of sayings, measured in the Greek where it can be; and each writer’s choices, below.</p>
         <h3 id="about-choices">The writers’ choices</h3>
         <p>Each Gospel has a page of its author’s choices: what they kept from Mark, what they left out, what they wrote themselves, and how they reworded what they kept. What a writer chose not to copy says as much about their aims as what they added.</p>
         <p className="small">The counts come from the word-by-word comparison, section by section (the BSB’s headings), not from which stories the synopsis pairs: a section of Mark counts as kept when a writer reproduces at least a fifth of its words, and as partly kept from a tenth. Stories Matthew and Luke share without Mark, the material usually assigned to Q, are found by the phrases they share. The summaries of each writer’s themes are drafts of common scholarly readings, and every point links to its verses.</p>
@@ -137,17 +154,15 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
 
       <section id="about-study">
         <h2>Origins</h2>
-        <p>Origins gathers the questions that cross the whole New Testament. Each part opens passages in the reader with their manuscript evidence.</p>
-        <dl className="about-study">
-          <div><dt><a href={studyUrl('timeline')}>Timeline</a></dt><dd>When each book was probably written, when the surviving copies were made, and what was happening around them, from Jesus’ death to the Council of Carthage. Book dates follow Bart Ehrman’s estimates; mainstream scholarship broadly agrees, though some scholars date certain books earlier. Event dates are the usual historical estimates.</dd></div>
-          <div><dt><a href={studyUrl('threads')}>Themes</a></dt><dd>One theme followed through the books in the order they were written.</dd></div>
-          <div><dt><a href={studyUrl('tours')}>Variants</a></dt><dd>The best-known places where the manuscripts disagree, in sets you can step through one verse at a time, each with its evidence open.</dd></div>
-          <div><dt><a href={studyUrl('side-by-side')}>Side by side</a></dt><dd>Accounts of the same event set in columns, without commentary, so the differences speak for themselves.</dd></div>
-          <div><dt><a href={studyUrl('apocalypse')}>Apocalypse</a></dt><dd>The kind of writing behind Daniel, Mark 13 and Revelation: how to recognize it, who it was written for, whether Jesus was an apocalyptic prophet, and the main ways Revelation has been read. The genre’s traits follow John J. Collins’s definition.</dd></div>
-          <div><dt><a href={studyUrl('authorship')}>Authorship</a></dt><dd>What each book says about its writer, what early tradition added, and where scholars stand, for the Gospels, the general letters and Revelation. For the six letters in Paul’s name whose authorship is disputed there is measured evidence. The main measure is new vocabulary: many random 600-word samples of each letter, counting the words that appear nowhere in Paul’s undisputed letters. Equal samples matter, because long letters naturally use more rare words. Letters nobody thinks Paul wrote (Hebrews, James, 1 Peter, 1 John) give the baseline. Rates of marker words scholars point to are shown too. The standard style test on common words can’t separate Paul from those letters at these lengths, so it is reported only as a caution.</dd></div>
-          <div><dt><a href={studyUrl('canon')}>Canon</a></dt><dd>Which early lists and Bibles included which books, and which books were debated, from Marcion to the Syriac Peshitta, as summarized in Bruce Metzger’s <BookLink id="metzger-canon">The Canon of the New Testament</BookLink>, Lee McDonald’s <BookLink id="mcdonald">The Formation of the Biblical Canon</BookLink> and Bart Ehrman’s <BookLink id="lost-scriptures">Lost Scriptures</BookLink>.</dd></div>
-          <div><dt><a href={studyUrl('choices')}>Translation choices</a></dt><dd>Words where turning the Greek into English takes a judgment call that shapes belief or practice, marked ◆ in the text.</dd></div>
-        </dl>
+        <p>Origins gathers the questions that cross the whole New Testament, arranged by the question each answers: who wrote the books, when, where, what they said, and how they reached us. Each part opens passages in the reader with their manuscript evidence, and where scholars disagree, it sets out more than one side, with sources.</p>
+        {GROUPS.map((g) => (
+          <div key={g.id} className="about-q">
+            <h3>{g.label}</h3>
+            <dl className="about-study">
+              {g.sections.map((x) => <div key={x}><dt><a href={studyUrl(x)}>{STUDY_ABOUT[x].name}</a></dt><dd>{STUDY_ABOUT[x].text}</dd></div>)}
+            </dl>
+          </div>
+        ))}
       </section>
 
       <section id="about-reading-list">
