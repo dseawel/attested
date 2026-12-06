@@ -19,7 +19,7 @@ export default function ConfidenceStrip({ chapter, catalog }) {
           {words.map(({ v }, i) => <i key={i} className={papVerses.has(v) ? 'on' : undefined} />)}
         </div>
       )}
-      <div className="strip" aria-label="Confidence of every Greek word in this chapter, in order">
+      <div className="strip" aria-label="How well the early manuscripts attest every Greek word in this chapter, in order">
         {words.map(({ v, w }, i) => {
           const b = band(w.c);
           return (

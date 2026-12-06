@@ -59,6 +59,7 @@ export default function WordEvidence({ verse, word, catalog, place, pron = 'mode
         <br />
         {word.n} early witness{word.n === 1 ? '' : 'es'} preserve this spot
       </p>
+      <Variation covered={covered} word={word} />
       {covered.length > 0 && !covered.some(isPapyrus) && (() => {
         const first = [...covered].sort((a, z) => a.lo - z.lo)[0];
         return <p className="no-pap">No papyrus survives for this spot. The evidence here starts with {first.name} ({first.sig}), {first.date}.</p>;
@@ -242,5 +243,25 @@ export function WitnessName({ w }) {
     <a className="ms-link" href={`https://en.wikipedia.org/wiki/Special:Search?go=Go&search=${encodeURIComponent(t)}`} target="_blank" rel="noopener" title={`About ${w.name} on Wikipedia (opens a new tab)`}>
       {w.name}<span className="ms-ext" aria-hidden="true"> ↗</span>
     </a>
+  );
+}
+
+// What kind of difference the manuscripts show here, so a spelling wobble doesn't read like a missing word.
+function Variation({ covered, word }) {
+  if (!covered.length) return null;
+  const n = { spelling: 0, order: 0, form: 0, replaced: 0, omit: 0 };
+  for (const w of covered) { const st = statusFor(word, w.id).st; if (st in n) n[st]++; }
+  const parts = [];
+  if (n.omit) parts.push(`${n.omit} leave${n.omit === 1 ? 's' : ''} it out`);
+  if (n.replaced) parts.push(`${n.replaced} ha${n.replaced === 1 ? 's' : 've'} a different word`);
+  if (n.form) parts.push(`${n.form} use${n.form === 1 ? 's' : ''} another form of it`);
+  if (n.spelling) parts.push(`${n.spelling} spell${n.spelling === 1 ? 's' : ''} it differently`);
+  if (n.order) parts.push(`${n.order} put${n.order === 1 ? 's' : ''} it in another order`);
+  const kind = n.omit || n.replaced ? ['major', 'A different word, or none, in some copies'] : n.form ? ['form', 'Another form in some copies'] : n.spelling || n.order ? ['minor', 'Only spelling or word order differs'] : ['none', 'No variation'];
+  return (
+    <p className={`variation v-${kind[0]}`}>
+      <b>{kind[1]}.</b>{' '}
+      {parts.length ? <>Of the copies that preserve it, {parts.join(', ')}.</> : <>Every copy that preserves it has the same word.</>}
+    </p>
   );
 }

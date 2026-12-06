@@ -1726,9 +1726,6 @@ main:focus { outline: none; }
 .ol-toggle[aria-pressed='true'] .ol-sw { background: var(--tool-study); }
 .ol-toggle[aria-pressed='true'] .ol-sw::after { transform: translateX(11px); }
 
-/* Gospel Parallels: the passage's words as a strip, by source */
-.copy-strip { margin: 4px 0 10px; max-width: none; }
-.par-head.compact .copy-strip { display: none; }
 
 /* The passage list: which of your sources have each passage */
 .pk-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; border: 1.5px solid var(--c); box-sizing: border-box; }
@@ -1754,17 +1751,43 @@ main:focus { outline: none; }
 .dsel-face { font: inherit; }
 .nav .dsel select { width: 100%; }
 .dsel-face > * { flex: none; }
-/* hovering the strip: the verse under the pointer stands out, the rest fade */
-.copy-strip { overflow: visible; padding: 3px 0; height: 24px; box-sizing: content-box; }
-.copy-strip i { transition: opacity 0.12s, transform 0.12s; }
-.copy-strip.hov i { opacity: 0.3; }
-.copy-strip.hov i.on { opacity: 1; transform: scaleY(1.25); }
-.copy-strip-note { margin: -4px 0 8px; font-size: 13px; color: var(--mute); min-height: 1.4em; }
-.copy-strip-note b { color: var(--ink); font-weight: 600; }
-.par-head.compact .copy-strip-note { display: none; }
 /* The open passage list is wider than the field: it grows leftward from the field's right edge, over the other menus. */
 .picker { position: relative; }
 .picker-list { left: auto; right: 0; width: min(660px, calc(100vw - 32px)); min-width: 100%; }
 .picker-list li[role='option'] { grid-template-columns: 6.5em minmax(0, 1fr) auto; }
 .picker-list .picker-also { grid-column: 3; grid-row: 1; align-self: center; text-align: right; white-space: nowrap; }
 @media (max-width: 760px) { .picker-list li[role='option'] { grid-template-columns: 6.5em 1fr; } .picker-list .picker-also { grid-column: 2; grid-row: auto; text-align: left; white-space: normal; } }
+
+/* Gospel Parallels: a map of your page down its right edge, pinned in view while you read */
+.par-text-wrap { position: relative; }
+.vstrip { position: absolute; top: 0; bottom: 0; right: calc(-1 * var(--pr, 18px) + max(4px, calc(var(--pr, 18px) / 2 - 5px))); width: 10px; }
+.vs-map { position: sticky; top: calc(var(--top, 0px) + 16px); height: min(100%, calc(100vh - var(--top, 0px) - 32px)); }
+.vs-view { position: absolute; left: -4px; right: -4px; border: 1.5px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 5px; pointer-events: none; z-index: 1; transition: top 0.08s linear, height 0.08s linear; }
+.vs-verse { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; border-radius: 2px; overflow: visible; cursor: pointer; transition: opacity 0.12s, transform 0.12s; }
+.vs-verse i { flex: 1 1 0; min-height: 0; background: var(--line); }
+.vs-map.hov .vs-verse { opacity: 0.35; }
+.vs-map.hov .vs-verse.on { opacity: 1; transform: scaleX(1.6); z-index: 2; }
+.vs-label { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%) scaleX(0.625); transform-origin: right center; font: 600 12px var(--sans); color: var(--ink); background: var(--bg); padding: 2px 6px; border-radius: 6px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.15); white-space: nowrap; pointer-events: none; }
+.par-text .vs-hl { background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Gospel Parallels: the whole Gospel you're writing, passage by passage */
+.bookbar-wrap { margin: 10px 0 4px; }
+.bookbar { display: flex; align-items: stretch; height: 30px; gap: 1px; background: var(--bg); }
+.bb-p { position: relative; min-width: 1px; background: var(--line); display: flex; flex-direction: column; text-decoration: none; transition: opacity 0.12s; }
+.bb-p i { display: block; flex: none; }
+.bookbar.hov .bb-p { opacity: 0.45; }
+.bookbar.hov .bb-p.on, .bb-p.cur { opacity: 1; }
+.bb-p.cur::after { content: ''; position: absolute; left: -2px; right: -2px; top: -4px; bottom: -4px; border: 2px solid var(--ink); border-radius: 3px; pointer-events: none; }
+.bb-p:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+.bookbar-note { margin: 6px 0 0; font-size: 13px; color: var(--mute); min-height: 1.4em; }
+.bookbar-note b { color: var(--ink); font-weight: 600; }
+.par-head.compact .bookbar-wrap { display: none; }
+.par-hyp { margin: 0 0 8px; font-size: 13.5px; color: var(--mute); max-width: 80ch; }
+.par-head.compact .par-hyp { display: none; }
+
+/* Word evidence: what kind of difference the manuscripts show */
+.variation { margin: 6px 0 8px; font-size: 13.5px; line-height: 1.5; padding: 6px 10px; border-radius: 8px; background: var(--soft); }
+.variation b { font-weight: 600; }
+.variation.v-major b { color: var(--bad); }
+.variation.v-form b { color: var(--warn); }
+.variation.v-minor b, .variation.v-none b { color: var(--ok); }

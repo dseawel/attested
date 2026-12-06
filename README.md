@@ -2,7 +2,7 @@
 
 Read the New Testament the way historians read it. Three tools, at [attested.study](https://attested.study):
 
-- **New Testament**: read the BSB (or the Greek) and see the manuscript evidence beneath every word: the Greek behind it, a confidence score, and what each early manuscript actually says. All 27 books, with audio. Verses that Origins discusses carry small links to it (switchable).
+- **New Testament**: read the BSB (or the Greek) and see the manuscript evidence beneath every word: the Greek behind it, an attestation score (how early and how widely the manuscripts support it, not a probability that it's original), what kind of difference the manuscripts show, and what each early manuscript actually says. All 27 books, with audio. Verses that Origins discusses carry small links to it (switchable).
 - **Gospel Parallels**: sit at a Gospel writer's desk. Choose the Gospel you're writing (Matthew, Mark or Luke) and the order they were written in; your sources appear beside your text with every word you took from them highlighted, computed from the Greek. Covers the Synoptic passages, with a *Go deeper* menu: Which Gospel came first?, What about Q?, and each writer's choices.
 - **Origins**: the questions that cross the whole New Testament, arranged by the question each answers:
   - *Who wrote it?* Authorship: what each book says about its writer, tradition, and scholars; measured evidence for Paul's disputed letters.
@@ -95,7 +95,7 @@ Each chapter file (`mark-01.json`, `john-08.json`, …) has `verses`. A verse is
 
 ## Gospel Parallels data
 
-`pipeline/parallels.py` reads `pipeline/passages.json` (the table of parallel passages, from the gospelorigin project, adapted from Burton H. Throckmorton Jr., *Gospel Parallels: A Comparison of the Synoptic Gospels*, 5th ed., Thomas Nelson, 1992; only the passage divisions are used, none of the book's NRSV text) and the BSB's Greek, aligns the Greek of each pair of Gospels in a passage (identical forms first, then same Strong's number), and writes `public/data/parallels/`. Titles use the BSB's section heading where one begins at the passage, else the table's title. `src/lib/parallels.js` combines the pairs for the chosen writer and order.
+`pipeline/parallels.py` reads `pipeline/passages.json` (the table of parallel passages, from the gospelorigin project, adapted from Burton H. Throckmorton Jr., *Gospel Parallels: A Comparison of the Synoptic Gospels*, 5th ed., Thomas Nelson, 1992; only the passage divisions are used, none of the book's NRSV text) and the BSB's Greek, aligns the Greek of each pair of Gospels in a passage (identical forms first, then same Strong's number), and writes `public/data/parallels/`. Titles use the BSB's section heading where one begins at the passage, else the table's title. `src/lib/parallels.js` combines the pairs for the chosen writer and order. After it, `node scripts/gp-summary.mjs` writes `public/data/parallels/summary.json`: for every passage, writer and set of sources, how many words were copied, which feeds the whole-Gospel bar in the header.
 
 ## Translation data
 

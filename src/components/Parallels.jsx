@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { aboutUrl } from '../lib/reference.js';
+import { aboutUrl, gpFirstUrl } from '../lib/reference.js';
 import { useScrolledPast, useHasBeen, usePublishHeight, useSteadyHeader } from '../hooks/useScrolledPast.js';
 import Tooltip from './Tooltip.jsx';
 import Pager from './Pager.jsx';
@@ -7,7 +7,7 @@ import HeadMark from './HeadMark.jsx';
 import ShareButton from './ShareButton.jsx';
 import { shareUrl } from '../lib/share.js';
 import { useTooltip } from '../hooks/useTooltip.js';
-import { usePassage } from '../hooks/useData.js';
+import { usePassage, useJson } from '../hooks/useData.js';
 import { GOSPELS, orderById } from '../data/gospels.js';
 import { analyze, chunkMatch, pct, sourcesFor, wordMatch, passagesFor } from '../lib/parallels.js';
 import { bookBySlug, greekName } from '../data/books.js';
@@ -118,6 +118,8 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
           Passage divisions after Burton H. Throckmorton Jr., <BookLink id="throckmorton">Gospel Parallels</BookLink> (Thomas Nelson, 1992) · <a href={aboutUrl('parallels')}>How it works</a>
         </p>
         <Summary result={result} writer={writer} sources={sources} allSources={allSources} meta={meta} order={order} verses={passage.cols[writer]} />
+        <BookBar list={list} writer={writer} sources={sourcesFor(order, writer)} current={passageId}
+          go={(n) => go({ tool: 'parallels', passage: n, writer })} />
       </header>
 
       <div className="par-tabs seg" role="group" aria-label="Show column">
@@ -197,12 +199,17 @@ function Summary({ result, writer, sources, allSources, meta, order, verses }) {
     <>
       <p className="par-sum">
         {W.name} {meta.refs[writer]} has <b>{stats.total}</b> Greek words.
-        {sources.length ? <> <b>{stats.v}</b> ({pct(stats.v, stats.total)}%) are word for word from {names}, <b>{stats.e}</b> are adapted, and the rest are {W.name}’s own.</> : <> All sources are switched off.</>}
+        {sources.length ? <> <b>{stats.v}</b> ({pct(stats.v, stats.total)}%) are shared word for word with {names}, <b>{stats.e}</b> share a word in another form, and the rest are {W.name}’s own.</> : <> All sources are switched off.</>}
       </p>
-      {sources.length > 0 && <CopyStrip verses={verses} map={result.forWriter} writer={writer} />}
+      {sources.length > 0 && (
+        <p className="par-hyp">
+          Shared wording shows these Gospels are related, not who copied whom. In the order you chose ({order.label}), that means {W.name} took it from {names}.{' '}
+          <a href={gpFirstUrl()}>Which came first?</a>
+        </p>
+      )}
       <div className="par-key">
         {sources.map((s) => (
-          <span key={s}><i className="sw-copy" style={{ '--c': GOSPELS[s].color }} />word for word from {GOSPELS[s].name}</span>
+          <span key={s}><i className="sw-copy" style={{ '--c': GOSPELS[s].color }} />shared word for word with {GOSPELS[s].name}</span>
         ))}
         {sources.length > 1 && <span><i className="sw-both" style={{ '--c': GOSPELS[sources[0]].color, '--c2': GOSPELS[sources[1]].color }} />in both</span>}
         <span><i className="sw-adapt" />same word, changed form</span>
@@ -211,39 +218,108 @@ function Summary({ result, writer, sources, allSources, meta, order, verses }) {
   );
 }
 
-// Like the confidence strip over a chapter: one sliver per Greek word of the passage you're writing,
-// in order, colored by where it came from. Tap a sliver to go to its verse in your column.
-function CopyStrip({ verses, map, writer }) {
-  const [hv, setHv] = useState(null); // the verse under the pointer: its slivers stand out, the rest fade
-  const words = verses.flatMap((v) => v.words.map((w, gi) => ({ v, w, m: wordMatch(v, gi, map) })));
-  const key = (v) => `${v.c}:${v.v}`;
+// Across the top: the whole Gospel you're writing, passage by passage in its own order, each as wide as its
+// Greek, filled from the top with what it took from each source (word for word, then adapted) and gray for
+// the writer's own. The current passage is marked; click any other to go there.
+function BookBar({ list, writer, sources, current, go }) {
+  const { data: sum } = useJson('parallels/summary.json');
+  const [hv, setHv] = useState(null);
+  if (!sum || !list.length) return null;
+  const rows = list.map((p) => {
+    const r = sum[p.n]?.[writer];
+    const t = r?.t ?? 0;
+    const have = sources.filter((s) => p.refs[s]);
+    const c = have.length ? r?.[have.join('+')] ?? r?.[[...have].reverse().join('+')] : null;
+    // Bands from the top: first source, second source, both, adapted; the rest is the writer's own.
+    let parts = [];
+    if (c && have.length === 1) parts = [[have[0], c[0]], ['e', c[3]]];
+    else if (c) {
+      const [a, b] = r[have.join('+')] ? have : [...have].reverse();
+      parts = [[a, c[0]], [b, c[1]], ['both', c[2]], ['e', c[3]]];
+    }
+    const copied = parts.reduce((n, [k, x]) => n + (k === 'e' ? 0 : x), 0);
+    return { p, t, parts, have, copied };
+  });
+  const total = rows.reduce((n, r) => n + r.t, 0) || 1;
+  const cur = rows.find((r) => r.p.n === hv) ?? null;
+  const fill = (k) => (k === 'both' ? `linear-gradient(to right, ${GOSPELS[sources[0]]?.color} 50%, ${GOSPELS[sources[1]]?.color} 50%)`
+    : k === 'e' ? 'color-mix(in srgb, var(--ink) 22%, transparent)' : `color-mix(in srgb, ${GOSPELS[k].color} 85%, transparent)`);
+  return (
+    <div className="bookbar-wrap">
+      <div className={`bookbar${hv ? ' hov' : ''}`} onMouseLeave={() => setHv(null)} role="navigation" aria-label={`Every passage of ${GOSPELS[writer].name}`}>
+        {rows.map(({ p, t, parts }) => (
+          <a key={p.n} href={`#${p.n}`} className={`bb-p${p.n === current ? ' cur' : ''}${hv === p.n ? ' on' : ''}`} style={{ flexGrow: t || 1 }}
+            aria-label={`${p.refs[writer]} ${p.title}`} aria-current={p.n === current ? 'page' : undefined}
+            onMouseEnter={() => setHv(p.n)} onFocus={() => setHv(p.n)} onClick={(e) => { e.preventDefault(); go(p.n); }}>
+            {parts.map(([k, x]) => x > 0 && <i key={k} style={{ height: `${(100 * x) / (t || 1)}%`, background: fill(k) }} />)}
+          </a>
+        ))}
+      </div>
+      <p className="bookbar-note" aria-live="polite">
+        {cur
+          ? <><b>{cur.p.refs[writer]}</b> {cur.p.title}: {cur.have.length ? `${Math.round((100 * cur.copied) / (cur.t || 1))}% shared word for word with ${cur.have.map((s) => GOSPELS[s].name).join(' and ')}` : sources.length ? `only in ${GOSPELS[writer].name} among your sources` : 'no earlier Gospel in this order'}</>
+          : <>All of {GOSPELS[writer].name}, passage by passage{sources.length ? <>: the taller the color, the more was copied from {sources.map((s) => GOSPELS[s].name).join(' and ')}</> : null}. Click a passage to go there.</>}
+      </p>
+    </div>
+  );
+}
+
+// Down the right edge of your page, a map of the whole passage that stays in view as you read: one sliver
+// per Greek word, colored by where it came from, each verse sized to its share of the page. A frame marks
+// the part of the page on screen. Hover a verse to mark it in the text; click to go to it.
+function SideStrip({ verses, map, box, hv, setHv }) {
+  const [spans, setSpans] = useState([]); // each verse's place on the page, as a fraction of the page
+  const [view, setView] = useState(null); // the part of the page on screen, as fractions
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return undefined;
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      const H = rect.height || 1;
+      setSpans([...el.querySelectorAll('[data-vk]')].map((n) => {
+        const r = n.getClientRects();
+        return r.length ? { k: n.dataset.vk, y: (r[0].top - rect.top) / H, h: (r[r.length - 1].bottom - r[0].top) / H } : null;
+      }).filter(Boolean));
+    };
+    const onScroll = () => {
+      const rect = el.getBoundingClientRect();
+      const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 0;
+      const a = Math.max(0, (top - rect.top) / rect.height);
+      const b = Math.min(1, (window.innerHeight - rect.top) / rect.height);
+      setView(b > a ? { a, b } : null);
+    };
+    measure(); onScroll();
+    const ro = new ResizeObserver(() => { measure(); onScroll(); });
+    ro.observe(el);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { ro.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
+  }, [box, verses, map]);
   const look = (m) => {
     if (!m) return undefined;
     const c = GOSPELS[m.from?.[0]]?.color;
-    if (m.from?.length > 1) return { background: `linear-gradient(to bottom, ${c} 50%, ${GOSPELS[m.from[1]].color} 50%)` };
+    if (m.from?.length > 1) return { background: `linear-gradient(to right, ${c} 50%, ${GOSPELS[m.from[1]].color} 50%)` };
     return { background: `color-mix(in srgb, ${c} ${m.cls === 'v' ? 80 : 32}%, transparent)` };
   };
-  const jump = (v) => {
-    const col = document.querySelector(`.par-col[data-g="${writer}"]`);
-    const el = [...(col?.querySelectorAll('.vn') ?? [])].find((n) => n.textContent === key(v));
-    el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  };
-  // What the hovered verse holds, for the line under the strip.
-  const sel = hv && words.filter((x) => key(x.v) === hv);
-  const from = sel && Object.entries(sel.reduce((acc, x) => { if (x.m) for (const g of x.m.from ?? []) acc[g] = (acc[g] ?? 0) + 1; return acc; }, {}));
+  const go = (k) => box.current?.querySelector(`[data-vk="${k}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  const pct = (x) => `${(x * 100).toFixed(3)}%`;
   return (
-    <>
-      <div className={`strip copy-strip${hv ? ' hov' : ''}`} role="img" aria-label="Every Greek word of your passage, in order, colored by the source it was copied from"
-        onMouseLeave={() => setHv(null)}>
-        {words.map(({ v, w, m }, i) => (
-          <i key={i} className={hv === key(v) ? 'on' : undefined} style={look(m)} onMouseEnter={() => setHv(key(v))}
-            title={`${key(v)} ${w.g}${m ? (m.cls === 'v' ? ' · word for word' : ' · changed form') : ' · your own'}`} onClick={() => jump(v)} />
-        ))}
+    <div className="vstrip" aria-hidden="true">
+      <div className={`vs-map${hv ? ' hov' : ''}`} onMouseLeave={() => setHv(null)}>
+        {view && <span className="vs-view" style={{ top: pct(view.a), height: pct(view.b - view.a) }} />}
+        {spans.map((s) => {
+          const v = verses.find((x) => `${x.c}:${x.v}` === s.k);
+          if (!v) return null;
+          return (
+            <div key={s.k} className={`vs-verse${hv === s.k ? ' on' : ''}`} style={{ top: pct(s.y), height: pct(s.h) }}
+              onMouseEnter={() => setHv(s.k)} onClick={() => go(s.k)} title={`${s.k}: go to this verse`}>
+              {v.words.map((w, gi) => <i key={gi} style={look(wordMatch(v, gi, map))} />)}
+              {hv === s.k && <b className="vs-label">{s.k}</b>}
+            </div>
+          );
+        })}
       </div>
-      <p className="copy-strip-note" aria-hidden="true">
-        {sel ? <>Verse <b>{hv}</b>: {sel.length} words{from.length ? <>, {from.map(([g, n]) => `${n} from ${GOSPELS[g].name}`).join(', ')}</> : ', all your own'}. Click to go there.</> : '\u00a0'}
-      </p>
-    </>
+    </div>
   );
 }
 
@@ -259,14 +335,18 @@ function Column({ verses, map, gospel, isWriter, lang }) {
   const describe = (m) => {
     if (!m) return isWriter ? 'Your own words' : 'Not used by the writer';
     const from = isWriter ? m.from.map((s) => GOSPELS[s].name).join(' and ') : null;
-    if (m.cls === 'v') return isWriter ? `Word for word from ${from}${m.from.length > 1 ? ' (both have it)' : ''}` : 'Copied word for word';
-    return isWriter ? `Adapted from ${from} (same word, different form)` : 'Used, in a different form';
+    if (m.cls === 'v') return isWriter ? `Shared word for word with ${from}${m.from.length > 1 ? ' (both have it)' : ''}` : 'Shared word for word with the writer';
+    return isWriter ? `Same word as ${from}, in another form` : 'Shared with the writer, in another form';
   };
 
+  const box = useRef(null);
+  const [hv, setHv] = useState(null);
   return (
+    <div className="par-text-wrap" ref={box}>
+    {isWriter && <SideStrip verses={verses} map={map} box={box} hv={hv} setHv={setHv} />}
     <div className={`par-text${greek ? ' greek' : ''}`} lang={greek ? 'grc' : 'en'}>
       {verses.map((v) => (
-        <span key={`${v.c}:${v.v}`}>
+        <span key={`${v.c}:${v.v}`} data-vk={isWriter ? `${v.c}:${v.v}` : undefined} className={isWriter && hv === `${v.c}:${v.v}` ? 'vs-hl' : undefined}>
           <span className="vn">{v.c}:{v.v}</span>
           {greek
             ? v.words.map((w, gi) => {
@@ -300,6 +380,7 @@ function Column({ verses, map, gospel, isWriter, lang }) {
         </span>
       ))}
       <Tooltip state={tip.state} />
+    </div>
     </div>
   );
 }

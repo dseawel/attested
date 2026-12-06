@@ -69,7 +69,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
             <li><span className="u b-doubtful">red</span> under 50: doubtful; most early manuscripts read something else.</li>
             <li>No underline: 90 or above. Most words in the New Testament are read the same way by every early manuscript that survives.</li>
           </ul>
-          <p>Every word is shaded by how well the early manuscripts support it, and each chapter opens with its confidence strip and the manuscript timeline.</p>
+          <p>Every word is shaded by how well the early manuscripts support it, and each chapter opens with its attestation strip and the manuscript timeline.</p>
           <p>Hover over a word to see its Greek. Select it to open the evidence: each manuscript’s reading, oldest first, written in capitals as the scribe wrote it. Sacred names such as ΘΥ (God) carry the scribes’ overline.</p>
           <p>Small tinted links at the end of some verses point to where Origins discusses them: <b>+</b> a passage added later, <b>≠</b> a contradiction, <b>↺</b> a “fulfilled” prophecy, <b>◇</b> a theme. Switch them off with “Origins notes” above the text.</p>
           <p>Switch to <b lang="grc">Ἑλληνικά</b> to read the Greek itself. Hovering a Greek word shows its English, and “Show English under each word” turns the page into an interlinear. The Greek has no punctuation here, and neither did the earliest manuscripts.</p>
@@ -110,7 +110,14 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
         <p>Each witness that preserves the spot gets a weight. Older is heavier: weight = (600 − date) ÷ 400, kept between 0.25 and 1. Amulets, fragments and quotations in early writers count half, because they often quote loosely. Words lost to damage are left out, not counted against the word.</p>
         <p>The score is the weighted share of witnesses that read the word. Spelling differences and changes in word order still count as agreement; a different grammatical form counts half.</p>
         <WorkedExample catalog={catalog} />
-        <p className="small">What the score does not do yet: it doesn’t account for manuscripts that copy from one another, and it ignores internal evidence such as scribes’ habits. Professional editions weigh both. The ending of Mark (16:9–20) is the clearest case where the scholarly verdict is stronger than the score.</p>
+        <h3>What the score is, and what it isn’t</h3>
+        <p>The score measures <b>attestation</b>: how early and how widely the surviving manuscripts support a reading. It is not the probability that the author wrote that word, and it isn’t a verdict. Two things it can’t see:</p>
+        <ul>
+          <li><b>Which copies are independent.</b> Ten manuscripts copied from one lost ancestor are really one witness, while two from different families are two. The score counts each manuscript separately.</li>
+          <li><b>Which copy preserves the older reading.</b> A later manuscript can carry an early text, and an early one can carry a scribe’s change. Scholars also weigh internal evidence, such as which reading best explains how the others arose, and scribes’ habits.</li>
+        </ul>
+        <p>Professional editions weigh both, so where they and the score disagree, the editions deserve the benefit of the doubt. The ending of Mark (16:9–20) is the clearest case: see <a href={studyUrl('added', 'mark-ending')}>Added later</a>.</p>
+        <p>The score also doesn’t treat every difference the same. A spelling difference or a change of word order counts as agreement, so it doesn’t lower the score; a different form counts half; a different word, or a word left out, counts against it. Each word’s evidence says which kind of difference the manuscripts show.</p>
 
         <div id="about-editions">
           <h3>The printed editions</h3>
@@ -129,8 +136,8 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
           <p>All three tabs show the English of the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a> (BSB), a modern English translation.</p>
           <p>It is in the public domain, so the whole text can be shown freely. It is published with a word-by-word alignment to the Greek, which is what makes hovering over an English word possible. And it is a modern, readable translation.</p>
           <p className="callout">
-            <b>The score is about the Greek, not the English.</b> It measures how confident we can be that a Greek word is what the
-            author wrote. Whether the BSB translates that word well is a separate question that Attested does not try to answer.
+            <b>The score is about the Greek, not the English.</b> It measures how well the early manuscripts attest a Greek word.
+            Whether the BSB translates that word well is a separate question that Attested does not try to answer.
           </p>
         </div>
       </section>
@@ -139,10 +146,11 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
         <h2>Gospel Parallels</h2>
         <p>Matthew, Mark and Luke share so much wording that scholars agree one or more of them copied from another. Gospel Parallels lets you sit at a Gospel writer’s desk: choose the Gospel you are writing and the order the three were written in, and your sources appear beside your text, with every word you took from them highlighted.</p>
         <ul>
-          <li><b>Highlighted in a source’s color:</b> the identical Greek word, copied word for word.</li>
-          <li><b>Dotted underline:</b> the same word in a different form, such as a changed tense or case. An adaptation.</li>
+          <li><b>Highlighted in a source’s color:</b> the identical Greek word, shared word for word.</li>
+          <li><b>Dotted underline:</b> the same word in a different form, such as a changed tense or case.</li>
           <li><b>Unmarked:</b> the writer’s own words. In a source column, unmarked words are ones the writer left out.</li>
         </ul>
+        <p>Shared wording shows that the Gospels are related, but on its own it doesn’t show who copied whom: identical words would look the same whichever way the borrowing ran. That direction comes from the order you choose, which is a hypothesis. The highlights show what each order implies, so you can compare them.</p>
         <h3>How the overlap is found</h3>
         <p>The comparison is made in Greek, not English. For each passage, the Greek words of two Gospels are lined up in order, matching identical word forms first and then the same word in another form (by dictionary entry). Very common words such as “the,” “and” and “but” only count when they sit next to other copied words, so coincidences don’t inflate the figures. The results are then mapped onto the BSB English through its word-by-word alignment.</p>
         <h3>The order of writing</h3>

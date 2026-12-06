@@ -176,7 +176,7 @@ function englishTip(verse, chunk) {
     <>
       <div className="tip-g">{ids.map((i) => verse.words[i].g).join(' ')}</div>
       <div className="tip-m">{ids.map((i) => pronounce(verse.words[i].g)).join(' ')}</div>
-      <div>Confidence <b>{score ?? '—'}</b>{score != null && ' / 100'} · select for manuscripts</div>
+      <div>Attestation <b>{score ?? '—'}</b>{score != null && ' / 100'} · select for manuscripts</div>
     </>
   );
 }
@@ -187,7 +187,7 @@ function greekTip(word) {
     <>
       <div className="tip-m">{pronounce(word.g)}{word.l && <> · <span lang="grc">{word.l}</span></>}</div>
       <div className="tip-e">{e === '·' ? '(not translated)' : e === '…' ? '(part of a phrase)' : `“${e}”`}</div>
-      <div>Confidence <b>{word.c ?? '—'}</b>{word.c != null && ' / 100'} · select for manuscripts</div>
+      <div>Attestation <b>{word.c ?? '—'}</b>{word.c != null && ' / 100'} · select for manuscripts</div>
     </>
   );
 }
