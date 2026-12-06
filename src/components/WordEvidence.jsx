@@ -1,4 +1,5 @@
-import { wordUrl } from '../lib/reference.js';
+import { studyUrl, wordUrl } from '../lib/reference.js';
+import { msSlug } from '../data/manuscripts.js';
 import { openWithRendering } from './WordStudy.jsx';
 import { useState } from 'react';
 import ManuscriptLine from './ManuscriptLine.jsx';
@@ -236,14 +237,15 @@ function aboutTitle(w) {
   }
   return null;
 }
+// The manuscript's name opens its profile in Origins.
 export function WitnessName({ w }) {
+  return <a className="ms-link" href={studyUrl('manuscripts', msSlug(w))} title={`About ${w.name}: date, what survives, where it is now`}>{w.name}</a>;
+}
+// Wikipedia, on the profile page.
+export function WikiLink({ w }) {
   const t = aboutTitle(w);
-  if (!t) return <span>{w.name}</span>;
-  return (
-    <a className="ms-link" href={`https://en.wikipedia.org/wiki/Special:Search?go=Go&search=${encodeURIComponent(t)}`} target="_blank" rel="noopener" title={`About ${w.name} on Wikipedia (opens a new tab)`}>
-      {w.name}<span className="ms-ext" aria-hidden="true"> ↗</span>
-    </a>
-  );
+  if (!t) return null;
+  return <a href={`https://en.wikipedia.org/wiki/Special:Search?go=Go&search=${encodeURIComponent(t)}`} target="_blank" rel="noopener">About it on Wikipedia ↗</a>;
 }
 
 // What kind of difference the manuscripts show here, so a spelling wobble doesn't read like a missing word.

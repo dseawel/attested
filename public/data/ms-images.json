@@ -1,0 +1,711 @@
+{
+ "P1": {
+  "src": "ms-img/P1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Philadelphia,_Penn_Museum_Ms_Papyrus_1_(E2746)_recto_Matthew,_1-1%E2%80%939,12.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matthew, 1:1–9,12."
+ },
+ "P4": {
+  "src": "ms-img/P4.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris,_BnF_Ms_Supplement_Grec_1120_(Papyrus_4)_-_Fragment_D_Luke_6,_4%E2%80%9316.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Luke 6, 4–16"
+ },
+ "P5": {
+  "src": "ms-img/P5.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:London,_British_Library_Ms_Oxyrhynchus_208_(Papyrus_5)_verso_John_1,_23.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 1, 23"
+ },
+ "P17": {
+  "src": "ms-img/P17.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Camebrige,_Cambridge_University_Library_Ms_Add._5893_Papyrus_Oxyrhynchus_1078_(Papyrus_17)_verso_Hebrews_9,_15%E2%80%9319.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Hebrews 9, 15–19"
+ },
+ "P8": {
+  "src": "ms-img/P8.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berlin,_Staatliche_Museen_zu_Berlin_Ms_Papyrus_8683_(Papyrus_8)_Recto_Acts_4,_31%E2%80%9337;_6,_8-15.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Acts 4, 31–37"
+ },
+ "P6": {
+  "src": "ms-img/P6.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris,_BnF_Ms_Papyrus_Copte_379_(Papyrus_6)_recto_John_10,_1%E2%80%9310.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 10:1–10"
+ },
+ "P13": {
+  "src": "ms-img/P13.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:London,_British_Library_Ms_Inv._Nr._1532v_(Papyrus_13)_Fragment_1_recto_Hebrews_4,2-12.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Heb 4,2-12"
+ },
+ "P9": {
+  "src": "ms-img/P9.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cambridge_MA,_Harvard_Houghton_Library_MS_Gr_SM3736_-_P._Oxy._III_402_(Papyrus_9)_recto_1_John,_4,_11%E2%80%9312.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing 1 John, 4, 11–12"
+ },
+ "P19": {
+  "src": "ms-img/P19.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Bodleian_Library_MS_Gr._bib._d._6_(P)_-_P._Oxy._XI_1170_(Papyrus_19)_recto_Matthew_10,_32-11,5.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matthew 10, 32-11,5"
+ },
+ "P18": {
+  "src": "ms-img/P18.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:London,_British_Library_Ms_Papyrus_2053_-_POxy1079_(Papyrus_18)_verso_Revelation_1,_4%E2%80%937.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Revelation 1, 4–7"
+ },
+ "P15": {
+  "src": "ms-img/P15.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cairo_Egyptian_Museum,_Ms_Papyrus_Oxyrhynchus_1008_-_JE_47423_(Papyrus_15)_1_Corinthians_7,18%E2%80%938,4.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing 1 Corinthians 7,18–8,4"
+ },
+ "P20": {
+  "src": "ms-img/P20.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Princeton,_Ms_AM_4117_-_P.Oxy._IX_1171_(Papyrus_20)_verso_James_3,_3%E2%80%939.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing James 3, 3–9"
+ },
+ "P21": {
+  "src": "ms-img/P21.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Allentown_PA,_Muhlenberg_College_Ms_Theol._Pap._3_(Papyrus_21)_recto_Matthew_12,_24-26.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matthew 12:24-26"
+ },
+ "P22": {
+  "src": "ms-img/P22.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:University_of_Glasgow,_Ms_Gen_1026-13_-_P._Oxy._1228_(Papyrus_22)_recto_John_15,_25%E2%80%9316,2;_16,_21%E2%80%9332.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus 22 - Papyrus Oxyrhynchus 1228 - Glasgow University Library, MS Gen 1026/13 - Gospel of John 15:25–16:2.21–32"
+ },
+ "P23": {
+  "src": "ms-img/P23.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Urbana,_Spurlock_Museum_Ms_Oxyrhynchus_Papyrus,_P.Oxy_X_1229_(Papyrus_23)_verso_James_1,_10%E2%80%9312.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing James 1:10-12"
+ },
+ "P25": {
+  "src": "ms-img/P25.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berlin,_Staatliche_Museen_zu_Berlin_Ms_inv._16388_(Papyrus_25)_recto_Matthew_18,_32%E2%80%9334;_19,_1%E2%80%933.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matthew 18:32–34; 19:1–3"
+ },
+ "P30": {
+  "src": "ms-img/P30.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ghent,_University_Library_Ms_Inv._61_P._Oxy._1598_(Papyrus_30)_recto_1_Thess_5,_3;_5,_8-10;_5,_14-18;_5,_26-28.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing 1 Thess 5:3; 5:8-10; 5:14-18; 5:26-28"
+ },
+ "P32": {
+  "src": "ms-img/P32.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Manchester,_John_Rylands_University_Library_Ms_Gr._P_5_(Papyrus_32)_recto_Titus_1,_11-15.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Titus 1:11-15"
+ },
+ "P24": {
+  "src": "ms-img/P24.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:New_Heaven_CT,_Yale_Ms_P._Oxy_1230_RG_305_(Papyrus_24)_recto_Revelation_5,_5-8.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Revelation 5, 5-8"
+ },
+ "P27": {
+  "src": "ms-img/P27.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cambridge,_University_Library_Ms_Add._7211_-_P._Oxy._1355_(Papyrus_27)_recto_Romans_8,_12-27.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus excerpt of Romans 8:12-27"
+ },
+ "P28": {
+  "src": "ms-img/P28.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles_CA,_Private_Collection_Ms_P._Oxy._1596_(Papyrus_28)_verso_John_6,_8-12.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 6:8-12"
+ },
+ "P29": {
+  "src": "ms-img/P29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Bodleian_Library_MS._Gr._bib._g._4_(P)_P._Oxy._XIII_1597_(Papyrus_29)_recto_Acts_26,_20.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Acts 26, 20"
+ },
+ "P35": {
+  "src": "ms-img/P35.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Florence,_Biblioteca_Medicea_Laurenziana_PSI_I_1_(Papyrus_35)_recto_Matthew_25,_12-15.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matthew 25:12-15"
+ },
+ "P38": {
+  "src": "ms-img/P38.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ann_Arbor,_University_of_Michigan_Ms_P.Mich.inv._1571_(Papyrus_38)_recto_Acts_18,27_%E2%80%93_19,6.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Acts 18:27 – 19:6"
+ },
+ "P40": {
+  "src": "ms-img/P40.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Heidelberg,_Universit%C3%A4t_Heidelberg,_Institut_f%C3%BCr_Papyrologie_Ms_P._Heid._Inv._G_645_(Papyrus_40)_Plate_1_%E2%80%94_Fragments_a_%26_b_Romans_3,_21%E2%80%9326_recto.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing Romans 3:21–26"
+ },
+ "P39": {
+  "src": "ms-img/P39.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Washington,_DC,_Museum_of_the_Bible_Ms_PAP.000116_P.Oxy._1780_(Papyrus_39)_recto_John_8,_14%E2%80%9318.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 8:14–18"
+ },
+ "P51": {
+  "src": "ms-img/P51.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_University_of_Oxford,_Art,_Archaeology_and_Ancient_World_Library_Ms_P._Oxy._2157_(Papyrus_51)_recto_Gal_1,_2-10.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Galatians 1:2-10"
+ },
+ "P70": {
+  "src": "ms-img/P70.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Ashmolean_Museum_Ms_P._Oxy._2384_(Papyrus_70)_recto_Matt_11,_26-27.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matt 11:26-27"
+ },
+ "P47": {
+  "src": "ms-img/P47.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dublin,_Chester_Beatty_Ms_Chester_Beatty_III_Papyrus_47_fol._7r_Rev_13,16-14.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "page of the codex with text of Revelation 13:16-14:4"
+ },
+ "P37": {
+  "src": "ms-img/P37.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ann_Arbor,_University_of_Michigan_Ms_P.Mich.inv._1570_(Papyrus_37)_recto_Matt_26,_19-37.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matt:19-37"
+ },
+ "P48": {
+  "src": "ms-img/P48.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Florence,_Biblioteca_Medicea_Laurenziana_Ms_PSI_X_1165_(Papyrus_48)_recto_Acts_23,_25-29.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Acts 23:25-29"
+ },
+ "P45": {
+  "src": "ms-img/P45.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dublin,_Chester_Beatty_Ms_Papyrus_45_BP_I_ff.13-14_Luke_11.50-12.12;_12.18-37;_12.42-13.1;_13.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "The front side of folios 13 and 14 of a Greek papyrus manuscript of the Gospel of Luke containing verses 11:50–12:12 and 13:6-24, P. Chester Beatty I (Gregory-Aland no. P45)."
+ },
+ "P46": {
+  "src": "ms-img/P46.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ann_Arbor,_University_of_Michigan_P.Mich.inv._6238_(Papyrus_46)_fol._142r_-_2_Corinthians_11,33-12,9.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus 46 section containing 2 Corinthians 11,33-12,9"
+ },
+ "P53": {
+  "src": "ms-img/P53.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ann_Arbor,_University_of_Michigan_Ms_P.Mich.inv._6652_(Papyrus_53)_recto_Matt_26,_36-40.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matt 26:36-40"
+ },
+ "P49": {
+  "src": "ms-img/P49.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:New_Haven,_Yale_University_Library,_Beinecke_Library_Ms_P._CtYBR_inv._415_(Papyrus_49)_recto_Eph_4,_16-29.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing Ephesians 4: 16-29"
+ },
+ "0169": {
+  "src": "ms-img/0169.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_0169_Ap_3,12-4,1.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "page of the codex with fragment of Revelation 3:19-4:3"
+ },
+ "0185": {
+  "src": "ms-img/0185.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:G_39787_verso.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "uncial 0185 (Gregory-Aland), G 39787, 1 Cor 2:13-16; 2:1-3"
+ },
+ "0176": {
+  "src": "ms-img/0176.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_0176.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "fragment of Uncial 0176 with the text of Galatians 3:16 ff"
+ },
+ "0173": {
+  "src": "ms-img/0173.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_0173.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Uncial 0173 (Gregory-Aland); manuscript of the New Testament with text of James 1:25-27; 5th century"
+ },
+ "0228": {
+  "src": "ms-img/0228.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_0228_r.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Uncial 0228 recto manuscript of the New Testament (Hebrews 12)"
+ },
+ "P66": {
+  "src": "ms-img/P66.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Geneva,_Bodmer_Lab_Ms_Papyrus_66_(P.Bodmer_II_-_PB_2)_fol._1r.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Folio 1 recto from Papyrus 66 containing much of the Gospel of John lying on the other folios of the first four quires and some of the fifth quire"
+ },
+ "P71": {
+  "src": "ms-img/P71.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Ashmolean_Museum_Ms_P._Oxy._XXIV_2385_(Papyrus_71)_recto_Matt_19,_10-11.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matt 19:10-11"
+ },
+ "0308": {
+  "src": "ms-img/0308.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_0308_POxy_4500_recto.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "It is a small fragment of the text of the Revelation 11,15-16"
+ },
+ "P57": {
+  "src": "ms-img/P57.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vienna,_Austrian_National_Library_Pap._G._26020_(Papyrus_57)_recto_Acts_4,_36-5,_2.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Acts 4:8-5:2"
+ },
+ "P75": {
+  "src": "ms-img/P75.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vatican,_Apostolic_Library_Ms_Hanna_Papyrus_1_-_Papyrus_Bodmer_XIV%E2%80%93XV_(Papyrus_75)_fol_1B9r_Luke_14,_3-14.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus page containing Luke 14:3-14"
+ },
+ "P52": {
+  "src": "ms-img/P52.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Manchester,_John_Rylands_Library_Ms_Greek_P_457_(Papyrus_52)_recto_John_18,_31-33.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 18:31-33"
+ },
+ "P64": {
+  "src": "ms-img/P64.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Magdalen_College_MS_Gr_17_(Papyrus_64)_recto_Matthew_26,_7-8;_10;_14-15_copy.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing Matthew 26:7-8; 26:10, 26:14-15"
+ },
+ "P69": {
+  "src": "ms-img/P69.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P._Oxy_2383_(Papyrus_69)_recto_Luke_22,_41-48.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Luke 22:41-48"
+ },
+ "P95": {
+  "src": "ms-img/P95.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Florence,_Biblioteca_Medicea_Laurenziana_Ms_31_(Papyrus_95)_recto_John_5,_26-29.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 5:26-29"
+ },
+ "P90": {
+  "src": "ms-img/P90.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P._Oxy._3523_(Papyrus_90)_recto_John_18,_36-19,_1.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 18:36-19:1"
+ },
+ "P104": {
+  "src": "ms-img/P104.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXIV_4404_(Papyrus_104)_recto_Matt_21,_34-37.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matthew 21:34-37"
+ },
+ "P107": {
+  "src": "ms-img/P107.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXIV_4446_(Papyrus_107)_recto_John_17,_1-2.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 17:1-2"
+ },
+ "P102": {
+  "src": "ms-img/P102.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P.Oxy._LXIV_4402_(Papyrus_102)_recto_Matt_4,_11-12.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matt 4:11-12"
+ },
+ "P92": {
+  "src": "ms-img/P92.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cairo,_Egyptian_Museum_Ms_P._Narmuthis_inv._69.39a,_69.229a_(Papyrus_92)_front_and_recto_Eph_1,_11-13_(top-left);_19-21_(top-right);_2_Thess_1,_4-5_(bottom-left);_11-12_(bottom-right).jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing Ephesians 1:11-13 (top-left); 1:19-21 (top-right); 2 Thessalonians 1:4-5 (bottom-left); 1:11-12 (bottom-right)"
+ },
+ "P106": {
+  "src": "ms-img/P106.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXIV_4445_(Papyrus_106)_recto_John_1,_40-46.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 1:40-46"
+ },
+ "P109": {
+  "src": "ms-img/P109.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXIV_4448_(Papyrus_109)_recto_John_21,_18-20.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 21:18-20"
+ },
+ "P126": {
+  "src": "ms-img/P126.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Florence,_Papyrological_Institute_%22G._Vitelli%22_Ms_PSI_XV_1497_-_PSI_inv._2176_(Papyrus_126)_recto_Heb_13,_12-13.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Hebrews 13:12-13"
+ },
+ "P108": {
+  "src": "ms-img/P108.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXIV_4447_(Papyrus_108)_recto_John_17,_23-24.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 17:23-24"
+ },
+ "02": {
+  "src": "ms-img/02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Codex_Alexandrinus_f41v_-_Luke.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Folio 41v from the Codex Alexandrinus contains the end of the Gospel according to Luke with the decorative tailpiece found at the end of each book. Codex Alexandrinus (Gregory-Aland 02), Bible in four"
+ },
+ "029": {
+  "src": "ms-img/029.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Codex_Borgianus_Evangile_selon_Saint_Jean_3,10-17.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Codex Borgianus, Evangile selon Saint Jean 3,10-17"
+ },
+ "P88": {
+  "src": "ms-img/P88.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Milan,_Catholic_University_Ms_P._Med._Inv._Nr._69.24_(Papyrus_88)_bifolio_recto_Mark_2,_1-8;_20-26.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus bifolio containing Mark 2:1-8; 2:20-26"
+ },
+ "059": {
+  "src": "ms-img/059.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_059_(Mk_15,29-33).JPG",
+  "license": "Public domain",
+  "by": null,
+  "caption": "fragment of the codex with text of Mark 15:29-33"
+ },
+ "P98": {
+  "src": "ms-img/P98.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cairo,_French_Institute_for_Oriental_Archaeology_Ms_P._IFAO_inv._237b_(Papyrus_98)_recto_Rev_1,_13-2,_1.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing Rev 1:13-2:1"
+ },
+ "0181": {
+  "src": "ms-img/0181.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_0181_r_Lk_9,59-10,5.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "side recto of the fragment with the text of Luke 9:59-10:5"
+ },
+ "P137": {
+  "src": "ms-img/P137.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P._Oxy_LXXXIII_5345_(Papyrus_137)_recto_Mark_1,_7-9_(left)_verso_Mark_1,_16-18_(right).jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Mark 1, 7-9; 16-18"
+ },
+ "P89": {
+  "src": "ms-img/P89.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Florence,_Biblioteca_Medicea_Laurenziana_Ms_PFlor._292_-_PLaur._IV_142_(Papyrus_89)_recto_Heb_6,_16-17.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing Heb 6:16-17"
+ },
+ "0171": {
+  "src": "ms-img/0171.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_0171,_PSI_2.124_%2B_PSI_1.2_recto.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "fragments a and b (recto) of the codex 0171, with the text of Luke 22:44-50"
+ },
+ "03": {
+  "src": "ms-img/03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Codex_Vaticanus_B,_2Thess._3,11-18,_Hebr._1,1-2,2.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "A portion of the Greek Uncial MS. Codex Vaticanus, from the Vatican Library. This image shows passages from 2 Thessalonians 3:11-18 and Hebrews 1:1-2:2."
+ },
+ "01": {
+  "src": "ms-img/01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sinaiticus_text.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": null
+ },
+ "P113": {
+  "src": "ms-img/P113.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXIV_4497_(Papyrus_113)_recto_Rom_2,_12-13.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Romans 2:12-13"
+ },
+ "P115": {
+  "src": "ms-img/P115.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXIV_4499_(Papyrus_115)_Plate_1_recto_Rev_1,1%E2%80%933;_2,1%E2%80%933;_2,4%E2%80%933;_2,27%E2%80%9329;_5,8%E2%80%939;_8,3%E2%80%938;_8,11%E2%80%9313.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing Rev 1,1–3; 2,1–3; 2,4–3; 2,27–29; 5,8–9; 8,3–8; 8,11–13"
+ },
+ "057": {
+  "src": "ms-img/057.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_057_(GA).jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Codex 057 (Gregory-Aland), manuscript of the New Testament"
+ },
+ "0162": {
+  "src": "ms-img/0162.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fragment_of_the_Gospel_of_St._John_2-11-22_MET_sf09-182-43s2.jpg",
+  "license": "CC0",
+  "by": null,
+  "caption": "Egyptian; Manuscript leaf; Papyrus"
+ },
+ "P91": {
+  "src": "ms-img/P91.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sydney,_Macquarie_University_Ms_Inv._360_(Papyrus_91)_recto_and_verso_Acts_2,_30-37;_2,_46-3,_2.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing Acts 2:30-37 (right); and 2:46-3:2 (left)"
+ },
+ "P100": {
+  "src": "ms-img/P100.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P._Oxy._4449_(Papyrus_100)_recto_Jas_3,_13-4,_4.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing James 3:13-4:4"
+ },
+ "P116": {
+  "src": "ms-img/P116.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vienna,_Austrian_National_Library_Ms_P._Vindob._G_42417_(Papyrus_116)_recto_Heb_2,_9-11.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Hebrews 2:9-11"
+ },
+ "P118": {
+  "src": "ms-img/P118.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cologne,_University_Seminar_for_Egyptology_Ms_P.inv._10311r_(Papyrus_118)_recto_Rom_15,_26-27;_15,_32-16,_1.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing Romans 15:26-27, 15:32-16:1"
+ },
+ "P120": {
+  "src": "ms-img/P120.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P._Oxy._4803_(Papyrus_120)_recto_John_1,_25-28;_33-34.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing John 1:25-28, 1:33-34"
+ },
+ "0189": {
+  "src": "ms-img/0189.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berlin,_Staatliche_Museen_zu_Berlin_MS_Uncial_8683_recto_Acts_5,_3%E2%80%9311.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Oldest parchment manuscript page of the New Testament containing Acts 5, 3–11."
+ },
+ "P111": {
+  "src": "ms-img/P111.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXIV_4495_(Papyrus_111)_recto_Luke_17,_11-13.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Luke 17:11-13"
+ },
+ "P110": {
+  "src": "ms-img/P110.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXIV_4494_(Papyrus_110)_recto_Matt_10,_13-14.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matt 10:13-14"
+ },
+ "P117": {
+  "src": "ms-img/P117.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hamburg,_State_and_University_Library_Ms_P._Hamb._Inv._NS_1002_(Papyrus_117)_recto_2_Cor_7,_6-8.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing 2 Corinthians 7:6-8"
+ },
+ "P72": {
+  "src": "ms-img/P72.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vatican,_Apostolic_Library_Ms_Papyrus_Bodmer_VIII_2_(Papyrus_72)_Ending_of_1_Peter_-_Beginning_of_2_Peter.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus bifolio containing the ending of 1 Peter and the beginning of Second Peter"
+ },
+ "P122": {
+  "src": "ms-img/P122.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P._Oxy_4806_(Papyrus_122)_recto_John_21,_11-14.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 21:11-14"
+ },
+ "P121": {
+  "src": "ms-img/P121.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P._Oxy_4805_(Papyrus_121)_recto_John_19,_17-18.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing John 19:17-18"
+ },
+ "P123": {
+  "src": "ms-img/P123.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P._Oxy_4844_(Papyrus_123)_recto_1_Cor_14,_31-34.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing 1 Corinthians 14:31-34"
+ },
+ "P77": {
+  "src": "ms-img/P77.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P.Oxy._XXXIV_2683_(Papyrus_77)_recto_Matt_22,_30-34.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragments containing Matthew 22:30-34"
+ },
+ "0252": {
+  "src": "ms-img/0252.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:P._Monts._Roca_inv._no_6_verte.png",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Uncial 0252 (Gregory-Aland), manuscript of the New Testament"
+ },
+ "P125": {
+  "src": "ms-img/P125.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P._Oxy_4934_(Papyrus_125)_recto_1_Peter_1,_23-2,_5.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing 1 Peter 1:23-2:5"
+ },
+ "P81": {
+  "src": "ms-img/P81.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Trieste,_Property_S._Daris_Ms_Papyrus_No_2_(Papyrus_81)_recto_1_Peter_3,_4-12.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing 1 Peter 3:4-12"
+ },
+ "05": {
+  "src": "ms-img/05.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Codex_Bezae_-_Greek_Luke_23-47_to_24-1_(The_S.S._Teacher%27s_Edition-The_Holy_Bible_-_Plate_XXV).jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "a 19th-century engraved facsimile of a page, not a photograph",
+  "note": "A 19th-century engraved copy of a page, not a photograph."
+ },
+ "04": {
+  "src": "ms-img/04.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Codex_ephremi_(The_S.S._Teacher%27s_Edition-The_Holy_Bible_-_Plate_XXIV).jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "a 19th-century engraved facsimile of a page, not a photograph",
+  "note": "A 19th-century engraved copy of a page, not a photograph."
+ },
+ "P101": {
+  "src": "ms-img/P101.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_P._Oxy._4401_(Papyrus_101)_recto_-_Matt_3,_10-12.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment of Matthew 3:10-12"
+ },
+ "P82": {
+  "src": "ms-img/P82.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Strasbourg,_National_and_University_Library_Ms_P._Gr._2677_(Papyrus_82)_recto_Luke_7,_32-34.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment Luke 7:32-34"
+ },
+ "P86": {
+  "src": "ms-img/P86.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:University_of_Cologne,_Institute_of_Archaeology_Ms_P.inv._05516_(Papyrus_86)_recto_Matt_5,_13-16.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Matt 5:13-16"
+ },
+ "P87": {
+  "src": "ms-img/P87.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cologne,_Uni_K%C3%B6ln_Ms_Papyrus_12_recto_Philemon_13-15.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Early 3rd-century papyrus fragment containing Paul's letter to Philemon 13-15"
+ },
+ "0207": {
+  "src": "ms-img/0207.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:GA_0207_recto.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "side recto"
+ },
+ "0232": {
+  "src": "ms-img/0232.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_0232_recto.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Manuscript of the New Testament with the text of the Second Epistle of John 1-5"
+ },
+ "P114": {
+  "src": "ms-img/P114.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oxford,_Sackler_Library_Ms_LXIV_4498_(Papyrus_114)_recto_Heb_1,_7-12.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Papyrus fragment containing Hebrews 1:7-12"
+ },
+ "0221": {
+  "src": "ms-img/0221.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_0221_recto_%26_verso.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "Uncial 0221 (Gregory-Aland) recto &amp; verso with the text of Epistle to the Romans 5:16-17.19.21-6:3"
+ },
+ "0220": {
+  "src": "ms-img/0220.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncial_0220_Rom-4.23-5.3.jpg",
+  "license": "Public domain",
+  "by": null,
+  "caption": "manuscript of the Epistle to the Romans (fragment)"
+ }
+}

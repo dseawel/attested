@@ -205,6 +205,11 @@ const { ADDITIONS } = await import('../src/data/additions.js');
 const { PROPHECIES } = await import('../src/data/prophecies.js');
 const colRef = (col) => `${NAMES[col.book] ?? col.book} ${col.ranges.map(rangeLabel).join(', ')}`;
 const accountDesc = (a) => `${a.title} in ${a.cols.map(colRef).join(', ')}, side by side with no commentary. See what the accounts share and where they differ, word by word in the Greek.`;
+const { PROFILES, placesOf, dating, msSlug } = await import('../src/data/manuscripts.js');
+const msCatalog = JSON.parse(readFileSync(join(dist, 'data/witnesses.json'), 'utf8')).witnesses.sort((a, z) => a.mid - z.mid || a.lo - z.lo);
+const msCov = JSON.parse(readFileSync(join(dist, 'data/ms-coverage.json'), 'utf8')).ms;
+const { BOOKS: MS_BOOKS } = await import('../src/data/books.js');
+const bookName = (slug) => MS_BOOKS.find((b) => b.slug === slug)?.name ?? slug;
 const STUDY = [
   ['', 'Origins of the New Testament', 'Who wrote the books, when and where, what they said, and how they reached us: authorship, a timeline, maps, themes, conflicting accounts side by side, apocalyptic writing, the canon, famous variants and translation choices.'],
   ['/timeline', 'The New Testament on a timeline', 'Every book of the New Testament, in the order printed in Bibles or in the order they were probably written.'],
@@ -216,18 +221,31 @@ const STUDY = [
   ['/prophecy', 'Prophecy fulfilled? Matthew’s prophecies in context', 'Where Matthew says something happened “to fulfill” a prophet, set beside what the Old Testament passage says in its own setting: Isaiah 7:14, Hosea 11:1, Jeremiah 31:15, Zechariah 9:9 and more.'],
   ['/apocalypse', 'What is an apocalypse? Daniel, Revelation and the end-time passages', 'What makes a book an apocalypse, where the genre appears in and around the New Testament, who it was written for, whether Jesus was an apocalyptic prophet, and how Revelation has been read.'],
   ['/authorship', 'Who wrote the New Testament? Gospels, Paul’s letters, the other letters and Revelation', 'What each book says about its writer, what early tradition added, and where scholars stand today.'],
+  ['/manuscripts', 'Early New Testament manuscripts: dates, what survives, where they are now', 'Every early copy and quotation the evidence in Attested comes from, from Papyrus 52 to Codex Sinaiticus: how each is dated, what survives of it, where it was found and where it is kept.'],
   ['/added-later', 'Added later: passages the earliest manuscripts don’t have', 'The ending of Mark, the woman caught in adultery, the Trinity verse in 1 John and more: the forms each takes in the manuscripts, when it first appears, and what scholars conclude.'],
   ['/canon', 'The New Testament canon: which early lists included which books', 'Marcion, the Muratorian Fragment, Eusebius, Athanasius, the great codices and the Syriac Bible: which books each included, and which books were debated.'],
   ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
 ];
 for (const [sub, t, d] of STUDY) {
-  const list = sub === '/prophecy' ? `<ul>${PROPHECIES.map((x) => `<li><a href="/origins/prophecy/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`
+  const list = sub === '/manuscripts' ? `<ul>${msCatalog.map((w) => `<li><a href="/origins/manuscripts/${msSlug(w)}">${esc(w.name)}</a>, ${esc(w.date)}</li>`).join('')}</ul>`
+    : sub === '/prophecy' ? `<ul>${PROPHECIES.map((x) => `<li><a href="/origins/prophecy/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`
     : sub === '/added-later' ? `<ul>${ADDITIONS.map((x) => `<li><a href="/origins/added-later/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`
     : sub === '/contradictions' ? `<ul>${CONTRADICTIONS.map((x) => `<li><a href="/origins/contradictions/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`
     : sub === '/themes' ? `<ul>${THREADS.map((t) => `<li><a href="/origins/themes/${t.id}">${esc(t.title)}</a></li>`).join('')}</ul>`
     : sub === '/side-by-side' ? `<ul>${ACCOUNTS.map((a) => `<li><a href="/origins/side-by-side/${a.id}">${esc(a.title)}</a> (${esc(a.cols.map(colRef).join(' · '))})</li>`).join('')}</ul>` : '';
   page({ path: `/origins${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>${list}` });
   urls.push(`/origins${sub}`);
+}
+// Each manuscript: its own page.
+for (const w of msCatalog) {
+  const p = PROFILES[w.id] ?? {};
+  const { found, now } = placesOf(w);
+  const n = msCov[w.id]?.n ?? 0;
+  const books = Object.keys(msCov[w.id]?.b ?? {}).map(bookName);
+  const facts = [`Date: ${w.date}. ${p.date ?? dating(w)}`, `What survives: ${n} verse${n === 1 ? '' : 's'}${books.length ? ` of ${books.join(', ')}` : ''}.`, found && `Found: ${found}`, now && `Kept now: ${now}`].filter(Boolean);
+  const body = `${nav}<h1>${esc(w.name)}</h1><p>${esc(w.kind)}</p>${p.about ? `<p>${esc(p.about)}</p>` : ''}<ul>${facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`;
+  page({ path: `/origins/manuscripts/${msSlug(w)}`, title: `${w.name} · Manuscripts · Attested`, description: `${w.name}, ${w.date}. ${facts.slice(1).join(' ')}`.slice(0, 300), body });
+  urls.push(`/origins/manuscripts/${msSlug(w)}`);
 }
 // Each prophecy: its own page.
 for (const x of PROPHECIES) {

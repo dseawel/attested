@@ -13,6 +13,7 @@ import Apocalypse from './Apocalypse.jsx';
 import Contradictions from './Contradictions.jsx';
 import AddedLater from './AddedLater.jsx';
 import Prophecy from './Prophecy.jsx';
+import Manuscripts from './Manuscripts.jsx';
 import Maps from './Maps.jsx';
 import Canon from './Canon.jsx';
 import BigTimeline from './BigTimeline.jsx';
@@ -121,6 +122,9 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       </section>
       <section id="study-added" className="threads study-sec" aria-labelledby="added-h">
         <AddedLater item={section === 'added' ? item : null} />
+      </section>
+      <section id="study-manuscripts" className="threads study-sec" aria-labelledby="manuscripts-h">
+        <Manuscripts item={section === 'manuscripts' ? item : null} />
       </section>
       {onTour && (
         <section id="study-tours" className="threads study-sec" aria-labelledby="tours-h">

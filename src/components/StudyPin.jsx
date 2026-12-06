@@ -8,6 +8,8 @@ import { CONTRADICTIONS } from '../data/contradictions.js';
 import { ADDITIONS } from '../data/additions.js';
 import { PROPHECIES } from '../data/prophecies.js';
 import { studyUrl } from '../lib/reference.js';
+import { useCatalog } from '../hooks/useData.js';
+import { msSlug } from '../data/manuscripts.js';
 import { useMedia } from '../hooks/useMedia.js';
 import { useScrolledPast } from '../hooks/useScrolledPast.js';
 
@@ -22,7 +24,9 @@ export default function StudyPin({ section, item, order, setOrder }) {
   const [open, setOpen] = useState(false);
   const show = phone && past;
   // Reading one theme or one account: its name, and the list of the others.
-  const LISTS = { threads: THREADS, 'side-by-side': ACCOUNTS, contradictions: CONTRADICTIONS, added: ADDITIONS, prophecy: PROPHECIES };
+  const { data: catalog } = useCatalog();
+  const MSS = catalog ? [...catalog.witnesses].sort((a, z) => a.mid - z.mid || a.lo - z.lo).map((w) => ({ id: msSlug(w), title: `${w.sig} ${w.name}`, short: w.sig })) : [];
+  const LISTS = { manuscripts: MSS, threads: THREADS, 'side-by-side': ACCOUNTS, contradictions: CONTRADICTIONS, added: ADDITIONS, prophecy: PROPHECIES };
   const list = here === section ? LISTS[section] : null;
   const theme = list?.find((t) => t.id === item) ?? null;
   useEffect(() => { if (!show) setOpen(false); }, [show]);
@@ -54,7 +58,7 @@ export default function StudyPin({ section, item, order, setOrder }) {
                 : <a href={studyUrl(section, t.id)} onClick={() => setOpen(false)}>{t.title}</a>}
             </li>
           ))}
-          <li className="pin-all"><a href={studyUrl(section)} onClick={() => setOpen(false)}>{{ threads: 'All themes', 'side-by-side': 'All accounts', contradictions: 'All contradictions', added: 'All additions', prophecy: 'All prophecies' }[section]}</a></li>
+          <li className="pin-all"><a href={studyUrl(section)} onClick={() => setOpen(false)}>{{ threads: 'All themes', 'side-by-side': 'All accounts', contradictions: 'All contradictions', added: 'All additions', prophecy: 'All prophecies', manuscripts: 'All manuscripts' }[section]}</a></li>
         </ul>
       )}
       {open && !theme && (
