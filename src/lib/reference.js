@@ -77,7 +77,7 @@ export function refToHash(ref) {
   if (ref.tool === 'study') {
     let h = '#origins';
     if (ref.section) h += `-${STUDY_SLUG[ref.section] ?? ref.section}`;
-    if (ref.section === 'side-by-side' && ref.item) h += `-${ref.item}`;
+    if ((ref.section === 'side-by-side' || ref.section === 'threads') && ref.item) h += `-${ref.item}`;
     return h;
   }
   if (ref.profile) return `#profile-${WRITER_SLUG[ref.profile]}`;
@@ -105,8 +105,8 @@ export function hashToRef(hash) {
   if (wd) return { tool: 'text', word: wd[1] };
   if (h === 'study-q' || h === 'origins-q') return { tool: 'parallels', q: true }; // Q moved to Gospel Parallels
   // Origins was once called Study: old #study addresses still open it.
-  const st = h.match(/^(?:origins|study)(?:-(side-by-side)(?:-([a-z0-9-]+))?|-([a-z-]+))?$/);
-  if (st) return { tool: 'study', section: st[1] ?? studySection(st[3]), item: st[2] ?? null };
+  const st = h.match(/^(?:origins|study)(?:-(side-by-side|themes|threads)(?:-([a-z0-9-]+))?|-([a-z-]+))?$/);
+  if (st) return { tool: 'study', section: st[1] ? studySection(st[1]) : studySection(st[3]), item: st[2] ?? null };
   // A writer's profile: #profile-luke
   if (h === 'gp-q') return { tool: 'parallels', q: true };
   if (h === 'gp-first') return { tool: 'parallels', first: true };
@@ -152,7 +152,7 @@ export function refToPath(ref) {
   if (ref.tool === 'study') {
     let p = '/origins';
     if (ref.section) p += `/${STUDY_SLUG[ref.section] ?? ref.section}`;
-    if (ref.section === 'side-by-side' && ref.item) p += `/${ref.item}`;
+    if ((ref.section === 'side-by-side' || ref.section === 'threads') && ref.item) p += `/${ref.item}`;
     return p;
   }
   if (ref.profile) return `/gp/profile/${WRITER_SLUG[ref.profile]}`;
@@ -182,7 +182,7 @@ export function pathToRef(pathname, hash = '') {
   if (parts[0] === 'word' && /^\d+$/.test(parts[1] ?? '')) return { tool: 'text', word: String(Number(parts[1])) };
   if (parts[0] === 'study' || parts[0] === 'origins') parts[0] = 'origins'; // Origins was once called Study
   if (parts[0] === 'origins' && parts[1] === 'q') return { tool: 'parallels', q: true }; // Q moved to Gospel Parallels
-  if (parts[0] === 'origins') return { tool: 'study', section: studySection(parts[1]), item: parts[1] === 'side-by-side' ? parts[2] ?? null : null };
+  if (parts[0] === 'origins') return { tool: 'study', section: studySection(parts[1]), item: ['side-by-side', 'themes', 'threads'].includes(parts[1]) ? parts[2] ?? null : null };
   if (parts[0] === 'gp' && parts[1] === 'q') return { tool: 'parallels', q: true };
   if (parts[0] === 'gp' && parts[1] === 'first') return { tool: 'parallels', first: true };
   if (parts[0] === 'gp' && parts[1] === 'profile' && WRITERS[parts[2]]) return { tool: 'parallels', profile: WRITERS[parts[2]] };

@@ -199,6 +199,7 @@ for (const w of ['mk', 'mt', 'lk']) {
 
 // The Study tool: one page, with an address for each section and each side-by-side account.
 const { ACCOUNTS } = await import('../src/data/accounts.js');
+const { THREADS } = await import('../src/data/threads.js');
 const colRef = (col) => `${NAMES[col.book] ?? col.book} ${col.ranges.map(rangeLabel).join(', ')}`;
 const accountDesc = (a) => `${a.title} in ${a.cols.map(colRef).join(', ')}, side by side with no commentary. See what the accounts share and where they differ, word by word in the Greek.`;
 const STUDY = [
@@ -214,9 +215,16 @@ const STUDY = [
   ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
 ];
 for (const [sub, t, d] of STUDY) {
-  const list = sub === '/side-by-side' ? `<ul>${ACCOUNTS.map((a) => `<li><a href="/origins/side-by-side/${a.id}">${esc(a.title)}</a> (${esc(a.cols.map(colRef).join(' · '))})</li>`).join('')}</ul>` : '';
+  const list = sub === '/themes' ? `<ul>${THREADS.map((t) => `<li><a href="/origins/themes/${t.id}">${esc(t.title)}</a></li>`).join('')}</ul>`
+    : sub === '/side-by-side' ? `<ul>${ACCOUNTS.map((a) => `<li><a href="/origins/side-by-side/${a.id}">${esc(a.title)}</a> (${esc(a.cols.map(colRef).join(' · '))})</li>`).join('')}</ul>` : '';
   page({ path: `/origins${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>${list}` });
   urls.push(`/origins${sub}`);
+}
+// Each theme: its own page, with the passages in order.
+for (const t of THREADS) {
+  const body = `${nav}<h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p><ul>${t.stops.map((s) => `<li><a href="/${s.slug}/${s.chapter}">${esc(s.slug)} ${s.chapter}:${s.from}${s.to > s.from ? `–${s.to}` : ''}</a>: ${esc(s.says)}</li>`).join('')}</ul>`;
+  page({ path: `/origins/themes/${t.id}`, title: `${t.title} · Themes · Attested`, description: t.intro.slice(0, 300), body });
+  urls.push(`/origins/themes/${t.id}`);
 }
 // "What about Q?" lives in Gospel Parallels (it moved there from Origins, then called Study; /study/q redirects).
 {

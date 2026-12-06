@@ -6,6 +6,7 @@ import { refToUrl, studyUrl } from '../lib/reference.js';
 import { sharedCounts, wordMark } from '../lib/compare.js';
 import ShareButton from './ShareButton.jsx';
 import { shareUrl } from '../lib/share.js';
+import ItemHead from './ItemHead.jsx';
 
 const NAME = { matthew: 'Matthew', mark: 'Mark', luke: 'Luke', john: 'John', acts: 'Acts' };
 const file = (slug, c) => `${slug}-${String(c).padStart(2, '0')}.json`;
@@ -17,9 +18,24 @@ export default function SideBySide({ item, lang }) {
   const account = item ? accountById(item) : null;
   return (
     <>
-      <h2 id="sbs-h">Side by side</h2>
-      {account ? <Account account={account} lang={lang} /> : (
+      {account ? (
         <>
+          <ItemHead id="sbs-h" label="Side by side" listHref={studyUrl('side-by-side')} allLabel="All accounts" title={account.title} current={account.id}
+            items={ACCOUNTS.map((a) => ({ id: a.id, title: a.title, href: studyUrl('side-by-side', a.id) }))}
+            share={<ShareButton
+              label={`Share ${account.title}, side by side`}
+              get={() => ({
+                title: `${account.title}, side by side · Attested`,
+                text: `${account.title}: ${account.cols.map(colLabel).join(', ')}, side by side with no commentary:`,
+                url: shareUrl({ tool: 'study', section: 'side-by-side', item: account.id }),
+              })}
+            />} />
+          <p className="sbs-back"><a href={studyUrl('side-by-side')}>← All accounts</a></p>
+          <Account account={account} lang={lang} />
+        </>
+      ) : (
+        <>
+          <h2 id="sbs-h">Side by side</h2>
           <p className="books-sub">Accounts of the same event, in columns, with nothing added. Read them and see what you notice.</p>
           <ul className="sbs-list">
             {ACCOUNTS.map((a) => (
@@ -54,18 +70,6 @@ function Account({ account, lang }) {
   };
   return (
     <div className="sbs-account">
-      <p className="sbs-back"><a href={studyUrl('side-by-side')}>← All accounts</a></p>
-      <div className="sbs-title-row">
-        <h3 className="sbs-title">{account.title}</h3>
-        <ShareButton
-          label={`Share ${account.title}, side by side`}
-          get={() => ({
-            title: `${account.title}, side by side · Attested`,
-            text: `${account.title}: ${account.cols.map(colLabel).join(', ')}, side by side with no commentary:`,
-            url: shareUrl({ tool: 'study', section: 'side-by-side', item: account.id }),
-          })}
-        />
-      </div>
       {loaded.error && <p className="failure">Couldn’t load the text. Check your connection and reload the page.</p>}
       {!byFile && !loaded.error && <p className="loading">Loading…</p>}
       {byFile && (

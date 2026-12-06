@@ -4,7 +4,7 @@ import { bookDate, DATES_SOURCE } from '../data/scholarship.js';
 import { THREADS } from '../data/threads.js';
 import { TOURS } from '../data/tours.js';
 import { CHOICES, exampleOf } from '../data/choices.js';
-import { refLabel, refToUrl } from '../lib/reference.js';
+import { refLabel, refToUrl, studyUrl } from '../lib/reference.js';
 import { useEffect, useState } from 'react';
 import { useScrolledPast } from '../hooks/useScrolledPast.js';
 import SideBySide from './SideBySide.jsx';
@@ -15,6 +15,7 @@ import Canon from './Canon.jsx';
 import BigTimeline from './BigTimeline.jsx';
 import StudyPin from './StudyPin.jsx';
 import ShareButton from './ShareButton.jsx';
+import ItemHead from './ItemHead.jsx';
 import { shareUrl } from '../lib/share.js';
 
 // The Origins tool (once called Study): the books on a timeline (in canon or written order), threads that follow one
@@ -44,7 +45,7 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
   return (
     <div className={only ? 'books-sheet' : undefined}>
     <main className={`books${only ? '' : ' study'}`}>
-      {!only && <StudyPin section={section} order={order} setOrder={setOrder} />}
+      {!only && <StudyPin section={section} item={item} order={order} setOrder={setOrder} />}
       {!only && <h1 className="sr-only">Origins of the New Testament</h1>}
       {!only && (
         <section id="study-authorship" className="threads study-sec" aria-labelledby="authorship-h">
@@ -97,17 +98,10 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       </section>
       <section id="study-threads" className="threads study-sec" aria-labelledby="threads-h">
         <p className="study-eyebrow">What did they say?</p>
-        <h2 id="threads-h">Themes</h2>
-        <p className="books-sub">Follow one theme through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
-        <nav className="aw-jump" aria-label="Themes">
-          {THREADS.map((t) => (
-            <a key={t.id} href={`#theme-${t.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`theme-${t.id}`)?.scrollIntoView({ behavior: 'smooth' }); }}>{t.short ?? t.title}</a>
-          ))}
-        </nav>
-        {THREADS.map((t) => <Thread key={t.id} thread={t} />)}
+        <Themes item={section === 'threads' ? item : null} />
       </section>
       <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
-        <SideBySide item={item} lang={lang} />
+        <SideBySide item={section === 'side-by-side' ? item : null} lang={lang} />
       </section>
       <section id="study-apocalypse" className="threads study-sec" aria-labelledby="apocalypse-h">
         <Apocalypse />
@@ -232,19 +226,69 @@ function CanonOrder() {
   );
 }
 
-function Thread({ thread }) {
+// Themes: a list of cards, or one theme with links to the next and previous.
+function Themes({ item }) {
+  const i = THREADS.findIndex((t) => t.id === item);
+  if (i < 0) {
+    return (
+      <>
+        <h2 id="threads-h">Themes</h2>
+        <p className="books-sub">Follow one theme through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
+        <ul className="th-list">
+          {THREADS.map((t) => {
+            const books = [...new Set(t.stops.map((s) => s.slug))].map((slug) => ({ slug, date: bookDate(slug) })).sort((a, b) => a.date.mid - b.date.mid);
+            const first = BOOKS.find((b) => b.slug === books[0].slug).name;
+            const last = BOOKS.find((b) => b.slug === books[books.length - 1].slug).name;
+            return (
+              <li key={t.id}>
+                <a href={studyUrl('threads', t.id)}>
+                  <span className="th-t">{t.title}</span>
+                  <span className="th-r">{t.stops.length} passages, {first} to {last}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    );
+  }
+  const prev = THREADS[i - 1];
+  const next = THREADS[i + 1];
+  const t = THREADS[i];
+  return (
+    <>
+      <ItemHead id="threads-h" label="Themes" listHref={studyUrl('threads')} allLabel="All themes" title={t.title} current={t.id}
+        items={THREADS.map((x) => ({ id: x.id, title: x.title, href: studyUrl('threads', x.id) }))}
+        share={<ThemeShare thread={t} />} />
+      <p className="sbs-back"><a href={studyUrl('threads')}>← All themes</a></p>
+      <Thread thread={t} head={false} />
+      <nav className="th-pn" aria-label="More themes">
+        {prev ? <a href={studyUrl('threads', prev.id)} className="prev"><small>Previous</small>{prev.title}</a> : <span />}
+        {next ? <a href={studyUrl('threads', next.id)} className="next"><small>Next</small>{next.title}</a> : <span />}
+      </nav>
+    </>
+  );
+}
+
+const ThemeShare = ({ thread }) => (
+  <ShareButton
+    label={`Share the theme: ${thread.title}`}
+    get={() => ({ title: `${thread.title} · Attested`, text: `${thread.title} Follow the theme through the New Testament, in the order the books were written:`, url: shareUrl({ tool: 'study', section: 'threads', item: thread.id }) })}
+  />
+);
+
+function Thread({ thread, head = true }) {
   const stops = thread.stops
     .map((s) => ({ ...s, book: BOOKS.find((b) => b.slug === s.slug), date: bookDate(s.slug) }))
     .sort((a, b) => a.date.mid - b.date.mid);
   return (
     <article className="thread" id={`theme-${thread.id}`}>
-      <div className="thread-head">
-        <h3>{thread.title}</h3>
-        <ShareButton
-          label={`Share the theme: ${thread.title}`}
-          get={() => ({ title: `${thread.title} · Attested`, text: `${thread.title} Follow the theme through the New Testament, in the order the books were written:`, url: shareUrl({ tool: 'study', section: 'threads' }) })}
-        />
-      </div>
+      {head && (
+        <div className="thread-head">
+          <h3>{thread.title}</h3>
+          <ThemeShare thread={thread} />
+        </div>
+      )}
       <p>{thread.intro}</p>
       <ol className="stops">
         {stops.map((s) => (

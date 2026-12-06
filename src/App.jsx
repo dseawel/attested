@@ -8,6 +8,7 @@ import { STUDY_TITLES } from './data/study.js';
 import { accountById } from './data/accounts.js';
 import WriterProfile from './components/WriterProfile.jsx';
 import QSource from './components/QSource.jsx';
+import { THREADS } from './data/threads.js';
 import Priority from './components/Priority.jsx';
 import { orderById } from './data/gospels.js';
 import GpPage from './components/GpPage.jsx';
@@ -257,7 +258,9 @@ export default function App() {
   const title = route.about ? 'How it works · Attested'
     : route.books ? 'The New Testament, in canon or written order · Attested'
     : route.word ? `Word study: Strong’s G${route.word} · Attested`
-    : isStudy ? `${route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side` : STUDY_TITLES[route.section] ?? 'Origins'} · Attested`
+    : isStudy ? `${route.section === 'side-by-side' && route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side`
+      : route.section === 'threads' && THREADS.find((t) => t.id === route.item) ? `${THREADS.find((t) => t.id === route.item).title} · Themes`
+      : STUDY_TITLES[route.section] ?? 'Origins'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
     : isPar && route.q ? 'What about Q? · Gospel Parallels · Attested'
     : isPar && route.first ? 'Which Gospel came first? · Gospel Parallels · Attested'
