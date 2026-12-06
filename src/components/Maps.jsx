@@ -100,7 +100,8 @@ export default function Maps() {
       </div>
       {layer === 'paul' && (
         <div className="maps-bar paul-bar">
-          <div className="seg" role="group" aria-label="Whose account">
+          <span className="sub-label" aria-hidden="true">Told by</span>
+          <div className="seg seg-sub" role="group" aria-label="Whose account">
             <button type="button" aria-pressed={telling === 'acts'} onClick={() => { setTelling('acts'); setPick(null); setOnly(null); }}>As Acts tells it</button>
             <button type="button" aria-pressed={telling === 'paul'} onClick={() => { setTelling('paul'); setPick(null); setOnly(null); }}>As Paul tells it</button>
           </div>
