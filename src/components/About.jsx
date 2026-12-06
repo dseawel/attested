@@ -204,6 +204,11 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
           number on this site is worked out, suggest a fix, or build on it.
         </p>
         <p>
+          It’s meant to work for everyone: it can be used with a keyboard alone or a screen reader, it follows your device’s
+          dark mode and reduced-motion settings, and it’s checked against the WCAG 2.1 AA accessibility guidelines. If something
+          doesn’t work for you, please <a href={SUGGEST_URL} target="_blank" rel="noopener">let us know ↗</a>.
+        </p>
+        <p>
           Everything here is built from public-domain and openly licensed material: the Berean Standard Bible, the Center for
           New Testament Restoration’s transcriptions and STEPBible’s lexicon, listed under Sources below. The manuscript data
           Attested produces is shared under the same open license, CC BY-SA 4.0.

@@ -1,9 +1,17 @@
 # Attested
 
-Two tools for reading the New Testament against its evidence:
+Read the New Testament the way historians read it. Three tools, at [attested.study](https://attested.study):
 
-- **Text**: read the BSB and see the manuscript evidence beneath every word: the Greek behind it, a confidence score, and what each early manuscript actually says. Covers Mark.
-- **Parallels**: sit at a Gospel writer's desk. Choose the Gospel you're writing (Matthew, Mark or Luke) and the order they were written in; your sources appear beside your text with every word you took from them highlighted, computed from the Greek. Covers 195 Synoptic passages.
+- **New Testament**: read the BSB (or the Greek) and see the manuscript evidence beneath every word: the Greek behind it, a confidence score, and what each early manuscript actually says. All 27 books, with audio.
+- **Gospel Parallels**: sit at a Gospel writer's desk. Choose the Gospel you're writing (Matthew, Mark or Luke) and the order they were written in; your sources appear beside your text with every word you took from them highlighted, computed from the Greek. Covers the Synoptic passages, with a *Go deeper* menu: Which Gospel came first?, What about Q?, and each writer's choices.
+- **Origins**: the questions that cross the whole New Testament, arranged by the question each answers:
+  - *Who wrote it?* Authorship: what each book says about its writer, tradition, and scholars; measured evidence for Paul's disputed letters.
+  - *When?* Timeline: when the books were written and the copies made.
+  - *Where?* Maps: where the books were written and sent, Paul's travels as Acts and as his letters tell them (with the disagreements marked), and where the copies survived.
+  - *What did they say?* Themes (one theme followed through the books in written order), Contradictions, Side by side (accounts in columns, no commentary), Apocalypse.
+  - *How did it reach us?* Canon, Added later (passages the earliest copies lack, with timelines), Variants, Translation choices.
+
+Where scholars disagree, Attested sets out more than one side, with sources. It is free, has no ads or accounts, and is built from public-domain and openly licensed material.
 
 ## Run it
 
@@ -15,45 +23,66 @@ npm run build    # static site in dist/ (works from any folder)
 
 ## Addresses
 
-On attested.study the app uses real paths: `/mark/1`, `/mark/1/2-4`, `/gp`, `/gp/11`, `/gp/11/luke`, `/how-it-works#bsb`. Anywhere without a server that sends every path to the app (a file, a preview, an artifact) it falls back to hash links (`#mark-1-2-4`, `#parallels-11-luke`, `#about-bsb`). `src/lib/reference.js` decides which (`PATH_MODE`) and converts both ways; `refToUrl()` and `aboutUrl()` give the right link for the current mode.
+On attested.study the app uses real paths:
+
+- New Testament: `/mark/1`, `/mark/1/2-4`, `/word/2316` (a word study), `/books` (the timeline)
+- Gospel Parallels: `/gp`, `/gp/11`, `/gp/11/luke`, `/gp/q`, `/gp/first`, `/gp/profile/luke`
+- Origins: `/origins`, `/origins/maps`, and one page per item where a section has them: `/origins/themes/saved`, `/origins/contradictions/judas`, `/origins/side-by-side/tomb`, `/origins/added-later/mark-ending`
+- How it works: `/how-it-works#bsb`
+
+Anywhere without a server that sends every path to the app (a file, a preview, an artifact) it falls back to hash links (`#mark-1-2-4`, `#parallels-11-luke`, `#origins-themes-saved`). `src/lib/reference.js` decides which (`PATH_MODE`) and converts both ways; `refToUrl()`, `studyUrl()` and `aboutUrl()` give the right link for the current mode. Origins was once called Study, and some sections were renamed (Threads → Themes, Tours → Variants); the old addresses still work, through `public/_redirects` on the site and the parser in the app. Inside the code, Origins is still `study` and Themes still `threads`.
+
+`scripts/prerender.mjs` writes a small static page for every address (titles, descriptions, links) so search engines can find them, plus `sitemap.xml`.
 
 ## How the code is organized
 
 ```
 src/
-  App.jsx                  page shell: routing, selection state, chapter header/nav
-  hooks/
-    useHashRoute.js        the URL hash is the source of truth (#mark-1-2-4, #about)
-    useData.js             fetches + caches public/data/*.json
-    useTooltip.js          hover tooltip state (mouse only)
-    usePrefs.js            reading prefs: English/Greek, interlinear, Evidence (localStorage)
+  App.jsx                  page shell: routing, selection state, page titles
+  config.js                site address, source and suggestion links
+  hooks/                   data loading and caching, URL routing, reading prefs, media queries
   lib/
-    reference.js           parses "Mk 1:2-4", "1 cor 13"; hash <-> reference
-    evidence.js            score bands, status labels, edition groups, transliteration
-  data/
-    books.js               the 27 books, aliases, which are available
-    scholarship.js         dated, cited composition estimates; Go-deeper notes; reading list
-    mark-layout.json       BSB section headings and paragraph starts
+    reference.js           parses references; addresses <-> routes; Origins sections and slugs
+    evidence.js            score bands, status labels, edition groups
+    parallels.js           combines the Gospel pairs for the chosen writer and order
+    compare.js             shared-word counts for Side by side
+    share.js               share links and the share sheet
+  data/                    hand-written content, each point tied to a verse
+    books.js, order.js     the 27 books, canonical and written order
+    scholarship.js         dated, cited composition estimates; reading list
+    study.js               Origins: its questions (GROUPS), section names and titles
+    authors.js, authorship.js   Authorship (data for Paul's letters comes from pipeline/authorship.py)
+    places.js, paul.js, basemap.js   Maps (basemap.js is generated by pipeline/basemap.py)
+    threads.js             Themes
+    contradictions.js      Contradictions
+    accounts.js            Side by side
+    apocalypse.js          Apocalypse
+    canon.js               Canon
+    additions.js           Added later, with each passage's timeline events
+    tours.js               Variants
+    choices.js             Translation choices (the words marked ◆)
+    writers.js, edits.js, gospels.js   Gospel Parallels: profiles and the writers' edits
   components/
-    TopBar.jsx             name, book/chapter selects, ReferenceSearch, How it works
-    ReferenceSearch.jsx    the "Go to…" box with book suggestions
-    Reader.jsx             the chapter text; each English chunk is hoverable/selectable
-    ConfidenceStrip.jsx    one sliver per Greek word, colored by score
-    EvidencePanel.jsx      side panel / phone bottom sheet with pinned header
-    WordEvidence.jsx       one Greek word: score, editions, every witness's reading
-    ManuscriptLine.jsx     a manuscript's verse drawn in capitals as the scribe wrote it
-    Timeline.jsx           composition date vs. manuscript dates (mini + full)
-    About.jsx              the explainer page
-pipeline/
-  build.py                 builds public/data/ from the open sources (see below)
-public/data/
-  witnesses.json           catalog of manuscripts, amulets, quotations; weights; links
-  mark-01.json … mark-16.json
+    TopBar.jsx, TextBar.jsx, ParallelsBar.jsx   headers for each tool
+    Reader.jsx, EvidencePanel.jsx, WordEvidence.jsx, ManuscriptLine.jsx   the New Testament reader
+    Parallels.jsx, Priority.jsx, QSource.jsx, WriterProfile.jsx, GpPage.jsx   Gospel Parallels
+    Books.jsx              the Origins page: every section in order
+    StudyNav.jsx, StudyPin.jsx   the Origins menu, and the pinned bar on phones
+    ItemHead.jsx           the pinned "Section · item ⌄" heading with its list
+    Authorship.jsx, BigTimeline.jsx, Maps.jsx, SideBySide.jsx, Contradictions.jsx,
+    Apocalypse.jsx, Canon.jsx, AddedLater.jsx, AddTimeline.jsx   Origins sections
+    About.jsx              How it works
+pipeline/                  Python scripts that build public/data/ from the open sources
+public/data/               chapter files, witnesses.json, parallels/, audio timings, lexicon
 ```
+
+## Accessibility
+
+The app is checked with axe-core against WCAG 2.1 AA, in light and dark mode, on desktop and phone sizes. Keep accessible names starting with the visible text, heading levels in order, and text at 4.5:1 contrast; use `.sr-only` for text only screen readers need. There is a "Skip to content" link, and lists opened from a chevron close with Escape and return focus to it.
 
 ## The chapter data format
 
-Each `mark-NN.json` has `verses`. A verse is either `{ v, omitted: true, wd }` (a verse the BSB leaves out, such as 7:16) or:
+Each chapter file (`mark-01.json`, `john-08.json`, …) has `verses`. A verse is either `{ v, omitted: true, wd }` (a verse the BSB leaves out, such as 7:16) or:
 
 - `words`: the Greek words in Greek order. Each has `g` (Greek), `s` (Strong's), `l` (lemma), `e` (BSB gloss), `c` (score 0–100), `n` (how many witnesses preserve the spot), `ed` (which editions include it: SR, WH, RP, TR), and `w`, a map of witness id to `{ st, t?, r? }`:
   - `st`: `same`, `spelling`, `order`, `form`, `replaced`, `omit`, `unq` (not quoted), `lacuna`
