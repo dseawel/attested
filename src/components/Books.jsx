@@ -309,7 +309,7 @@ function Thread({ thread, head = true }) {
           </li>
         ))}
       </ol>
-      <h4>How scholars read it</h4>
+      {head ? <h4>How scholars read it</h4> : <h3 className="th-h">How scholars read it</h3>}
       <div className="readings">
         {thread.readings.map((r) => (
           <div key={r.view} className="reading">

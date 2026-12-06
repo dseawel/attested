@@ -140,9 +140,9 @@ function Markers({ data }) {
   return (
     <figure className="au-markers">
       <figcaption><b>Telling words,</b> per 1,000 words. “Paul” is his highest rate in any undisputed letter.</figcaption>
-      <div className="au-table-wrap">
+      <div className="au-table-wrap" tabIndex={0} role="region" aria-label="Telling words per 1,000 words, by letter (scrolls sideways)">
         <table>
-          <thead><tr><th /><th>Paul</th>{cols.map((c) => <th key={c}>{bookBySlug(c).name.replace('Thessalonians', 'Thess.').replace('Timothy', 'Tim.').replace('Colossians', 'Col.').replace('Ephesians', 'Eph.')}</th>)}</tr></thead>
+          <thead><tr><th><span className="sr-only">Word</span></th><th>Paul</th>{cols.map((c) => <th key={c}>{bookBySlug(c).name.replace('Thessalonians', 'Thess.').replace('Timothy', 'Tim.').replace('Colossians', 'Col.').replace('Ephesians', 'Eph.')}</th>)}</tr></thead>
           <tbody>
             {data.markers.map((m) => {
               const paul = Math.max(...und.map((b) => m.per1000[b] ?? 0));

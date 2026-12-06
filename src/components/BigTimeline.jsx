@@ -120,7 +120,7 @@ export default function BigTimeline() {
               {on.books && <>
               {bookLanes.map((x) => (
                 <button key={x.b.slug} type="button" className={`bt-bd bk-${kindOf(x.b.slug)}`} style={{ left: pct(x.y), top: `${x.lane * 18}px` }}
-                  aria-label={`${x.b.name}, ${x.d.label}`} onClick={() => bookPick(x)}
+                  aria-label={ABBR[x.b.slug] === x.b.name ? `${x.b.name}, ${x.d.label}` : `${ABBR[x.b.slug]}: ${x.b.name}, ${x.d.label}`} onClick={() => bookPick(x)}
                   onMouseEnter={(e) => hover(bookCard(x), e.currentTarget, e.clientX)} onMouseLeave={() => hover(null)}
                   onFocus={(e) => hover(bookCard(x), e.currentTarget)} onBlur={() => hover(null)}>
                   {ABBR[x.b.slug]}
@@ -129,7 +129,7 @@ export default function BigTimeline() {
               </>}
               {on.codices && codices.map((m) => (
                 <button key={m.id} type="button" className="bt-ms bt-cod lab" style={{ left: pct(m.lo), width: span(m.lo, m.hi), top: `${m.lane * 21}px`, height: '18px' }}
-                  aria-label={`${m.name}, ${m.date}`} onClick={() => msPick(m)}
+                  aria-label={`${m.sig}: ${m.name}, ${m.date}`} onClick={() => msPick(m)}
                   onMouseEnter={(e) => hover(msCard(m), e.currentTarget, e.clientX)} onMouseLeave={() => hover(null)}
                   onFocus={(e) => hover(msCard(m), e.currentTarget)} onBlur={() => hover(null)}>
                   <span>{m.sig}</span>

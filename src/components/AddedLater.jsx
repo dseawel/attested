@@ -42,9 +42,9 @@ export default function AddedLater({ item }) {
           get={() => ({ title: `${x.title} · Added later · Attested`, text: `${x.title} (${r.label}): what the earliest manuscripts show.`, url: shareUrl({ tool: 'study', section: 'added', item: x.id }) })} />} />
       <p className="sbs-back"><a href={studyUrl('added')}>← All additions</a></p>
       <article className="cx al">
-        <h4 className="al-k">In your Bible</h4>
+        <h3 className="al-k">In your Bible</h3>
         <p className="al-says">{x.says} <a className="aw-ref" href={r.href}>{r.label}</a></p>
-        <h4 className="al-k">{x.formsLabel}</h4>
+        <h3 className="al-k">{x.formsLabel}</h3>
         <ul className="al-forms">
           {x.forms.map((f) => (
             <li key={f.name}>
@@ -54,12 +54,12 @@ export default function AddedLater({ item }) {
             </li>
           ))}
         </ul>
-        <h4 className="al-k">When it shows up</h4>
+        <h3 className="al-k">When it shows up</h3>
         <AddTimeline events={x.events} slug={x.ref[0]} />
         {x.check && <InAttested check={x.check} />}
-        <h4 className="al-k">When it first appears</h4>
+        <h3 className="al-k">When it first appears</h3>
         <p className="al-says">{x.first}</p>
-        <h4 className="al-k">What scholars conclude</h4>
+        <h3 className="al-k">What scholars conclude</h3>
         <div className="readings">
           {x.readings.map((rd) => (
             <div key={rd.view} className="reading">
@@ -95,7 +95,7 @@ function InAttested({ check }) {
   const chip = (w) => <i key={w.id} title={w.name}>{w.sig} <small>{w.date}</small></i>;
   return (
     <>
-      <h4 className="al-k">In the manuscripts Attested reads</h4>
+      <h3 className="al-k">In the manuscripts Attested reads</h3>
       <div className="al-att">
         <div><b>Lack it</b><span className="al-wits">{lacks.length ? lacks.map(chip) : <em>none</em>}</span></div>
         <div><b>Have it</b><span className="al-wits">{has.length ? has.map(chip) : <em>none</em>}</span></div>

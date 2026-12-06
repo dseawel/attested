@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // The pinned heading of a section that's showing one item (a theme, an account side by side):
 // "Themes · the theme", with a chevron that opens the list of items, the current one marked.
 export default function ItemHead({ id, label, listHref, allLabel, title, items, current, share }) {
   const [open, setOpen] = useState(false);
+  const btn = useRef(null);
   useEffect(() => {
     if (!open) return undefined;
     const away = (e) => { if (!e.target.closest?.('.item-head')) setOpen(false); };
-    const esc = (e) => { if (e.key === 'Escape') setOpen(false); };
+    const esc = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
     document.addEventListener('pointerdown', away);
     document.addEventListener('keydown', esc);
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
@@ -21,7 +22,7 @@ export default function ItemHead({ id, label, listHref, allLabel, title, items, 
           <span className="item-head-dot" aria-hidden="true"> · </span>
           <span className="item-head-title">{title}</span>
         </h2>
-        <button type="button" className={`jump-toggle item-switch${open ? ' open' : ''}`} aria-expanded={open} aria-controls={`${id}-menu`}
+        <button ref={btn} type="button" className={`jump-toggle item-switch${open ? ' open' : ''}`} aria-expanded={open} aria-controls={`${id}-menu`}
           aria-label={open ? `Close the list` : `All ${label.toLowerCase()}`} onClick={() => setOpen(!open)}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>

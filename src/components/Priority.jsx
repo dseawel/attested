@@ -21,7 +21,7 @@ export default function Priority({ current, onTry, heading = true }) {
     const o = ORDERS.find((x) => x.id === id);
     return current === id
       ? <p className="pr-try on">This is the order you’re using now</p>
-      : <button type="button" className="pr-try" aria-label={`Try ${o.label} in Gospel Parallels`} onClick={() => onTry(id)}>Try this order →</button>;
+      : <button type="button" className="pr-try" aria-label={`Try this order: ${o.label}, in Gospel Parallels`} onClick={() => onTry(id)}>Try this order →</button>;
   };
   return (
     <>
@@ -40,28 +40,28 @@ export default function Priority({ current, onTry, heading = true }) {
         </div>
       )}
 
-      <h3 className="cn-h3">Mark first</h3>
+      <h2 className="cn-h3">Mark first</h2>
       <p className="books-sub">
         The majority view since the 1800s (Karl Lachmann, Christian Weisse, Heinrich Holtzmann, and in English B. H.
         Streeter). Matthew and Luke each used Mark.
       </p>
       <div className="au-cards">
         <article className="au-card qs-arg">
-          <h4>The shortest Gospel is inside the other two</h4>
+          <h3>The shortest Gospel is inside the other two</h3>
           Nearly all of Mark’s stories appear in Matthew, and most in Luke. If Mark wrote last, he left out the birth of
           Jesus, the Sermon on the Mount, the Lord’s Prayer and, in the earliest manuscripts, any appearance of the risen
           Jesus, while keeping details like the cushion in the boat ({verse('mark', 4, 38)}). Supporters find it easier to
           picture two later writers expanding Mark than one writer cutting so much.
         </article>
         <article className="au-card qs-arg">
-          <h4>Rough Greek gets smoothed</h4>
+          <h3>Rough Greek gets smoothed</h3>
           Mark’s Greek is plainer and repetitive.{imm && <> He says “immediately” {imm.mk.n} times, about {per('mk')} times
           per thousand words; Matthew {per('mt')}, Luke {per('lk')}.</>} He keeps Aramaic words, “Talitha koum”
           ({verse('mark', 5, 41)}) and “Ephphatha” ({verse('mark', 7, 34)}), that the parallel stories in Matthew and Luke
           don’t have. Editors tend to polish, not roughen.
         </article>
         <article className="au-card qs-arg">
-          <h4>Hard sayings get softened</h4>
+          <h3>Hard sayings get softened</h3>
           In Mark, Jesus “could not perform any miracles” at Nazareth ({verse('mark', 6, 5)}); in Matthew he “did not do
           many miracles there, because of their unbelief” ({verse('matthew', 13, 58)}, <a href={gp('108', 'mt')}>compare</a>).
           Mark’s “Why do you call Me good?” ({verse('mark', 10, 18)}) becomes “Why do you ask Me about what is good?” in
@@ -71,7 +71,7 @@ export default function Priority({ current, onTry, heading = true }) {
           and the disciples look worse.
         </article>
         <article className="au-card qs-arg">
-          <h4>Matthew and Luke agree on order only with Mark</h4>
+          <h3>Matthew and Luke agree on order only with Mark</h3>
           Where Mark has a story, Matthew and Luke mostly tell it at the same point. Where Mark is silent, they go their
           own ways: their birth stories, sermons and resurrection accounts differ in order and content.
           <p className="qs-reply"><b>The other side:</b> B. C. Butler (1951) called leaning on this the “Lachmann fallacy”:
@@ -94,10 +94,10 @@ export default function Priority({ current, onTry, heading = true }) {
         </div>
       </div>
 
-      <h3 className="cn-h3">Matthew first</h3>
+      <h2 className="cn-h3">Matthew first</h2>
       <div className="au-cards">
         <article className="au-card qs-arg">
-          <h4>Matthew → Mark → Luke: the church’s order</h4>
+          <h3>Matthew → Mark → Luke: the church’s order</h3>
           The order of every Bible, and the earliest testimony. Papias (about 125, quoted by Eusebius) says Matthew
           arranged the sayings “in the Hebrew language.” Irenaeus (about 180) lists Matthew first. Augustine (about 400)
           called Mark Matthew’s follower and abbreviator. John Wenham defended this order in 1991.
@@ -107,7 +107,7 @@ export default function Priority({ current, onTry, heading = true }) {
           <Try id="mt-mk-lk" />
         </article>
         <article className="au-card qs-arg">
-          <h4>Matthew → Luke → Mark: Mark combined them</h4>
+          <h3>Matthew → Luke → Mark: Mark combined them</h3>
           Johann Griesbach (1789) argued that Mark wrote last, weaving Matthew and Luke together; William Farmer revived
           the view in 1964. Clement of Alexandria (about 200, via Eusebius) said the Gospels with genealogies were written
           first. Mark’s double phrases look like a merger: “That evening, after sunset” ({verse('mark', 1, 32)}), where
@@ -119,10 +119,10 @@ export default function Priority({ current, onTry, heading = true }) {
         </article>
       </div>
 
-      <h3 className="cn-h3">Luke first</h3>
+      <h2 className="cn-h3">Luke first</h2>
       <div className="au-cards">
         <article className="au-card qs-arg">
-          <h4>Luke → Mark → Matthew: the Lindsey hypothesis</h4>
+          <h3>Luke → Mark → Matthew: the Lindsey hypothesis</h3>
           Robert Lindsey, a Baptist pastor translating Mark into Hebrew in Jerusalem in the 1960s, found Luke’s Greek
           turned back into Hebrew more easily than Mark’s. He concluded that Luke came first, Mark used Luke, and Matthew
           used Mark, with all three also drawing on earlier sources. The Jerusalem School of Synoptic Research, with
@@ -133,7 +133,7 @@ export default function Priority({ current, onTry, heading = true }) {
           <Try id="lk-mk-mt" />
         </article>
         <article className="au-card qs-arg">
-          <h4>Luke → Matthew → Mark</h4>
+          <h3>Luke → Matthew → Mark</h3>
           No well-known scholar argues for this order. It’s in the selector so you can test it against the others.
           <Try id="lk-mt-mk" />
         </article>

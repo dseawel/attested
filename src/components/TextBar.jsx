@@ -79,7 +79,7 @@ function OrderLink({ route, book, order }) {
         href={route.books ? refToUrl({ tool: 'text', book, chapter: route.chapter ?? 1 }) : booksUrl()}
         aria-pressed={!!route.books} role="button"
         title={route.books ? `Back to ${book.name} ${route.chapter ?? 1}` : 'Change the book order on the timeline'}
-        aria-label={route.books ? `Close the timeline and return to ${book.name} ${route.chapter ?? 1}` : `${order === 'written' ? 'Written' : 'Canonical'} order. Open the timeline to change it`}>
+        aria-label={`${order === 'written' ? 'Written order' : 'Canonical order'}: ${route.books ? `close the timeline and return to ${book.name} ${route.chapter ?? 1}` : 'open the timeline to change it'}`}>
         <span className="op-long">{order === 'written' ? 'Written order' : 'Canonical order'}</span>
         <span className="op-short">{order === 'written' ? 'Written' : 'Canonical'}</span>
         <svg className="op-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>

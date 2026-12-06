@@ -479,7 +479,7 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
                   : <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>}
               </button>
             )}
-            {!greek && <a className="pill bsb" href={aboutUrl('bsb')} title="Berean Standard Bible: what it is and why Attested uses it" aria-label="About the Berean Standard Bible">BSB<span className="q-sm" aria-hidden="true">?</span></a>}
+            {!greek && <a className="pill bsb" href={aboutUrl('bsb')} title="Berean Standard Bible: what it is and why Attested uses it" aria-label="BSB: about the Berean Standard Bible">BSB<span className="q-sm" aria-hidden="true">?</span></a>}
           </div>
         </div>
         {jumpOpen && <div id="jump-panel" className="jump-panel">{jump}</div>}
@@ -582,13 +582,13 @@ function FirstVisitHint() {
   if (!show) return null;
   const dismiss = () => { setShow(false); try { localStorage.setItem(KEY, '1'); } catch { /* storage unavailable */ } };
   return (
-    <div className="hint-bar" role="note">
+    <aside className="hint-bar" aria-label="Tip">
       <span>
         Underlined words are where the ancient manuscripts disagree. Tap any word to see them.{' '}
         <a href={aboutUrl()} onClick={dismiss}>How it works</a>
       </span>
       <button type="button" aria-label="Dismiss" onClick={dismiss}>×</button>
-    </div>
+    </aside>
   );
 }
 

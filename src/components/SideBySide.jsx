@@ -92,7 +92,7 @@ function Account({ account, lang }) {
           <div className={`sbs-cols n${n}`} lang={greek ? 'grc' : 'en'}>
             {account.cols.map((col, ci) => (
               <article key={colLabel(col)} className="sbs-col">
-                <h4>{colLabel(col)}</h4>
+                <h3>{colLabel(col)}</h3>
                 {cols[ci].map(({ c, verses }, i) => {
                   const book = bookBySlug(col.book);
                   return (

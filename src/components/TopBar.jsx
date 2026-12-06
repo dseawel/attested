@@ -38,6 +38,14 @@ export default function TopBar({ route, compact = false, children }) {
     : refToUrl(lastPlace('parallels')));
   return (
     <header className={`topbar${compact ? ' folded' : ''}`} data-tool={tool} ref={ref}>
+      {/* For keyboard users: jump past the header to the page's main content. */}
+      <a className="skip-link" href="#main" onClick={(e) => {
+        const m = document.querySelector('main');
+        if (!m) return;
+        e.preventDefault();
+        m.setAttribute('tabindex', '-1');
+        m.focus();
+      }}>Skip to content</a>
       <div className="toprow">
         <div className="topbar-in">
           <a className="brand" href={href('text')} aria-label="Attested, home">
@@ -46,7 +54,7 @@ export default function TopBar({ route, compact = false, children }) {
           </a>
           <nav className="tabs" aria-label="Tools">
             {TOOLS.map((t) => (
-              <a key={t.id} href={href(t.id)} data-tool={t.id} aria-label={t.label} aria-current={tool === t.id ? 'page' : undefined}>
+              <a key={t.id} href={href(t.id)} data-tool={t.id} aria-current={tool === t.id ? 'page' : undefined}>
                 {t.short ? <><span className="tab-long">{t.label}</span><span className="tab-short">{t.short}</span></> : t.label}
               </a>
             ))}

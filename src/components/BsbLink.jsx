@@ -6,7 +6,7 @@ import { aboutUrl } from '../lib/reference.js';
 export default function BsbLink({ className = '' }) {
   return (
     <span className={`bsb-wrap ${className}`}>
-      <a className="pill bsb" href={aboutUrl('bsb')} aria-label="About the Berean Standard Bible" aria-describedby="bsb-tip">
+      <a className="pill bsb" href={aboutUrl('bsb')} aria-describedby="bsb-tip">
         BSB<span className="q-sm" aria-hidden="true">?</span>
       </a>
       <span className="bsb-tip" role="tooltip" id="bsb-tip">

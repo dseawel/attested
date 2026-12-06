@@ -20,7 +20,7 @@ export default function Timeline({ catalog, book, compact = false }) {
 
   if (compact) {
     return (
-      <a className="mini-tl" href={aboutUrl('timeline')} aria-label={`Timeline: when ${book.name} was written and when its earliest copies were made. Open the full timeline.`}>
+      <a className="mini-tl" href={aboutUrl('timeline')}>
         <div className="tl-track">
           {consensus && <span className="tl-band" style={{ left: x(consensus.lo), width: w(consensus.lo, consensus.hi) }} />}
           {witnesses.map((m) => (

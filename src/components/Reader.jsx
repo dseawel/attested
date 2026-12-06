@@ -137,7 +137,7 @@ export default function Reader({ chapter, slug, lang, interlinear, selection, on
     const q = r.q;
     return (
       <span key={i} className={`qb${selection?.quote === q.id ? ' on' : ''}`}>
-        <button type="button" lang="en" className="qb-src" onClick={() => onSelect({ quote: q.id })} aria-label={`Quoted from ${q.refs.join(' and ')}. Show the source`}>
+        <button type="button" lang="en" className="qb-src" onClick={() => onSelect({ quote: q.id })} aria-label={`${q.refs.join(' + ')}${q.lxx ? ' · Greek OT' : ''}: show the source of this quotation`}>
           {q.refs.join(' + ')}{q.lxx && <span className="qb-lxx"> · Greek OT</span>}
         </button>
         {verses(r.toks)}
@@ -149,7 +149,7 @@ export default function Reader({ chapter, slug, lang, interlinear, selection, on
     <article className={cls} lang={greek ? 'grc' : 'en'} aria-label={`${chapter.book} chapter ${chapter.chapter}, ${greek ? 'Greek' : 'Berean Standard Bible'}`}>
       {paragraphs.map((p, pi) => (
         <section key={pi}>
-          {p.heading && <h3 className="sect" lang="en">{p.heading}</h3>}
+          {p.heading && <h2 className="sect" lang="en">{p.heading}</h2>}
           <p>{runs(p.verses.flatMap(([v, vi]) => verseTokens(v, vi))).map(renderRun)}</p>
         </section>
       ))}

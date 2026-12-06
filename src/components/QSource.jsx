@@ -30,7 +30,7 @@ export default function QSource({ heading = true }) {
       {error && <p className="failure">Couldn’t load the measurements. Check your connection and reload the page.</p>}
       {data && <Puzzle data={data} />}
       <Solutions />
-      <h3 className="cn-h3">The case for Q</h3>
+      <h2 className="cn-h3">The case for Q</h2>
       <p className="books-sub">As its supporters make it, from B. H. Streeter in 1924 to Christopher Tuckett and John Kloppenborg today.</p>
       <div className="au-cards">
         <Arg title="The wording is too close for memory">
@@ -68,7 +68,7 @@ export default function QSource({ heading = true }) {
         </Arg>
       </div>
 
-      <h3 className="cn-h3">What Q might have contained</h3>
+      <h2 className="cn-h3">What Q might have contained</h2>
       <p className="books-sub">
         Reconstructed from what Matthew and Luke share, Q is mostly sayings: John the Baptist’s preaching, the temptation,
         the Beatitudes and much of the Sermon on the Mount or Plain, the Lord’s Prayer, Jesus on John, woes against the
@@ -85,7 +85,7 @@ export default function QSource({ heading = true }) {
       </p>
       {data && <DoubleChart data={data} />}
 
-      <h3 className="cn-h3">The case against Q</h3>
+      <h2 className="cn-h3">The case against Q</h2>
       <p className="books-sub">
         Goodacre, building on Austin Farrer (1955) and Michael Goulder, accepts that Mark came first. He disputes only
         the step from there to Q. His points, with this app’s measurements where they apply:
@@ -116,7 +116,7 @@ export default function QSource({ heading = true }) {
 
       <Solutions after />
 
-      <h3 className="cn-h3">Other proposed lost sources</h3>
+      <h2 className="cn-h3">Other proposed lost sources</h2>
       <dl className="qs-others">
         <div><dt>M and L</dt><dd>Streeter’s names for material only Matthew has (the Magi, the guards at the tomb) and only Luke has (the Good Samaritan, the prodigal son). See what each Gospel adds in <a href={profileUrl('mt')}>Matthew’s</a> and <a href={profileUrl('lk')}>Luke’s</a> Author’s choices.</dd></div>
         <div><dt>Proto-Luke</dt><dd>Streeter also proposed an early draft of Luke, made from Q and L, with Mark’s material added later. Few hold it now.</dd></div>
@@ -138,7 +138,7 @@ export default function QSource({ heading = true }) {
 function Arg({ title, children }) {
   return (
     <article className="au-card qs-arg">
-      <h4>{title}</h4>
+      <h3>{title}</h3>
       <div>{children}</div>
     </article>
   );
@@ -278,7 +278,7 @@ function Solutions({ after = false }) {
   if (after) {
     return (
       <>
-        <h3 className="cn-h3">Where things stand</h3>
+        <h2 className="cn-h3">Where things stand</h2>
         <p className="books-sub">
           The Two-Source theory, with Q, is still the majority view and the one most textbooks teach. Since Goodacre’s book
           (2002), the Farrer theory has drawn a growing minority, and the idea of Matthew writing last has found new
@@ -292,7 +292,7 @@ function Solutions({ after = false }) {
   }
   return (
     <>
-      <h3 className="cn-h3">Four ways to explain it</h3>
+      <h2 className="cn-h3">Four ways to explain it</h2>
       <div className="qs-sols">
         {SOLUTIONS.map((s) => (
           <figure key={s.id} className="qs-sol">

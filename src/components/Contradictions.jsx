@@ -54,7 +54,7 @@ export default function Contradictions({ item }) {
         <div className={`cx-sides n${x.sides.length}`}>
           {x.sides.map((s) => (
             <div key={s.who} className="cx-side">
-              <h4>{s.who}</h4>
+              <h3>{s.who}</h3>
               <p>{s.text}</p>
               <Ref r={s.ref} />
             </div>
