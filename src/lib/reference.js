@@ -8,6 +8,10 @@
 // Anywhere else (a preview, an artifact, a file) it falls back to the older hash URLs
 // (#mark-1-2-4, #parallels-11-luke, #about-bsb), which work without a server.
 import { BOOKS } from '../data/books.js';
+import { THEME_ALIASES } from '../data/threads.js';
+
+// A theme that was merged into another keeps its old address.
+const themeItem = (section, item) => (section === 'threads' && item && THEME_ALIASES[item]) || item;
 
 // "I Corinthians", "1st John", "First Peter" -> "1 corinthians", "1 john", "1 peter"
 function normalizeBookText(s) {
@@ -108,7 +112,10 @@ export function hashToRef(hash) {
   if (h === 'study-q' || h === 'origins-q') return { tool: 'parallels', q: true }; // Q moved to Gospel Parallels
   // Origins was once called Study: old #study addresses still open it.
   const st = h.match(/^(?:origins|study)(?:-(side-by-side|themes|threads|contradictions|added-later|prophecy|manuscripts|jesus)(?:-([a-z0-9-]+))?|-([a-z-]+))?$/);
-  if (st) return { tool: 'study', section: st[1] ? studySection(st[1]) : studySection(st[3]), item: st[2] ?? null };
+  if (st) {
+    const section = st[1] ? studySection(st[1]) : studySection(st[3]);
+    return { tool: 'study', section, item: themeItem(section, st[2] ?? null) };
+  }
   // A writer's profile: #profile-luke
   if (h === 'gp-q') return { tool: 'parallels', q: true };
   if (h === 'gp-first') return { tool: 'parallels', first: true };
@@ -184,7 +191,10 @@ export function pathToRef(pathname, hash = '') {
   if (parts[0] === 'word' && /^\d+$/.test(parts[1] ?? '')) return { tool: 'text', word: String(Number(parts[1])) };
   if (parts[0] === 'study' || parts[0] === 'origins') parts[0] = 'origins'; // Origins was once called Study
   if (parts[0] === 'origins' && parts[1] === 'q') return { tool: 'parallels', q: true }; // Q moved to Gospel Parallels
-  if (parts[0] === 'origins') return { tool: 'study', section: studySection(parts[1]), item: ['side-by-side', 'themes', 'threads', 'contradictions', 'added-later', 'prophecy', 'manuscripts', 'jesus'].includes(parts[1]) ? parts[2] ?? null : null };
+  if (parts[0] === 'origins') {
+    const section = studySection(parts[1]);
+    return { tool: 'study', section, item: themeItem(section, ['side-by-side', 'themes', 'threads', 'contradictions', 'added-later', 'prophecy', 'manuscripts', 'jesus'].includes(parts[1]) ? parts[2] ?? null : null) };
+  }
   if (parts[0] === 'gp' && parts[1] === 'q') return { tool: 'parallels', q: true };
   if (parts[0] === 'gp' && parts[1] === 'first') return { tool: 'parallels', first: true };
   if (parts[0] === 'gp' && parts[1] === 'profile' && WRITERS[parts[2]]) return { tool: 'parallels', profile: WRITERS[parts[2]] };

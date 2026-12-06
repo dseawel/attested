@@ -199,7 +199,7 @@ for (const w of ['mk', 'mt', 'lk']) {
 
 // The Study tool: one page, with an address for each section and each side-by-side account.
 const { ACCOUNTS } = await import('../src/data/accounts.js');
-const { THREADS } = await import('../src/data/threads.js');
+const { THREADS, THEME_ALIASES } = await import('../src/data/threads.js');
 const { CONTRADICTIONS } = await import('../src/data/contradictions.js');
 const { ADDITIONS } = await import('../src/data/additions.js');
 const { PROPHECIES } = await import('../src/data/prophecies.js');
@@ -280,6 +280,8 @@ for (const t of THREADS) {
   const body = `${nav}<h1>${esc(t.title)}</h1><p>${esc(t.intro)}</p><ul>${t.stops.map((s) => `<li><a href="/${s.slug}/${s.chapter}">${esc(s.slug)} ${s.chapter}:${s.from}${s.to > s.from ? `–${s.to}` : ''}</a>: ${esc(s.says)}</li>`).join('')}</ul>`;
   page({ path: `/origins/themes/${t.id}`, title: `${t.title} · Themes · Attested`, description: t.intro.slice(0, 300), body });
   urls.push(`/origins/themes/${t.id}`);
+  // Old addresses of themes merged into this one open it too (not listed in the sitemap).
+  for (const [from, to] of Object.entries(THEME_ALIASES)) if (to === t.id) page({ path: `/origins/themes/${from}`, canonical: `/origins/themes/${t.id}`, title: `${t.title} · Themes · Attested`, description: t.intro.slice(0, 300), body });
 }
 // "What about Q?" lives in Gospel Parallels (it moved there from Origins, then called Study; /study/q redirects).
 {

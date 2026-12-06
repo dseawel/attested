@@ -32,7 +32,7 @@ export const CONTRADICTIONS = [
       { who: 'John', text: 'He appears in Jerusalem that evening, and later by the Sea of Galilee.', ref: ['john', 20, 19, 19] },
     ],
     harm: 'He appeared in both places over forty days (Acts 1:3); each writer tells the part that serves his story.',
-    see: { theme: 'risen' },
+    see: { theme: 'resurrection' },
   },
   {
     id: 'paul-jerusalem', title: 'Where did Paul go after Damascus?', q: 'Straight to Jerusalem, or Arabia first',

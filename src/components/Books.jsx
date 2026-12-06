@@ -34,7 +34,20 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
   // sets the reading order (the book menu and the chapter arrows).
   const [shown, setShown] = useState('written'); // Study opens on the order they were written
   const order = only ? readingOrder : shown;
-  const setOrder = only ? setReadingOrder : setShown;
+  const setOrderRaw = only ? setReadingOrder : setShown;
+  // Switching the order while scrolled down the timeline: go back to its top, where the new order starts.
+  const setOrder = (o) => {
+    setOrderRaw(o);
+    if (only) return;
+    requestAnimationFrame(() => {
+      const sec = document.getElementById('study-timeline');
+      if (!sec || sec.getBoundingClientRect().top >= 0) return;
+      const pinned = [...document.querySelectorAll('header, .study-nav, .study-pin')]
+        .filter((e) => /sticky|fixed/.test(getComputedStyle(e).position))
+        .reduce((m, e) => Math.max(m, e.getBoundingClientRect().bottom), 0);
+      scrollTo({ top: sec.getBoundingClientRect().top + scrollY - pinned });
+    });
+  };
   const written = order === 'written';
   const stuck = useScrolledPast(40);
   // Opening a section scrolls to it; an account opens in place of the list.
@@ -253,7 +266,7 @@ function Themes({ item }) {
     return (
       <>
         <h2 id="threads-h">Themes</h2>
-        <p className="books-sub">Follow one theme through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
+        <p className="books-sub">The subjects the writers keep returning to, each followed through the books in the order they were written. Each passage opens with its manuscript evidence.</p>
         <ul className="th-list">
           {THREADS.map((t) => {
             const books = [...new Set(t.stops.map((s) => s.slug))].map((slug) => ({ slug, date: bookDate(slug) })).sort((a, b) => a.date.mid - b.date.mid);
