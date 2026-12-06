@@ -33,6 +33,7 @@ import HeadMark from './components/HeadMark.jsx';
 import BookName from './components/BookName.jsx';
 import Narrator from './components/Narrator.jsx';
 import ToTop from './components/ToTop.jsx';
+import InstallHint from './components/InstallHint.jsx';
 import ShareButton, { Toaster } from './components/ShareButton.jsx';
 import { quote, share, shareUrl, verseText } from './lib/share.js';
 import { useMedia } from './hooks/useMedia.js';
@@ -260,6 +261,25 @@ export default function App() {
   // Closing the evidence panel also ends a tour that is under way.
   const close = useCallback(() => { setSelection(null); setTour(null); }, []);
 
+  // Phones: the evidence sheet rises over the lower part of the screen. Keep the tapped word in view above it.
+  useEffect(() => {
+    if (!selection || selection.vi == null || !matchMedia('(max-width: 760px)').matches) return undefined;
+    const key = selection.gi != null ? `[data-gi="${selection.gi}"]` : selection.ci != null ? `[data-ci="${selection.ci}"]` : '';
+    const t = setTimeout(() => {
+      const el = document.querySelector(`.text [data-vi="${selection.vi}"]${key}`);
+      const sheet = document.querySelector('.panel.open');
+      if (!el || !sheet) return;
+      const r = el.getBoundingClientRect();
+      const head = [...document.querySelectorAll('header, .ch-head')].filter((e) => /sticky|fixed/.test(getComputedStyle(e).position))
+        .reduce((m, e) => Math.max(m, e.getBoundingClientRect().bottom), 0);
+      const bottom = sheet.getBoundingClientRect().top;
+      if (r.top >= head + 8 && r.bottom <= bottom - 12) return;
+      // Put it a third of the way down the space between the header and the sheet.
+      scrollBy({ top: r.top - (head + (bottom - head) / 3), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }, 320);
+    return () => clearTimeout(t);
+  }, [selection]);
+
   // ← / → step through words once one is selected.
   useEffect(() => {
     const onKey = (e) => {
@@ -438,6 +458,7 @@ export default function App() {
       <Toaster />
       {(isStudy || isPar) && cameFrom && !route.about && <a className="came-from" href={cameFrom.href}><span aria-hidden="true">←</span> Back to {cameFrom.label}</a>}
       {isText && !route.books && !route.word && !tour && <ToTop />}
+      <InstallHint chapterKey={isText && book ? `${book.slug} ${chNum}` : null} quiet={!!selection || listening || !!tour || !!route.about} />
       {listening && hasAudio && <Narrator book={book} chapter={chNum} go={go} seek={seek} onPlaying={setPlaying}
         onStop={(t) => { stoppedAt.current = { slug: book.slug, chapter: chNum, t }; }} onClose={() => { setListening(false); setPlaying(false); }} />}
     </>
@@ -559,24 +580,23 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
           {data && <ConfidenceStrip chapter={data} catalog={catalog} />}
           <div className="ev-sum">
             <span>{data && <ChapterSummary chapter={data} catalog={catalog} />}</span>
-            <button type="button" className="ev-more" aria-label="More: the key, numbers and timeline for this chapter" aria-expanded={!!prefs.details} aria-controls="ev-details" onClick={() => setPrefs({ details: !prefs.details })}>
+            <button type="button" className="ev-more" aria-label="More: this chapter’s numbers, timeline and what shows in the text" aria-expanded={!!prefs.details} aria-controls="ev-details" onClick={() => setPrefs({ details: !prefs.details })}>
               More
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
           </div>
+          <div className="key ev-key" role="group" aria-label="Key to the underlines">
+            <span><i className="sw b-likely" />70–89 likely</span>
+            <span><i className="sw b-contested" />50–69 contested</span>
+            <span><i className="sw b-doubtful" />under 50 doubtful</span>
+            <span>no line: 90+</span>
+            <span><i className="sw-tc">◆</i>translation choice</span>
+            {['mark', 'matthew', 'luke'].includes(book.slug) && (
+              <span><span className="par-mark" aria-hidden="true"><i className="pd-mk on" /><i className="pd-mt on" /><i className="pd-lk on" /></span>also in other Gospels</span>
+            )}
+          </div>
           {prefs.details && (
             <div id="ev-details" className="ev-details">
-              <h3>Underlines</h3>
-              <div className="key">
-                <span><i className="sw b-likely" />70–89 likely</span>
-                <span><i className="sw b-contested" />50–69 contested</span>
-                <span><i className="sw b-doubtful" />under 50 doubtful</span>
-                <span>no line: 90+</span>
-                <span><i className="sw-tc">◆</i>translation choice</span>
-                {['mark', 'matthew', 'luke'].includes(book.slug) && (
-                  <span><span className="par-mark" aria-hidden="true"><i className="pd-mk on" /><i className="pd-mt on" /><i className="pd-lk on" /></span>also in other Gospels: opens Gospel Parallels</span>
-                )}
-              </div>
               <h3>This chapter</h3>
               {data && <ChapterStats chapter={data} catalog={catalog} />}
               <h3>Copies over time</h3>
@@ -598,7 +618,7 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
                       {gp && (
                         <button type="button" className="ol-toggle" aria-pressed={prefs.pdots !== false} onClick={() => setPrefs({ pdots: prefs.pdots === false })}
                           title="Dots at passages the other Gospels share, linking to Gospel Parallels">
-                          <i className="ol-sw" aria-hidden="true" />Gospel Parallels dots
+                          <i className="ol-sw" aria-hidden="true" />Gospel Parallels
                         </button>
                       )}
                     </>

@@ -795,8 +795,8 @@ a { color: var(--sel); }
   .nav select { padding: 0 26px 0 10px; background-position: right 9px center; }
 }
 @media (max-width: 600px) {
-  .nav select { flex-basis: 25%; }
-  .nav select + .sr-only + select { flex-basis: 33%; }
+  /* The book list gives way so the chapter always shows in full ("Ch. 16"). */
+  .nav select { flex: 1 1 0; min-width: 0; }
 }
 
 /* ---------- Old Testament quotations (set off in the margin) ---------- */
@@ -852,7 +852,7 @@ a { color: var(--sel); }
   .nav select { padding: 0 24px 0 9px; background-position: right 8px center; }
 }
 @media (max-width: 600px) {
-  .nav select + .sr-only + select { flex: 0 0 74px; }
+  .nav select + .sr-only + select { flex: 0 0 84px; } /* fits "Ch. 16" and up to "Ch. 28" */
 }
 
 /* ---------- timeline page: pinned heading with a close × ---------- */
@@ -1952,3 +1952,27 @@ main:focus { outline: none; }
 .ev-details, .ev-details .key, .ev-details .stats, .ev-details .ol-toggle, .ev-details .mini-cap { font-size: 13px; }
 .ev-details .key { gap: 2px 12px; }
 .ev-details h3 { font-size: 11px; margin: 10px 0 4px; }
+/* The underline key stays in view, under the summary line. */
+.ev-key { font-size: 12.5px; color: var(--mute); gap: 2px 12px; margin: -8px 0 14px; }
+@media (max-width: 600px) { .maps-bar .seg button { white-space: nowrap; line-height: 1.2; } }
+
+/* Authorship: the part you're in (The Gospels, Paul's letters, …) stays pinned under the header as you scroll. */
+#study-authorship .cn-h3[id^='aw-'] { position: sticky; top: var(--aw-top, 189px); z-index: 4; background: var(--bg); padding: 8px 0; margin-left: -2px; box-shadow: 0 1px 0 var(--line); }
+@media (max-width: 760px) { #study-authorship .cn-h3[id^='aw-'] { --aw-top: 52px; } }
+
+/* Phones: the pinned title takes two lines rather than cutting off. */
+@media (max-width: 760px) {
+  .study-pin-title { white-space: normal; font-size: 17px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-overflow: clip; }
+}
+
+/* A one-time suggestion to add Attested to the Home Screen. */
+.install-hint { position: fixed; left: 12px; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 40; max-width: 460px; margin: 0 auto;
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 10px 8px 10px 12px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.16); font: 14px/1.4 var(--sans); animation: ih-in 0.25s ease-out; }
+.install-hint img { border-radius: 9px; }
+.install-hint p { margin: 0; }
+.ih-share { vertical-align: -3px; color: var(--sel); }
+.ih-go { border: 0; border-radius: 999px; padding: 8px 14px; background: var(--ink); color: var(--bg); font: 600 14px var(--sans); cursor: pointer; white-space: nowrap; }
+.ih-x { border: 0; background: none; color: var(--mute); font-size: 22px; line-height: 1; padding: 4px 8px; cursor: pointer; }
+@keyframes ih-in { from { opacity: 0; transform: translateY(10px); } }
+@media (min-width: 761px) { .install-hint { bottom: 24px; } }
