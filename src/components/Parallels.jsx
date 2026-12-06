@@ -117,7 +117,7 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
           {prefs.lang !== 'gr' && <>Berean Standard Bible · <a href={aboutUrl('bsb')}>Why this translation?</a><br /></>}
           Passage divisions after Burton H. Throckmorton Jr., <BookLink id="throckmorton">Gospel Parallels</BookLink> (Thomas Nelson, 1992) · <a href={aboutUrl('parallels')}>How it works</a>
         </p>
-        <Summary result={result} writer={writer} sources={sources} allSources={allSources} meta={meta} order={order} />
+        <Summary result={result} writer={writer} sources={sources} allSources={allSources} meta={meta} order={order} verses={passage.cols[writer]} />
       </header>
 
       <div className="par-tabs seg" role="group" aria-label="Show column">
@@ -178,7 +178,7 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
   );
 }
 
-function Summary({ result, writer, sources, allSources, meta, order }) {
+function Summary({ result, writer, sources, allSources, meta, order, verses }) {
   const W = GOSPELS[writer];
   if (!allSources.length) {
     const first = order.order[0] === writer;
@@ -199,6 +199,7 @@ function Summary({ result, writer, sources, allSources, meta, order }) {
         {W.name} {meta.refs[writer]} has <b>{stats.total}</b> Greek words.
         {sources.length ? <> <b>{stats.v}</b> ({pct(stats.v, stats.total)}%) are word for word from {names}, <b>{stats.e}</b> are adapted, and the rest are {W.name}’s own.</> : <> All sources are switched off.</>}
       </p>
+      {sources.length > 0 && <CopyStrip verses={verses} map={result.forWriter} writer={writer} />}
       <div className="par-key">
         {sources.map((s) => (
           <span key={s}><i className="sw-copy" style={{ '--c': GOSPELS[s].color }} />word for word from {GOSPELS[s].name}</span>
@@ -207,6 +208,30 @@ function Summary({ result, writer, sources, allSources, meta, order }) {
         <span><i className="sw-adapt" />same word, changed form</span>
       </div>
     </>
+  );
+}
+
+// Like the confidence strip over a chapter: one sliver per Greek word of the passage you're writing,
+// in order, colored by where it came from. Tap a sliver to go to its verse in your column.
+function CopyStrip({ verses, map, writer }) {
+  const words = verses.flatMap((v) => v.words.map((w, gi) => ({ v, w, m: wordMatch(v, gi, map) })));
+  const look = (m) => {
+    if (!m) return undefined;
+    const c = GOSPELS[m.from?.[0]]?.color;
+    if (m.from?.length > 1) return { background: `linear-gradient(to bottom, ${c} 50%, ${GOSPELS[m.from[1]].color} 50%)` };
+    return { background: `color-mix(in srgb, ${c} ${m.cls === 'v' ? 80 : 32}%, transparent)` };
+  };
+  const jump = (v) => {
+    const col = document.querySelector(`.par-col[data-g="${writer}"]`);
+    const el = [...(col?.querySelectorAll('.vn') ?? [])].find((n) => n.textContent === `${v.c}:${v.v}`);
+    el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+  return (
+    <div className="strip copy-strip" role="img" aria-label="Every Greek word of your passage, in order, colored by the source it was copied from">
+      {words.map(({ v, w, m }, i) => (
+        <i key={i} style={look(m)} title={`${v.c}:${v.v} ${w.g}${m ? (m.cls === 'v' ? ' · word for word' : ' · changed form') : ' · your own'}`} onClick={() => jump(v)} />
+      ))}
+    </div>
   );
 }
 

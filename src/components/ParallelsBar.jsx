@@ -67,7 +67,8 @@ export default function ParallelsBar({ route, go, prefs, setPrefs, index, writer
         </label>
         <div className="fld grow">
           <label htmlFor="passage-picker">Passage</label>
-          <PassagePicker inputId="passage-picker" passages={passages} writer={writer} value={passageId} onPick={(p) => toPassage(p)} />
+          <PassagePicker inputId="passage-picker" passages={passages} writer={writer} value={passageId} onPick={(p) => toPassage(p)}
+            sources={(() => { const o = orderById(prefs.porder).order; return o.slice(0, o.indexOf(writer)); })()} />
         </div>
       </nav>
       <HowLink section="parallels" on={route.about} />
