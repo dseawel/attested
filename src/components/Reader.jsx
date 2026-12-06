@@ -1,3 +1,4 @@
+import PassageHistory from './PassageHistory.jsx';
 import { useEffect, useMemo } from 'react';
 import { band, chunkWords, gloss } from '../lib/evidence.js';
 import { pronounce } from '../lib/pronounce.js';
@@ -34,7 +35,9 @@ export default function Reader({ chapter, slug, lang, interlinear, selection, on
   let current = null;
   chapter.verses.forEach((v, vi) => {
     const l = layout[v.v] ?? {};
-    if (!current || l.p || l.h) { current = { heading: l.h, verses: [] }; paragraphs.push(current); }
+    // A passage Added later covers starts a new paragraph, so its history strip can sit right above it.
+    const added = marks?.get(v.v)?.find((m) => m.kind === 'added');
+    if (!current || l.p || l.h || added) { current = { heading: l.h, verses: [], added: added?.id }; paragraphs.push(current); }
     current.verses.push([v, vi]);
   });
 
@@ -114,7 +117,7 @@ export default function Reader({ chapter, slug, lang, interlinear, selection, on
     const ms = marks?.get(v.v);
     if (ms) {
       const lastQ = toks[toks.length - 1]?.q;
-      ms.forEach((m) => toks.push({ v: v.v, q: lastQ, node: (
+      ms.filter((m) => m.kind !== 'added').forEach((m) => toks.push({ v: v.v, q: lastQ, node: (
         <a key={m.href} lang="en" className={`ol-mark ol-${m.kind}`} href={m.href}>
           <span aria-hidden="true">{{ added: '+', contradiction: '≠', theme: '◇', prophecy: '↺' }[m.kind]}</span>
           {m.kind === 'contradiction' ? <><span className="sr-only">Contradiction: </span>{m.label}</> : m.label}
@@ -161,6 +164,7 @@ export default function Reader({ chapter, slug, lang, interlinear, selection, on
       {paragraphs.map((p, pi) => (
         <section key={pi}>
           {p.heading && <h2 className="sect" lang="en">{p.heading}</h2>}
+          {p.added && <PassageHistory id={p.added} />}
           <p>{runs(p.verses.flatMap(([v, vi]) => verseTokens(v, vi))).map(renderRun)}</p>
         </section>
       ))}

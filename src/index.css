@@ -1876,3 +1876,31 @@ main:focus { outline: none; }
 .jz-see { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; font-size: 15px; }
 .jz-src { margin: 0; padding-left: 18px; font-size: 14px; color: var(--mute); }
 .jz-src li { margin: 4px 0; }
+
+/* Reader: a passage's history, above passages that Added later covers. Opens in place into the timeline. */
+.ph { container-type: inline-size; margin: 10px 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-family: var(--sans); }
+.ph-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 200px) auto; align-items: center; gap: 14px; width: 100%; padding: 10px 14px; background: none; border: 0; color: var(--ink); cursor: pointer; text-align: left; font: inherit; border-radius: 12px; }
+.ph-bar:hover { background: var(--soft); }
+.ph-t { font-size: 14px; line-height: 1.3; }
+.ph-t b { color: var(--tool); font-weight: 600; }
+.ph-sub { display: block; font-size: 12.5px; color: var(--mute); margin-top: 2px; }
+.ph-dots { position: relative; height: 26px; }
+.ph-line { position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: color-mix(in srgb, var(--line) 70%, transparent); }
+.ph-dots i { position: absolute; top: 3px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; border: 1.5px solid var(--mute); background: var(--bg); box-sizing: border-box; }
+.ph-dots i.w { border-radius: 2px; }
+.ph-dots i.has { background: var(--tool); border-color: var(--tool); }
+.ph-y { position: absolute; top: 15px; font-size: 10.5px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.ph-y.lo { left: 0; } .ph-y.hi { right: 0; }
+.ph-chev { transition: transform 0.15s; color: var(--mute); }
+.ph.open .ph-chev { transform: rotate(180deg); }
+.ph-body { padding: 4px 16px 14px; border-top: 1px solid var(--line); }
+.ph-first { font-size: 14.5px; line-height: 1.55; margin: 10px 0 12px; color: var(--ink); }
+.ph-more { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--tool); }
+/* A narrow column (a phone, or the evidence panel open beside the text): the dots drop under the title. */
+@container (max-width: 620px) { .ph-bar { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; } .ph-dots { grid-column: 1 / -1; grid-row: 2; } }
+.msp-gaps p { margin: 0 0 6px; }
+.msp-gaps b, .msp-facts dd > b { font-weight: 600; }
+.msp-cx { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14.5px; }
+.msp-cx li { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.msp-cx li > span { overflow-wrap: anywhere; }
+.msp-gk { font-family: var(--serif); letter-spacing: 0.03em; }

@@ -21,7 +21,7 @@ function build() {
     if (!m.has(v)) m.set(v, []);
     if (!m.get(v).some((x) => x.href === mark.href)) m.get(v).push(mark);
   };
-  for (const a of ADDITIONS) add(a.ref[0], a.ref[1], a.ref[2], { kind: 'added', label: `Added later: ${a.title}`, href: studyUrl('added', a.id) });
+  for (const a of ADDITIONS) add(a.ref[0], a.ref[1], a.ref[2], { kind: 'added', id: a.id, label: `Added later: ${a.title}`, href: studyUrl('added', a.id) });
   for (const x of PROPHECIES) add(x.ref[0], x.ref[1], x.ref[2], { kind: 'prophecy', label: `Prophecy: ${x.title}`, href: studyUrl('prophecy', x.id) });
   for (const x of CONTRADICTIONS) for (const s of x.sides) add(s.ref[0], s.ref[1], s.ref[2], { kind: 'contradiction', label: x.title, href: studyUrl('contradictions', x.id) });
   for (const t of THREADS) for (const s of t.stops) add(s.slug, s.chapter, s.from, { kind: 'theme', label: `Theme: ${t.short ?? t.title}`, href: studyUrl('threads', t.id) });

@@ -97,7 +97,7 @@ Each chapter file (`mark-01.json`, `john-08.json`, …) has `verses`. A verse is
 
 `pipeline/parallels.py` reads `pipeline/passages.json` (the table of parallel passages, from the gospelorigin project, adapted from Burton H. Throckmorton Jr., *Gospel Parallels: A Comparison of the Synoptic Gospels*, 5th ed., Thomas Nelson, 1992; only the passage divisions are used, none of the book's NRSV text) and the BSB's Greek, aligns the Greek of each pair of Gospels in a passage (identical forms first, then same Strong's number), and writes `public/data/parallels/`. Titles use the BSB's section heading where one begins at the passage, else the table's title. `src/lib/parallels.js` combines the pairs for the chosen writer and order. After it, `node scripts/gp-summary.mjs` writes `public/data/parallels/summary.json`: for every passage, writer and set of sources, how many words were copied, which feeds the whole-Gospel bar in the header.
 
-`node scripts/ms-coverage.mjs` reads the chapter files and writes `public/data/ms-coverage.json`: which verses each witness preserves, for the manuscript profiles in Origins. Written profiles (where found, where kept, dating disputes) are in `src/data/manuscripts.js`.
+`node scripts/ms-coverage.mjs` reads the chapter files and writes `public/data/ms-coverage.json`: which verses each witness preserves, the stretches it is missing (lost pages, or verses it goes on without), and how many corrections later hands made, with a few examples, for the manuscript profiles in Origins. Written profiles (where found, where kept, dating disputes) are in `src/data/manuscripts.js`.
 
 ## Translation data
 

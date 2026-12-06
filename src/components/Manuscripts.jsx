@@ -83,6 +83,26 @@ export default function Manuscripts({ item }) {
               </ul>
             )}
           </dd>
+          {c && <Gaps c={c} w={w} />}
+          {c?.corr > 0 && (
+            <>
+              <dt>Corrections</dt>
+              <dd>
+                <b>{fmt(c.corr)} change{c.corr === 1 ? '' : 's'} by later hands</b>
+                <p className="msp-note">Correctors, sometimes centuries later, changed the first scribe’s words. The evidence panel shows both readings.</p>
+                {c.cx?.length > 0 && (
+                  <ul className="msp-cx">
+                    {c.cx.map(([slug, ch, v, o, n]) => (
+                      <li key={`${slug}${ch}${v}`}>
+                        <a href={refToUrl({ tool: 'text', book: bookBySlug(slug), chapter: ch, from: v, to: v })}>{bookBySlug(slug).name} {ch}:{v}</a>
+                        <span><span lang="grc" className="msp-gk">{o}</span> <span aria-label="changed to">→</span> <span lang="grc" className="msp-gk">{n}</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </dd>
+            </>
+          )}
           {found && <><dt>Found</dt><dd>{found}</dd></>}
           {now && <><dt>Kept now</dt><dd>{now}</dd></>}
         </dl>
@@ -129,5 +149,36 @@ function Picture({ w, pic }) {
         {pic.note && <>{pic.note} </>}{pic.by ? `${pic.by}, ` : ''}<a href={pic.page} target="_blank" rel="noopener">Wikimedia Commons ↗</a>, {pic.license}
       </figcaption>
     </figure>
+  );
+}
+
+// What a copy is missing: whole books (the complete Bibles), stretches lost with pages or damage, and verses
+// it goes on without (often ones the earliest copies lack, which later copies added).
+function Gaps({ c, w }) {
+  const lost = (c.gaps ?? []).filter((g) => g[4] === 'lost').sort((a, z) => z[3] - a[3]);
+  const never = (c.gaps ?? []).filter((g) => g[4] === 'never').sort((a, z) => (z[3] > 1) - (a[3] > 1)); // whole passages first
+  if (!lost.length && !never.length && !c.miss) return null;
+  const name = (slug) => bookBySlug(slug).name;
+  const span = ([slug, a, z]) => {
+    const [ca, va] = a.split(':').map(Number);
+    const [cz, vz] = z.split(':');
+    const label = a === z ? `${name(slug)} ${a}` : ca === +cz ? `${name(slug)} ${a}–${vz}` : `${name(slug)} ${a}–${z}`;
+    return <a key={`${slug}${a}`} href={refToUrl({ tool: 'text', book: bookBySlug(slug), chapter: ca, from: va, to: va })}>{label}</a>;
+  };
+  const list = (gs, max) => (
+    <>
+      {gs.slice(0, max).map((g, i) => <span key={i}>{i > 0 && '; '}{span(g)}</span>)}
+      {gs.length > max && <> and {gs.length - max} more</>}
+    </>
+  );
+  return (
+    <>
+      <dt>Missing</dt>
+      <dd className="msp-gaps">
+        {c.miss && <p><b>Not in it:</b> {c.miss.map(name).join(', ')}{w.id === '03' ? '. It breaks off at Hebrews 9:14; whatever followed is lost.' : '.'}</p>}
+        {lost.length > 0 && <p><b>Lost or damaged:</b> {list(lost, 6)}{lost.length > 6 ? ' shorter stretches' : ''}.</p>}
+        {never.length > 0 && <p><b>Goes on without:</b> {list(never, 10)}. <span className="msp-note">Most are verses the earliest copies lack and later copies added.</span></p>}
+      </dd>
+    </>
   );
 }
