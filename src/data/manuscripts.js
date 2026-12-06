@@ -169,3 +169,4 @@ export const MS_GROUPS = [
 ];
 export const groupOfMs = (w) => MS_GROUPS.find((g) => g.test(w));
 export const msSlug = (w) => w.id.toLowerCase();
+export const findMs = (list, item) => list?.find((w) => msSlug(w) === String(item ?? '').toLowerCase()) ?? null;

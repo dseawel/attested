@@ -1,5 +1,5 @@
 import { bookBySlug } from '../data/books.js';
-import { MS_GROUPS, PROFILES, dating, groupOfMs, msSlug, placesOf } from '../data/manuscripts.js';
+import { MS_GROUPS, PROFILES, dating, findMs, groupOfMs, msSlug, placesOf } from '../data/manuscripts.js';
 import { useCatalog, useJson } from '../hooks/useData.js';
 import { refToUrl, studyUrl } from '../lib/reference.js';
 import { shareUrl } from '../lib/share.js';
@@ -12,7 +12,6 @@ import { WikiLink } from './WordEvidence.jsx';
 const fmt = (n) => n.toLocaleString('en-US');
 const byDate = (a, z) => a.mid - z.mid || a.lo - z.lo;
 
-export const findMs = (list, item) => list?.find((w) => msSlug(w) === String(item ?? '').toLowerCase()) ?? null;
 
 export default function Manuscripts({ item }) {
   const { data: catalog } = useCatalog();

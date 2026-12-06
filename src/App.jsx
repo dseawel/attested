@@ -3,7 +3,7 @@ import TopBar from './components/TopBar.jsx';
 import FloatHow from './components/FloatHow.jsx';
 import TextBar from './components/TextBar.jsx';
 import Books from './components/Books.jsx';
-import { findMs } from './components/Manuscripts.jsx';
+import { findMs } from './data/manuscripts.js';
 import StudyNav from './components/StudyNav.jsx';
 import { STUDY_TITLES } from './data/study.js';
 import { accountById } from './data/accounts.js';

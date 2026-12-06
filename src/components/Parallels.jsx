@@ -117,7 +117,7 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
           {prefs.lang !== 'gr' && <>Berean Standard Bible · <a href={aboutUrl('bsb')}>Why this translation?</a><br /></>}
           Passage divisions after Burton H. Throckmorton Jr., <BookLink id="throckmorton">Gospel Parallels</BookLink> (Thomas Nelson, 1992) · <a href={aboutUrl('parallels')}>How it works</a>
         </p>
-        <Summary result={result} writer={writer} sources={sources} allSources={allSources} meta={meta} order={order} verses={passage.cols[writer]} />
+        <Summary result={result} writer={writer} sources={sources} allSources={allSources} meta={meta} order={order} />
         <BookBar list={list} writer={writer} sources={sourcesFor(order, writer)} current={passageId}
           go={(n) => go({ tool: 'parallels', passage: n, writer })} />
       </header>
@@ -180,7 +180,7 @@ export default function Parallels({ index, passageId, writer, prefs, setPrefs, g
   );
 }
 
-function Summary({ result, writer, sources, allSources, meta, order, verses }) {
+function Summary({ result, writer, sources, allSources, meta, order }) {
   const W = GOSPELS[writer];
   if (!allSources.length) {
     const first = order.order[0] === writer;
@@ -240,7 +240,6 @@ function BookBar({ list, writer, sources, current, go }) {
     const copied = parts.reduce((n, [k, x]) => n + (k === 'e' ? 0 : x), 0);
     return { p, t, parts, have, copied };
   });
-  const total = rows.reduce((n, r) => n + r.t, 0) || 1;
   const cur = rows.find((r) => r.p.n === hv) ?? null;
   const fill = (k) => (k === 'both' ? `linear-gradient(to right, ${GOSPELS[sources[0]]?.color} 50%, ${GOSPELS[sources[1]]?.color} 50%)`
     : k === 'e' ? 'color-mix(in srgb, var(--ink) 22%, transparent)' : `color-mix(in srgb, ${GOSPELS[k].color} 85%, transparent)`);
