@@ -9,7 +9,7 @@ Read the New Testament the way historians read it. Three tools, at [attested.stu
   - *When?* Timeline: when the books were written and the copies made.
   - *Where?* Maps: where the books were written and sent, Paul's travels as Acts and as his letters tell them (with the disagreements marked), and where the copies survived.
   - *What did they say?* Themes (one theme followed through the books in written order), Contradictions, Prophecy (Matthew's “fulfilled” prophecies beside the Old Testament in context), Side by side (accounts in columns, no commentary), Apocalypse.
-  - *How did it reach us?* Canon, Added later (passages the earliest copies lack, with timelines), Variants, Translation choices.
+  - *How did it reach us?* Canon, Added later (passages the earliest copies lack, with timelines), Manuscripts (a profile of every witness: date, what survives, where found and kept), Variants, Translation choices.
 
 Where scholars disagree, Attested sets out more than one side, with sources. It is free, has no ads or accounts, and is built from public-domain and openly licensed material.
 
@@ -96,6 +96,8 @@ Each chapter file (`mark-01.json`, `john-08.json`, …) has `verses`. A verse is
 ## Gospel Parallels data
 
 `pipeline/parallels.py` reads `pipeline/passages.json` (the table of parallel passages, from the gospelorigin project, adapted from Burton H. Throckmorton Jr., *Gospel Parallels: A Comparison of the Synoptic Gospels*, 5th ed., Thomas Nelson, 1992; only the passage divisions are used, none of the book's NRSV text) and the BSB's Greek, aligns the Greek of each pair of Gospels in a passage (identical forms first, then same Strong's number), and writes `public/data/parallels/`. Titles use the BSB's section heading where one begins at the passage, else the table's title. `src/lib/parallels.js` combines the pairs for the chosen writer and order. After it, `node scripts/gp-summary.mjs` writes `public/data/parallels/summary.json`: for every passage, writer and set of sources, how many words were copied, which feeds the whole-Gospel bar in the header.
+
+`node scripts/ms-coverage.mjs` reads the chapter files and writes `public/data/ms-coverage.json`: which verses each witness preserves, for the manuscript profiles in Origins. Written profiles (where found, where kept, dating disputes) are in `src/data/manuscripts.js`.
 
 ## Translation data
 

@@ -1841,3 +1841,12 @@ main:focus { outline: none; }
   .msp-top.has-pic { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .msp-fig { order: 2; margin-bottom: 14px; }
 }
+
+/* How it works on phones: the header names the section you're in; the chevron lists them all. */
+.dlg-head .jump-toggle { display: inline-grid; }
+.dlg-where { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.2; }
+.dlg-where small { font: 500 12px var(--sans); color: var(--mute); }
+.dlg-head h2.dlg-where span { font: 600 17px var(--serif); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dlg-toc.th-menu { flex: none; position: static; box-shadow: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0; padding: 6px; grid-template-columns: minmax(0, 1fr); max-height: 70vh; }
+.th-menu a[aria-current] { background: color-mix(in srgb, var(--tool) 12%, var(--bg)); color: var(--tool); font-weight: 600; }
+@media (max-width: 600px) { .dlg-head { padding-left: 16px; } .dlg-head .dlg-feedback { display: none; } }
