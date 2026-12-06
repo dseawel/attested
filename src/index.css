@@ -1621,6 +1621,22 @@ button.pk[aria-pressed='true'] { color: var(--ink); font-weight: 600; }
 .item-head .th-menu { top: calc(100% - 2px); }
 @media (max-width: 760px) {
   .study .study-sec > .item-head { position: static; }
+  .study .study-sec > .item-head::before { display: none; }
   .item-head h2 { font-size: 22px; }
 }
 .about-q h3 { font: 600 13px var(--sans); color: var(--tool); text-transform: uppercase; letter-spacing: 0.08em; margin: 22px 0 6px; }
+
+/* Origins › Contradictions */
+.cx { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.cx-q { margin: 0 0 12px; color: var(--mute); font-size: 15px; }
+.cx-sides { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.cx-sides.n2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.cx-side { background: var(--soft); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.cx-side h4 { font: 600 12.5px var(--sans); color: var(--tool); text-transform: uppercase; letter-spacing: 0.06em; margin: 0; }
+.cx-side p { margin: 0; line-height: 1.55; font-size: 15px; flex: 1; }
+.cx-harm { margin: 14px 0 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--line); border-radius: 0; color: var(--mute); line-height: 1.55; font-size: 15px; }
+.cx-harm b { color: var(--ink); font-weight: 600; }
+.cx-see { margin: 10px 0 0; }
+.cx-see a { color: var(--tool); text-decoration: none; font-weight: 500; }
+.cx-see a:hover { text-decoration: underline; }
+@media (min-width: 900px) { .cx-sides.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cx-sides.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

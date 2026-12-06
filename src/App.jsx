@@ -9,6 +9,7 @@ import { accountById } from './data/accounts.js';
 import WriterProfile from './components/WriterProfile.jsx';
 import QSource from './components/QSource.jsx';
 import { THREADS } from './data/threads.js';
+import { CONTRADICTIONS } from './data/contradictions.js';
 import Priority from './components/Priority.jsx';
 import { orderById } from './data/gospels.js';
 import GpPage from './components/GpPage.jsx';
@@ -260,6 +261,7 @@ export default function App() {
     : route.word ? `Word study: Strong’s G${route.word} · Attested`
     : isStudy ? `${route.section === 'side-by-side' && route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side`
       : route.section === 'threads' && THREADS.find((t) => t.id === route.item) ? `${THREADS.find((t) => t.id === route.item).title} · Themes`
+      : route.section === 'contradictions' && CONTRADICTIONS.find((t) => t.id === route.item) ? `${CONTRADICTIONS.find((t) => t.id === route.item).title} · Contradictions`
       : STUDY_TITLES[route.section] ?? 'Origins'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
     : isPar && route.q ? 'What about Q? · Gospel Parallels · Attested'

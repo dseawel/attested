@@ -200,6 +200,7 @@ for (const w of ['mk', 'mt', 'lk']) {
 // The Study tool: one page, with an address for each section and each side-by-side account.
 const { ACCOUNTS } = await import('../src/data/accounts.js');
 const { THREADS } = await import('../src/data/threads.js');
+const { CONTRADICTIONS } = await import('../src/data/contradictions.js');
 const colRef = (col) => `${NAMES[col.book] ?? col.book} ${col.ranges.map(rangeLabel).join(', ')}`;
 const accountDesc = (a) => `${a.title} in ${a.cols.map(colRef).join(', ')}, side by side with no commentary. See what the accounts share and where they differ, word by word in the Greek.`;
 const STUDY = [
@@ -209,16 +210,24 @@ const STUDY = [
   ['/maps', 'Maps of the New Testament: where the books were written, and where the copies survived', 'Where Paul’s letters were sent, where the books were written (when we know), and where the earliest manuscripts were found, from Oxyrhynchus to Sinai.'],
   ['/variants', 'Famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
   ['/side-by-side', 'Side by side: conflicting accounts', 'Accounts of the same event, in columns, with no commentary.'],
+  ['/contradictions', 'Contradictions in the New Testament', 'Places where the accounts can’t all be true as written: how Judas died, who went to the tomb, the day Jesus died and more, each with every side’s verses and the usual harmonization.'],
   ['/apocalypse', 'What is an apocalypse? Daniel, Revelation and the end-time passages', 'What makes a book an apocalypse, where the genre appears in and around the New Testament, who it was written for, whether Jesus was an apocalyptic prophet, and how Revelation has been read.'],
   ['/authorship', 'Who wrote the New Testament? Gospels, Paul’s letters, the other letters and Revelation', 'What each book says about its writer, what early tradition added, and where scholars stand today.'],
   ['/canon', 'The New Testament canon: which early lists included which books', 'Marcion, the Muratorian Fragment, Eusebius, Athanasius, the great codices and the Syriac Bible: which books each included, and which books were debated.'],
   ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
 ];
 for (const [sub, t, d] of STUDY) {
-  const list = sub === '/themes' ? `<ul>${THREADS.map((t) => `<li><a href="/origins/themes/${t.id}">${esc(t.title)}</a></li>`).join('')}</ul>`
+  const list = sub === '/contradictions' ? `<ul>${CONTRADICTIONS.map((x) => `<li><a href="/origins/contradictions/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`
+    : sub === '/themes' ? `<ul>${THREADS.map((t) => `<li><a href="/origins/themes/${t.id}">${esc(t.title)}</a></li>`).join('')}</ul>`
     : sub === '/side-by-side' ? `<ul>${ACCOUNTS.map((a) => `<li><a href="/origins/side-by-side/${a.id}">${esc(a.title)}</a> (${esc(a.cols.map(colRef).join(' · '))})</li>`).join('')}</ul>` : '';
   page({ path: `/origins${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>${list}` });
   urls.push(`/origins${sub}`);
+}
+// Each contradiction: its own page, every side with its verse.
+for (const x of CONTRADICTIONS) {
+  const body = `${nav}<h1>${esc(x.title)}</h1><p>${esc(x.q)}</p><ul>${x.sides.map((s) => `<li><b>${esc(s.who)}</b>: ${esc(s.text)} (<a href="/${s.ref[0]}/${s.ref[1]}">${esc(s.ref[0])} ${s.ref[1]}:${s.ref[2]}</a>)</li>`).join('')}</ul><p>The usual harmonization: ${esc(x.harm)}</p>`;
+  page({ path: `/origins/contradictions/${x.id}`, title: `${x.title} · Contradictions · Attested`, description: `${x.q}: ${x.sides.map((s) => s.who).join(' vs. ')}.`, body });
+  urls.push(`/origins/contradictions/${x.id}`);
 }
 // Each theme: its own page, with the passages in order.
 for (const t of THREADS) {

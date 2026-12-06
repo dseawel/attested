@@ -4,6 +4,7 @@ import { useStudySection } from './StudyNav.jsx';
 import { GROUPS, LABELS, groupOf } from '../data/study.js';
 import { THREADS } from '../data/threads.js';
 import { ACCOUNTS } from '../data/accounts.js';
+import { CONTRADICTIONS } from '../data/contradictions.js';
 import { studyUrl } from '../lib/reference.js';
 import { useMedia } from '../hooks/useMedia.js';
 import { useScrolledPast } from '../hooks/useScrolledPast.js';
@@ -19,7 +20,7 @@ export default function StudyPin({ section, item, order, setOrder }) {
   const [open, setOpen] = useState(false);
   const show = phone && past;
   // Reading one theme or one account: its name, and the list of the others.
-  const LISTS = { threads: THREADS, 'side-by-side': ACCOUNTS };
+  const LISTS = { threads: THREADS, 'side-by-side': ACCOUNTS, contradictions: CONTRADICTIONS };
   const list = here === section ? LISTS[section] : null;
   const theme = list?.find((t) => t.id === item) ?? null;
   useEffect(() => { if (!show) setOpen(false); }, [show]);
@@ -51,7 +52,7 @@ export default function StudyPin({ section, item, order, setOrder }) {
                 : <a href={studyUrl(section, t.id)} onClick={() => setOpen(false)}>{t.title}</a>}
             </li>
           ))}
-          <li className="pin-all"><a href={studyUrl(section)} onClick={() => setOpen(false)}>{section === 'threads' ? 'All themes' : 'All accounts'}</a></li>
+          <li className="pin-all"><a href={studyUrl(section)} onClick={() => setOpen(false)}>{{ threads: 'All themes', 'side-by-side': 'All accounts', contradictions: 'All contradictions' }[section]}</a></li>
         </ul>
       )}
       {open && !theme && (

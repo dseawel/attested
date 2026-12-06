@@ -10,6 +10,7 @@ import { useScrolledPast } from '../hooks/useScrolledPast.js';
 import SideBySide from './SideBySide.jsx';
 import Authorship from './Authorship.jsx';
 import Apocalypse from './Apocalypse.jsx';
+import Contradictions from './Contradictions.jsx';
 import Maps from './Maps.jsx';
 import Canon from './Canon.jsx';
 import BigTimeline from './BigTimeline.jsx';
@@ -102,6 +103,9 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       </section>
       <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
         <SideBySide item={section === 'side-by-side' ? item : null} lang={lang} />
+      </section>
+      <section id="study-contradictions" className="threads study-sec" aria-labelledby="contradictions-h">
+        <Contradictions item={section === 'contradictions' ? item : null} />
       </section>
       <section id="study-apocalypse" className="threads study-sec" aria-labelledby="apocalypse-h">
         <Apocalypse />
