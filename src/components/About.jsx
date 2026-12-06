@@ -6,6 +6,7 @@ import { bookBySlug } from '../data/books.js';
 import { SOURCE_URL, SUGGEST_URL } from '../config.js';
 import Timeline from './Timeline.jsx';
 import BookLink from './BookLink.jsx';
+import Logo from './Logo.jsx';
 import { useChapter } from '../hooks/useData.js';
 import { EDITION_GROUPS, STATUS, statusFor } from '../lib/evidence.js';
 import { DATES_SOURCE, FURTHER_READING, GOSPEL_DATES } from '../data/scholarship.js';
@@ -23,8 +24,8 @@ const STUDY_ABOUT = {
   contradictions: { name: 'Contradictions', text: <>Places where the accounts can’t all be true as written, such as how Judas died, who went to the tomb, and where Paul went after Damascus. Each gives every side with its verses, the harmonization usually offered, and a link to see the passages side by side.</> },
   apocalypse: { name: 'Apocalypse', text: <>The kind of writing behind Daniel, Mark 13 and Revelation: how to recognize it, where it appears, who it was written for, whether Jesus was an apocalyptic prophet, and the main ways Revelation has been read. The genre’s traits follow John J. Collins’s definition.</> },
   canon: { name: 'Canon', text: <>Which early lists and Bibles included which books, and which books were debated, from Marcion to the Syriac Peshitta, as summarized in Bruce Metzger’s <BookLink id="metzger-canon">The Canon of the New Testament</BookLink>, Lee McDonald’s <BookLink id="mcdonald">The Formation of the Biblical Canon</BookLink> and Bart Ehrman’s <BookLink id="lost-scriptures">Lost Scriptures</BookLink>.</> },
-  manuscripts: { name: 'Manuscripts', text: <>Every early copy and quotation the evidence comes from, oldest first, each with a profile: how it’s dated and how wide that range is, how many verses of each book survive, and, where known, where it was found and where it’s kept now, and links to images where they exist. Select a manuscript’s name in the evidence panel to open its profile.</> },
-  added: { name: 'Added later', text: <>Passages most Bibles still print that the earliest manuscripts don’t have, such as the ending of Mark, the woman caught in adultery and the Trinity verse in 1 John: the forms each takes in the copies, which of the manuscripts Attested reads have it, when it first appears, and what scholars conclude, chiefly following Bruce Metzger’s <i>Textual Commentary on the Greek New Testament</i>.</> },
+  manuscripts: { name: 'Manuscripts', text: <>Every early copy and quotation the evidence comes from, oldest first, each with a profile: how it’s dated and how wide that range is, how many verses of each book survive, and, where known, where it was found and where it’s kept now, and links to images where they exist. It also shows what is missing from each copy, lost pages and verses it goes on without, how many changes later correctors made, with examples, and a picture where Wikimedia Commons has a public-domain one. Select a manuscript’s name in the evidence panel to open its profile.</> },
+  added: { name: 'Added later', text: <>Passages most Bibles still print that the earliest manuscripts don’t have, such as the ending of Mark, the woman caught in adultery and the Trinity verse in 1 John: the forms each takes in the copies, which of the manuscripts Attested reads have it, when it first appears, and what scholars conclude, chiefly following Bruce Metzger’s <i>Textual Commentary on the Greek New Testament</i>. In the reader, a strip above each of these passages shows the same history at a glance.</> },
   tours: { name: 'Variants', text: <>The best-known places where the manuscripts disagree, in sets you can step through one verse at a time, each with its evidence open.</> },
   choices: { name: 'Translation choices', text: <>Words where turning the Greek into English takes a judgment call that shapes belief or practice, marked ◆ in the text.</> },
 };
@@ -53,6 +54,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
           <a href={aboutUrl('study')}>Origins</a>
           <a href={aboutUrl('open')}>Free and open</a>
           <a href={aboutUrl('sources')}>Sources</a>
+          <a href={aboutUrl('name')}>The name and logo</a>
         </nav>
       </div>
 
@@ -76,6 +78,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
           <p>Small tinted links at the end of some verses point to where Origins discusses them: <b>≠</b> a contradiction, <b>↺</b> a “fulfilled” prophecy, <b>◇</b> a theme. Above a passage the earliest copies lack, such as the ending of Mark, a strip shows its history as a row of dots, filled for the copies and writers that have it and hollow for those that don’t; select it to open the timeline in place. In Matthew, Mark and Luke, three small dots at the start of a passage show which of the three Gospels tell it (filled where one does), and open it in Gospel Parallels. The key above each chapter doubles as the switch for them: untick “Origins notes” or the Gospel Parallels dots to hide them.</p>
           <p>Switch to <b lang="grc">Ἑλληνικά</b> to read the Greek itself. Hovering a Greek word shows its English, and “Show English under each word” turns the page into an interlinear. The Greek has no punctuation here, and neither did the earliest manuscripts.</p>
           <p>The ← and → keys turn the page, here and in Gospel Parallels. Use “Canonical order” at the top to read the books in the order they were written instead. A ◆ marks a word where translating it takes a judgment call; select it to see the choice.</p>
+          <p><b>Listen</b> reads the chapter aloud and highlights each verse as it’s read. It starts at the verse you’re looking at, so you can scroll to a place and press play, and it carries on into the next chapter. Following a link into Origins or Gospel Parallels leaves a “Back to” button that returns you to the verse you came from.</p>
           <dl className="statuses">
             {Object.entries(STATUS).map(([k, s]) => (
               <div key={k}><dt><span className={`st ${s.tone}`}>{s.label}</span></dt><dd>{STATUS_HELP[k]}</dd></div>
@@ -103,7 +106,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
             shown below with the dates the CNTR gives them.
           </p>
           <Timeline catalog={catalog} book={book} />
-          <p className="small">Manuscript dates are estimates, mostly from handwriting, so they are shown as ranges. Hundreds of later copies exist and are not included yet.</p>
+          <p className="small">Manuscript dates are estimates, mostly from handwriting, so they are shown as ranges. Hundreds of later copies exist and are not included yet. Select any manuscript’s name in the evidence to open its profile in <a href={studyUrl('manuscripts')}>Origins › Manuscripts</a>.</p>
         </div>
       </section>
 
@@ -153,12 +156,13 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
           <li><b>Unmarked:</b> the writer’s own words. In a source column, unmarked words are ones the writer left out.</li>
         </ul>
         <p>Shared wording shows that the Gospels are related, but on its own it doesn’t show who copied whom: identical words would look the same whichever way the borrowing ran. That direction comes from the order you choose, which is a hypothesis. The highlights show what each order implies, so you can compare them.</p>
+        <p>Above the columns, a bar shows the whole Gospel you’re writing, passage by passage, each as wide as its Greek and colored by how much it shares with your sources; select any passage to go there. A narrower map runs down the side of a long page, so you can see where the shared stretches are and jump to them. One line sums up the passage; “More” gives the full numbers. In the New Testament reader, three small dots at the start of a passage in Matthew, Mark or Luke open it here.</p>
         <h3>How the overlap is found</h3>
         <p>The comparison is made in Greek, not English. For each passage, the Greek words of two Gospels are lined up in order, matching identical word forms first and then the same word in another form (by dictionary entry). Very common words such as “the,” “and” and “but” only count when they sit next to other copied words, so coincidences don’t inflate the figures. The results are then mapped onto the BSB English through its word-by-word alignment.</p>
         <h3>The order of writing</h3>
         <p>Most scholars think Mark was written first. The most widely held view, the Two-Source Hypothesis, says Matthew and Luke each used Mark independently, plus a lost collection of sayings called Q. To see that view, choose Mark first, write Luke, and switch Matthew off as a source. Choosing Mark → Matthew → Luke with both sources on shows the Farrer hypothesis, argued by Mark Goodacre, in which Luke also knew Matthew. Other orders, such as the Griesbach hypothesis (Matthew → Luke → Mark), are there to explore too.</p>
         <h3>Go deeper</h3>
-        <p>A menu above the columns opens three longer pages: <a href={gpFirstUrl()}>Which Gospel came first?</a>, the orders scholars have proposed and the evidence for each; <a href={gpQUrl()}>What about Q?</a>, the case for and against a lost source of sayings, measured in the Greek where it can be; and each writer’s choices, below.</p>
+        <p>The “Go deeper” menu in the bar at the top opens three longer pages: <a href={gpFirstUrl()}>Which Gospel came first?</a>, the orders scholars have proposed and the evidence for each; <a href={gpQUrl()}>What about Q?</a>, the case for and against a lost source of sayings, measured in the Greek where it can be; and each writer’s choices, below.</p>
         <h3 id="about-choices">The writers’ choices</h3>
         <p>Each Gospel has a page of its author’s choices: what they kept from Mark, what they left out, what they wrote themselves, and how they reworded what they kept. What a writer chose not to copy says as much about their aims as what they added.</p>
         <p className="small">The counts come from the word-by-word comparison, section by section (the BSB’s headings), not from which stories the synopsis pairs: a section of Mark counts as kept when a writer reproduces at least a fifth of its words, and as partly kept from a tenth. Stories Matthew and Luke share without Mark, the material usually assigned to Q, are found by the phrases they share. The summaries of each writer’s themes are drafts of common scholarly readings, and every point links to its verses.</p>
@@ -241,7 +245,7 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
       </section>
 
       <section id="about-sources">
-        <h2>Sources, license and the name</h2>
+        <h2>Sources and license</h2>
         <ul>
           <li>English text, Greek alignment, headings, paragraphs and the footnotes behind the Old Testament quotations: the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>, public domain.</li>
           <li>Manuscript transcriptions and the Statistical Restoration: Alan Bunning, <a href="https://greekcntr.org" target="_blank" rel="noopener">Center for New Testament Restoration</a>, CC BY-SA 4.0. Attested’s collation data is shared under the same license.</li>
@@ -250,9 +254,22 @@ export default function About({ catalog, book = bookBySlug('mark'), anchor, scro
           <li>Dates of the books: <a href={DATES_SOURCE.url} target="_blank" rel="noopener">Bart Ehrman’s synopsis of each book ↗</a>; for the Gospels, <a href={GOSPEL_DATES.url} target="_blank" rel="noopener">{GOSPEL_DATES.source} ↗</a>.</li>
           <li>Early canon lists: Bruce Metzger, <BookLink id="metzger-canon">The Canon of the New Testament</BookLink>; Lee McDonald, <BookLink id="mcdonald">The Formation of the Biblical Canon</BookLink>; Bart Ehrman, <BookLink id="lost-scriptures">Lost Scriptures</BookLink>.</li>
           <li>Parallel passages: adapted from Burton H. Throckmorton Jr., <BookLink id="throckmorton">Gospel Parallels</BookLink>, 5th ed. (Thomas Nelson, 1992).</li>
+          <li>Pictures of manuscripts: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, only images marked public domain or CC0, each credited and linked on its profile.</li>
+          <li>The historical Jesus, authorship and the other Origins sections: the scholars and books named on each page.</li>
           <li>Audio: the Berean Standard Bible read by Bob Souer, from <a href="https://biblehub.com/downloads.htm">Bible Hub</a>; the narration is dedicated to the public domain. Verse timings are our own, computed from the recording.</li>
         </ul>
-        <p><b>Why “Attested”?</b> In textual criticism a reading is attested when manuscripts support it, and scholars call those manuscripts witnesses. “Attest” and “testament” share a Latin root, <i>testis</i>, a witness. The mark is a Greek capital alpha in the style of the early manuscripts, with their bent crossbar, under the overline scribes drew above sacred names.</p>
+      </section>
+
+      <section id="about-name">
+        <h2>The name and the logo</h2>
+        <div className="about-logo" aria-hidden="true"><Logo variant="mark" height={64} /><Logo className="about-word" height={34} /></div>
+        <p><b>Why “Attested”?</b> In textual criticism a reading is attested when manuscripts support it, and scholars call those manuscripts witnesses. “Attest” and “testament” share a Latin root, <i>testis</i>, a witness.</p>
+        <p><b>The mark</b> is a Greek capital alpha, Α, the first letter, under a short line. Both come from the manuscripts themselves:</p>
+        <ul>
+          <li><b>The line</b> is the overline scribes drew above sacred names. They shortened words like God, Lord and Jesus to two or three letters (ΘΣ, ΚΣ, ΙΣ) and marked them with a stroke on top, the same mark you’ll see over those names in the evidence. Here it sits over the alpha, set a little apart from it.</li>
+          <li><b>The alpha</b> is drawn in the manner of the great early codices, Sinaiticus and Vaticanus: a modern serif letter with its straight crossbar swapped for the bent, looping one those scribes wrote.</li>
+        </ul>
+        <p><b>The wordmark</b>, ATTESTED, is set in capitals, as the early manuscripts were written, spaced widely so it stays clear at small sizes. The typeface throughout the logo is EB Garamond, an open-source revival of a sixteenth-century Garamond face, at medium weight. Everything is drawn as outlines rather than typed, so it looks the same everywhere and follows light and dark mode. On a Home Screen it appears as the mark in a dark tile.</p>
       </section>
     </div>
   );
