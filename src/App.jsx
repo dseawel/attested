@@ -4,6 +4,7 @@ import FloatHow from './components/FloatHow.jsx';
 import TextBar from './components/TextBar.jsx';
 import Books from './components/Books.jsx';
 import { findMs } from './data/manuscripts.js';
+import { JESUS } from './data/jesus.js';
 import StudyNav from './components/StudyNav.jsx';
 import { STUDY_TITLES } from './data/study.js';
 import { accountById } from './data/accounts.js';
@@ -273,6 +274,7 @@ export default function App() {
       : route.section === 'contradictions' && CONTRADICTIONS.find((t) => t.id === route.item) ? `${CONTRADICTIONS.find((t) => t.id === route.item).title} · Contradictions`
       : route.section === 'prophecy' && PROPHECIES.find((t) => t.id === route.item) ? `${PROPHECIES.find((t) => t.id === route.item).title} · Prophecy`
       : route.section === 'added' && ADDITIONS.find((t) => t.id === route.item) ? `${ADDITIONS.find((t) => t.id === route.item).title} · Added later`
+      : route.section === 'jesus' && JESUS.find((t) => t.id === route.item) ? `${JESUS.find((t) => t.id === route.item).title} · Jesus`
       : route.section === 'manuscripts' && findMs(allWitnesses.data?.witnesses, route.item) ? `${findMs(allWitnesses.data.witnesses, route.item).name} · Manuscripts`
       : STUDY_TITLES[route.section] ?? 'Origins'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`

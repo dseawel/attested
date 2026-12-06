@@ -1850,3 +1850,29 @@ main:focus { outline: none; }
 .dlg-toc.th-menu { flex: none; position: static; box-shadow: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin: 0; padding: 6px; grid-template-columns: minmax(0, 1fr); max-height: 70vh; }
 .th-menu a[aria-current] { background: color-mix(in srgb, var(--tool) 12%, var(--bg)); color: var(--tool); font-weight: 600; }
 @media (max-width: 600px) { .dlg-head { padding-left: 16px; } .dlg-head .dlg-feedback { display: none; } }
+
+/* Origins › Jesus: the evidence cards, the four tiers, and one claim. */
+.t-certain { --tier: #1a7f5a; } .t-probable { --tier: #5fa98a; } .t-debated { --tier: #c08a1e; } .t-beyond { --tier: #8a8a85; }
+.jz-k { font: 600 13px var(--sans); text-transform: uppercase; letter-spacing: 0.06em; color: var(--mute); margin: 28px 0 10px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.jz-k small { font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 13.5px; }
+.jz-tier .jz-k { color: var(--ink); }
+.jz-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--tier); flex: none; align-self: center; }
+.jz-tier .th-list a { border-left: 3px solid var(--tier); }
+.jz-tier .th-r { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.jz-ev { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.jz-card { background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+.jz-card h4 { font: 600 17px/1.25 var(--serif); margin: 0 0 6px; }
+.jz-card h4 small { font: 500 12.5px var(--sans); color: var(--mute); margin-left: 6px; }
+.jz-card p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; }
+.jz-deb { color: var(--mute); font-size: 13.5px !important; }
+.jz-deb b { font-weight: 600; color: var(--ink); }
+.jz-refs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0 !important; }
+.jz { max-width: 760px; }
+.jz-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font: 600 14px var(--sans); margin: 4px 0 12px; }
+.jz-badge small { font-weight: 400; color: var(--mute); }
+@media (max-width: 600px) { .jz-badge small { flex-basis: 100%; } }
+.jz-says { font: 500 21px/1.4 var(--serif); margin: 0 0 8px; }
+.jz-why { font-size: 16px; line-height: 1.65; margin: 0; }
+.jz-see { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; font-size: 15px; }
+.jz-src { margin: 0; padding-left: 18px; font-size: 14px; color: var(--mute); }
+.jz-src li { margin: 4px 0; }

@@ -14,6 +14,7 @@ import Contradictions from './Contradictions.jsx';
 import AddedLater from './AddedLater.jsx';
 import Prophecy from './Prophecy.jsx';
 import Manuscripts from './Manuscripts.jsx';
+import Jesus from './Jesus.jsx';
 import Maps from './Maps.jsx';
 import Canon from './Canon.jsx';
 import BigTimeline from './BigTimeline.jsx';
@@ -51,12 +52,15 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
     <main id="main" className={`books${only ? '' : ' study'}`}>
       {!only && <StudyPin section={section} item={item} order={order} setOrder={setOrder} />}
       {!only && <h1 className="sr-only">Origins of the New Testament</h1>}
-      {!only && (
+      {!only && (<>
         <section id="study-authorship" className="threads study-sec" aria-labelledby="authorship-h">
-        <p className="study-eyebrow">Who wrote it?</p>
+        <p className="study-eyebrow">Who?</p>
         <Authorship />
         </section>
-      )}
+        <section id="study-jesus" className="threads study-sec" aria-labelledby="jesus-h">
+          <Jesus item={section === 'jesus' ? item : null} />
+        </section>
+      </>)}
       <section id="study-timeline" className="study-sec" aria-labelledby="timeline-h">
       {/* The order switch stays pinned only while the book list is on screen. */}
       <div className="books-order">
