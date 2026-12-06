@@ -207,6 +207,63 @@ export const THREADS = [
     ],
   },
   {
+    id: 'miracles',
+    short: 'Signs and wonders',
+    title: 'Signs and wonders',
+    intro: 'Miracles, healings, exorcisms and speaking in tongues run through nearly every book. Read in order, Paul speaks of miracles and tongues in his own churches but tells no miracle of Jesus; the Gospels make Jesus’ power over demons and illness central, and later retellings sometimes enlarge it; John tells seven “signs” and no exorcism at all; Acts has the apostles do what Jesus did.',
+    stops: [
+      { slug: 'galatians', chapter: 3, from: 5, to: 5, says: 'God “works miracles among you”: Paul takes miracles in his churches for granted.' },
+      { slug: '1-corinthians', chapter: 12, from: 8, to: 10, says: 'Gifts of the Spirit: healing, working miracles, prophecy, tongues and their interpretation.' },
+      { slug: '1-corinthians', chapter: 14, from: 2, to: 2, says: 'Whoever speaks in a tongue speaks to God, not to people: “no one understands him”.' },
+      { slug: '1-corinthians', chapter: 14, from: 18, to: 19, says: 'Paul speaks in tongues more than any of them, but in church would rather speak five words that teach than ten thousand in a tongue.' },
+      { slug: 'mark', chapter: 1, from: 23, to: 27, says: 'Jesus’ first act in Mark is an exorcism: “He gives orders even to unclean spirits, and they obey Him!”' },
+      { slug: 'mark', chapter: 5, from: 1, to: 13, says: 'One man possessed by “Legion”, whose demons go into a herd of pigs.' },
+      { slug: 'mark', chapter: 6, from: 5, to: 6, says: 'In his hometown “He could not perform any miracles there” except a few healings. Matthew 13:58 has “He did not perform many miracles there.”' },
+      { slug: 'mark', chapter: 8, from: 22, to: 25, says: 'A healing in two stages, with spit: at first the man sees people “like trees walking”. Matthew and Luke leave it out.' },
+      { slug: 'matthew', chapter: 8, from: 28, to: 28, says: 'Matthew’s retelling of Legion: two demon-possessed men, where Mark has one.' },
+      { slug: 'luke', chapter: 10, from: 17, to: 18, says: 'The seventy-two return: “even the demons submit to us in Your name.” “I saw Satan fall like lightning from heaven.”' },
+      { slug: 'acts', chapter: 2, from: 4, to: 8, says: 'At Pentecost, tongues are other languages: each visitor hears them “in his own language”.' },
+      { slug: 'acts', chapter: 19, from: 11, to: 12, says: 'Handkerchiefs and aprons that had touched Paul heal the sick and drive out evil spirits.' },
+      { slug: 'john', chapter: 2, from: 11, to: 11, says: 'Water into wine, “the first of His signs”. John tells seven signs and no exorcism.' },
+      { slug: 'john', chapter: 20, from: 30, to: 31, says: 'Why the signs are written: “so that you may believe that Jesus is the Christ”.' },
+      { slug: 'james', chapter: 5, from: 14, to: 15, says: 'The sick call the elders, who pray and anoint them with oil: healing through the church, not a miracle-worker.' },
+      { slug: 'revelation', chapter: 13, from: 13, to: 14, says: 'The beast also performs great signs, even fire from heaven, and deceives the world by them.' },
+    ],
+    readings: [
+      {
+        view: 'Remembered as a healer and exorcist',
+        summary: 'Most historians conclude that Jesus was known in his lifetime as a healer and exorcist: it is in every Gospel source, and Josephus calls him a doer of “surprising deeds”. Whether miracles happen is a question they set outside the historian’s method.',
+        sources: [
+          'John P. Meier, A Marginal Jew, vol. 2 (Doubleday, 1994)',
+          'Graham H. Twelftree, Jesus the Miracle Worker (IVP, 1999)',
+        ],
+      },
+      {
+        view: 'Stories that grew in the telling',
+        summary: 'Others stress how the stories follow forms common to ancient miracle tales and grow as they are retold: two men for one, a healing in stages dropped, a disciple’s handkerchief that heals.',
+        sources: [
+          'Gerd Theissen, The Miracle Stories of the Early Christian Tradition (Fortress, 1983)',
+          'Bart D. Ehrman, Jesus: Apocalyptic Prophet of the New Millennium (Oxford, 1999)',
+        ],
+      },
+      {
+        view: 'History need not rule them out',
+        summary: 'Some argue that historians shouldn’t exclude miracles in advance, pointing to the many modern eyewitness accounts of healings, and judge the reports case by case.',
+        sources: [
+          'Craig S. Keener, Miracles: The Credibility of the New Testament Accounts (Baker Academic, 2011)',
+        ],
+      },
+      {
+        view: 'Tongues: languages or prayer no one understands',
+        summary: 'Paul’s tongues need an interpreter and sound like ecstatic prayer; Acts makes them foreign languages heard by visitors. Many scholars think Luke shaped the Pentecost story to show the message reaching every nation.',
+        sources: [
+          'James D. G. Dunn, Jesus and the Spirit (SCM, 1975)',
+          'Luke Timothy Johnson, Religious Experience in Earliest Christianity (Fortress, 1998)',
+        ],
+      },
+    ],
+  },
+  {
     id: 'jews-gentiles',
     short: 'Jews and Gentiles',
     title: 'Jews and Gentiles',
