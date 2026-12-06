@@ -11,6 +11,7 @@ import SideBySide from './SideBySide.jsx';
 import Authorship from './Authorship.jsx';
 import Apocalypse from './Apocalypse.jsx';
 import Contradictions from './Contradictions.jsx';
+import AddedLater from './AddedLater.jsx';
 import Maps from './Maps.jsx';
 import Canon from './Canon.jsx';
 import BigTimeline from './BigTimeline.jsx';
@@ -101,11 +102,11 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
         <p className="study-eyebrow">What did they say?</p>
         <Themes item={section === 'threads' ? item : null} />
       </section>
-      <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
-        <SideBySide item={section === 'side-by-side' ? item : null} lang={lang} />
-      </section>
       <section id="study-contradictions" className="threads study-sec" aria-labelledby="contradictions-h">
         <Contradictions item={section === 'contradictions' ? item : null} />
+      </section>
+      <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
+        <SideBySide item={section === 'side-by-side' ? item : null} lang={lang} />
       </section>
       <section id="study-apocalypse" className="threads study-sec" aria-labelledby="apocalypse-h">
         <Apocalypse />
@@ -114,10 +115,13 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
         <p className="study-eyebrow">How did it reach us?</p>
         <Canon />
       </section>
+      <section id="study-added" className="threads study-sec" aria-labelledby="added-h">
+        <AddedLater item={section === 'added' ? item : null} />
+      </section>
       {onTour && (
         <section id="study-tours" className="threads study-sec" aria-labelledby="tours-h">
           <h2 id="tours-h">Famous variants</h2>
-          <p className="books-sub">Places where the manuscripts famously disagree, in sets you can step through one verse at a time, with the evidence showing.</p>
+          <p className="books-sub">Places where the manuscripts famously disagree, in sets you can step through one verse at a time, with the evidence showing. For the full story of passages added later, see <a href={studyUrl('added')}>Added later</a>.</p>
           {TOURS.map((t) => (
             <article key={t.id} className="thread tour">
               <div className="tour-head">

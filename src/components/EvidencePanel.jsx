@@ -179,7 +179,8 @@ function GoDeeper({ note }) {
 
 // Verses like Mark 7:16 that the BSB omits because the earliest manuscripts lack them.
 function OmittedVerse({ verse, catalog }) {
-  const rows = [...catalog.witnesses].sort((a, b) => a.mid - b.mid).filter((w) => w.id in verse.wd);
+  // An empty entry means that copy doesn't survive at this spot, so it's left out.
+  const rows = [...catalog.witnesses].sort((a, b) => a.mid - b.mid).filter((w) => w.id in verse.wd && !(Array.isArray(verse.wd[w.id]) && !verse.wd[w.id].length));
   return (
     <div className="omitted-info">
       <p>The BSB leaves verse {verse.v} out because the oldest manuscripts don’t have it. Some copies from about 400 onward do. Here is what the early witnesses that cover this spot show.</p>

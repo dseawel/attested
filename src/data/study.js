@@ -1,8 +1,8 @@
 // Names for the Study tool's sections: nav labels and page titles.
-export const LABELS = { timeline: 'Timeline', threads: 'Themes', tours: 'Variants', 'side-by-side': 'Side by side', contradictions: 'Contradictions', apocalypse: 'Apocalypse', maps: 'Maps', authorship: 'Authorship', canon: 'Canon', choices: 'Translation choices' };
+export const LABELS = { timeline: 'Timeline', threads: 'Themes', tours: 'Variants', 'side-by-side': 'Side by side', contradictions: 'Contradictions', apocalypse: 'Apocalypse', maps: 'Maps', added: 'Added later', authorship: 'Authorship', canon: 'Canon', choices: 'Translation choices' };
 export const STUDY_TITLES = {
   timeline: 'The New Testament on a timeline', threads: 'Themes', tours: 'Famous variants',
-  'side-by-side': 'Side by side', contradictions: 'Contradictions', apocalypse: 'What is an apocalypse?', maps: 'Maps', authorship: 'Who wrote the New Testament?', canon: 'The canon: which books, and when', choices: 'Translation choices',
+  'side-by-side': 'Side by side', contradictions: 'Contradictions', apocalypse: 'What is an apocalypse?', added: 'Added later', maps: 'Maps', authorship: 'Who wrote the New Testament?', canon: 'The canon: which books, and when', choices: 'Translation choices',
 };
 
 // Study is organized by the questions people bring to the New Testament. Each question holds its sections,
@@ -11,7 +11,7 @@ export const GROUPS = [
   { id: 'who', label: 'Who wrote it?', short: 'Who', sections: ['authorship'] },
   { id: 'when', label: 'When?', short: 'When', sections: ['timeline'] },
   { id: 'where', label: 'Where?', short: 'Where', sections: ['maps'] },
-  { id: 'what', label: 'What did they say?', short: 'What', sections: ['threads', 'side-by-side', 'contradictions', 'apocalypse'] },
-  { id: 'how', label: 'How did it reach us?', short: 'How', sections: ['canon', 'tours', 'choices'] },
+  { id: 'what', label: 'What did they say?', short: 'What', sections: ['threads', 'contradictions', 'side-by-side', 'apocalypse'] },
+  { id: 'how', label: 'How did it reach us?', short: 'How', sections: ['canon', 'added', 'tours', 'choices'] },
 ];
 export const groupOf = (section) => GROUPS.find((g) => g.sections.includes(section)) ?? GROUPS[0];

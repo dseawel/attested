@@ -10,6 +10,7 @@ import WriterProfile from './components/WriterProfile.jsx';
 import QSource from './components/QSource.jsx';
 import { THREADS } from './data/threads.js';
 import { CONTRADICTIONS } from './data/contradictions.js';
+import { ADDITIONS } from './data/additions.js';
 import Priority from './components/Priority.jsx';
 import { orderById } from './data/gospels.js';
 import GpPage from './components/GpPage.jsx';
@@ -194,17 +195,22 @@ export default function App() {
     if (!route.from && route.tool !== 'study') window.scrollTo({ top: 0, behavior: 'instant' }); // Study scrolls to its own sections
   }, [book?.slug, chNum, passageId, route.tool, !!route.books, route.word, route.profile, route.q, route.first]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // A shared link can open one word's evidence: /mark/8/34?w=12
+  // A shared link can open one word's evidence: /mark/8/34?w=12. A link to a verse the BSB leaves out
+  // (like John 5:4) opens what the manuscripts show there, since the text itself has nothing to read.
   const opened = useRef(false);
+  const openedOmit = useRef(null);
   useEffect(() => {
-    if (opened.current || !data || !route.from) return;
-    opened.current = true;
-    const q = new URLSearchParams(location.search);
+    if (!data || !route.from) return;
     const vi = data.verses.findIndex((v) => v.v === route.from);
     if (vi < 0) return;
+    const key = `${data.book}-${data.chapter}-${route.from}`;
+    if (data.verses[vi].omitted && openedOmit.current !== key) { openedOmit.current = key; setSelection({ omitted: route.from }); return; }
+    if (opened.current) return;
+    opened.current = true;
+    const q = new URLSearchParams(location.search);
     if (q.has('w')) setSelection({ vi, ci: Number(q.get('w')) });
     else if (q.has('g')) { setPrefs({ lang: 'gr' }); setSelection({ vi, gi: Number(q.get('g')) }); }
-  }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [data, route.from]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Tapping a verse number opens a small menu: share the verse, or listen from there.
   useEffect(() => {
@@ -262,6 +268,7 @@ export default function App() {
     : isStudy ? `${route.section === 'side-by-side' && route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side`
       : route.section === 'threads' && THREADS.find((t) => t.id === route.item) ? `${THREADS.find((t) => t.id === route.item).title} · Themes`
       : route.section === 'contradictions' && CONTRADICTIONS.find((t) => t.id === route.item) ? `${CONTRADICTIONS.find((t) => t.id === route.item).title} · Contradictions`
+      : route.section === 'added' && ADDITIONS.find((t) => t.id === route.item) ? `${ADDITIONS.find((t) => t.id === route.item).title} · Added later`
       : STUDY_TITLES[route.section] ?? 'Origins'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
     : isPar && route.q ? 'What about Q? · Gospel Parallels · Attested'
