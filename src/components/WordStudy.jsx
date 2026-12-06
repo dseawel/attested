@@ -46,7 +46,7 @@ export default function WordStudy({ n, onOpen, back }) {
 
   return (
     <div className="books-sheet">
-      <main className="books wordstudy">
+      <main id="main" className="books wordstudy">
         <header className="books-head">
           <h1>
             {w ? <span lang="grc">{w.l}</span> : 'Word study'}

@@ -6,7 +6,7 @@ import ShareButton from './ShareButton.jsx';
 export default function GpPage({ id, title, share, back, extra, children }) {
   const stuck = useScrolledPast(40);
   return (
-    <main className="books gp-sources">
+    <main id="main" className="books gp-sources">
       <header className={`books-head${stuck ? ' stuck' : ''}`}>
         <h1 id={id}>{title}</h1>
         <div className="books-actions">

@@ -37,7 +37,7 @@ export default function WriterProfile({ writer, index, back }) {
   const him = NAME[writer];
 
   return (
-    <main className="books profile">
+    <main id="main" className="books profile">
       <header className={`books-head${stuck ? ' stuck' : ''}`}>
         <h1>Author’s choices</h1>
         <div className="books-actions">

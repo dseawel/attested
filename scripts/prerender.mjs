@@ -202,6 +202,7 @@ const { ACCOUNTS } = await import('../src/data/accounts.js');
 const { THREADS } = await import('../src/data/threads.js');
 const { CONTRADICTIONS } = await import('../src/data/contradictions.js');
 const { ADDITIONS } = await import('../src/data/additions.js');
+const { PROPHECIES } = await import('../src/data/prophecies.js');
 const colRef = (col) => `${NAMES[col.book] ?? col.book} ${col.ranges.map(rangeLabel).join(', ')}`;
 const accountDesc = (a) => `${a.title} in ${a.cols.map(colRef).join(', ')}, side by side with no commentary. See what the accounts share and where they differ, word by word in the Greek.`;
 const STUDY = [
@@ -212,6 +213,7 @@ const STUDY = [
   ['/variants', 'Famous New Testament variants', 'Walk through the places where the earliest manuscripts famously disagree, with the evidence for each.'],
   ['/side-by-side', 'Side by side: conflicting accounts', 'Accounts of the same event, in columns, with no commentary.'],
   ['/contradictions', 'Contradictions in the New Testament', 'Places where the accounts can’t all be true as written: how Judas died, who went to the tomb, the day Jesus died and more, each with every side’s verses and the usual harmonization.'],
+  ['/prophecy', 'Prophecy fulfilled? Matthew’s prophecies in context', 'Where Matthew says something happened “to fulfill” a prophet, set beside what the Old Testament passage says in its own setting: Isaiah 7:14, Hosea 11:1, Jeremiah 31:15, Zechariah 9:9 and more.'],
   ['/apocalypse', 'What is an apocalypse? Daniel, Revelation and the end-time passages', 'What makes a book an apocalypse, where the genre appears in and around the New Testament, who it was written for, whether Jesus was an apocalyptic prophet, and how Revelation has been read.'],
   ['/authorship', 'Who wrote the New Testament? Gospels, Paul’s letters, the other letters and Revelation', 'What each book says about its writer, what early tradition added, and where scholars stand today.'],
   ['/added-later', 'Added later: passages the earliest manuscripts don’t have', 'The ending of Mark, the woman caught in adultery, the Trinity verse in 1 John and more: the forms each takes in the manuscripts, when it first appears, and what scholars conclude.'],
@@ -219,12 +221,19 @@ const STUDY = [
   ['/choices', 'Translation choices', 'Greek words where translating takes a judgment call that shapes belief or practice.'],
 ];
 for (const [sub, t, d] of STUDY) {
-  const list = sub === '/added-later' ? `<ul>${ADDITIONS.map((x) => `<li><a href="/origins/added-later/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`
+  const list = sub === '/prophecy' ? `<ul>${PROPHECIES.map((x) => `<li><a href="/origins/prophecy/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`
+    : sub === '/added-later' ? `<ul>${ADDITIONS.map((x) => `<li><a href="/origins/added-later/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`
     : sub === '/contradictions' ? `<ul>${CONTRADICTIONS.map((x) => `<li><a href="/origins/contradictions/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`
     : sub === '/themes' ? `<ul>${THREADS.map((t) => `<li><a href="/origins/themes/${t.id}">${esc(t.title)}</a></li>`).join('')}</ul>`
     : sub === '/side-by-side' ? `<ul>${ACCOUNTS.map((a) => `<li><a href="/origins/side-by-side/${a.id}">${esc(a.title)}</a> (${esc(a.cols.map(colRef).join(' · '))})</li>`).join('')}</ul>` : '';
   page({ path: `/origins${sub}`, title: `${t} · Attested`, description: d, body: `${nav}<h1>${esc(t)}</h1><p>${esc(d)}</p>${list}` });
   urls.push(`/origins${sub}`);
+}
+// Each prophecy: its own page.
+for (const x of PROPHECIES) {
+  const body = `${nav}<h1>${esc(x.title)}</h1><p>${esc(x.nt)}</p><h2>${esc(x.ot)}, in context</h2><p>${esc(x.context)}</p>`;
+  page({ path: `/origins/prophecy/${x.id}`, title: `${x.title} · Prophecy · Attested`, description: `${x.nt} ${x.ot}.`.slice(0, 300), body });
+  urls.push(`/origins/prophecy/${x.id}`);
 }
 // Each addition: its own page.
 for (const x of ADDITIONS) {

@@ -9,6 +9,7 @@ const DEFAULTS = {
   interlinear: false, // in Greek mode, show the BSB English under each word
   pwriter: 'lk', // Parallels: the Gospel you are writing (the last in the default order)
   porder: 'mk-mt-lk', // Parallels: the order the Gospels were written (Markan priority by default)
+  marks: true, // in the reader, links to where Origins discusses a verse
 };
 
 function load() {

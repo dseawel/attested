@@ -7,7 +7,7 @@ import { useTooltip } from '../hooks/useTooltip.js';
 
 // The chapter text. In English mode each BSB phrase is hoverable (shows its Greek) and selectable;
 // in Greek mode each Greek word is (shows its English). Selecting opens the evidence panel.
-export default function Reader({ chapter, slug, lang, interlinear, selection, onSelect, onSelectOmitted, highlight, evidence, quotes }) {
+export default function Reader({ chapter, slug, lang, interlinear, selection, onSelect, onSelectOmitted, highlight, evidence, quotes, marks }) {
   const tip = useTooltip();
 
   // Old Testament quotations (data/quotations.json): "verse:greekIndex" -> quotation.
@@ -110,6 +110,17 @@ export default function Reader({ chapter, slug, lang, interlinear, selection, on
         {q.kind === 'quote' ? '' : 'cf. '}{q.refs[0]}{q.refs.length > 1 ? ' +' : ''}
       </button>
     ) }));
+    // Where Origins discusses this verse: small links at the verse's end (switchable in the key above the text).
+    const ms = marks?.get(v.v);
+    if (ms) {
+      const lastQ = toks[toks.length - 1]?.q;
+      ms.forEach((m) => toks.push({ v: v.v, q: lastQ, node: (
+        <a key={m.href} lang="en" className={`ol-mark ol-${m.kind}`} href={m.href}>
+          <span aria-hidden="true">{{ added: '+', contradiction: '≠', theme: '◇', prophecy: '↺' }[m.kind]}</span>
+          {m.kind === 'contradiction' ? <><span className="sr-only">Contradiction: </span>{m.label}</> : m.label}
+        </a>
+      ) }));
+    }
     toks.unshift({ v: v.v, q: toks[0]?.q, node: <span key="vn" className="vn" id={`v${v.v}`}>{v.v}</span> });
     toks.push({ v: v.v, q: toks[toks.length - 1]?.q, node: <span key="sp">{' '}</span> });
     return toks;

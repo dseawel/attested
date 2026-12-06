@@ -11,6 +11,8 @@ import QSource from './components/QSource.jsx';
 import { THREADS } from './data/threads.js';
 import { CONTRADICTIONS } from './data/contradictions.js';
 import { ADDITIONS } from './data/additions.js';
+import { PROPHECIES } from './data/prophecies.js';
+import { originsLinks } from './lib/originsLinks.js';
 import Priority from './components/Priority.jsx';
 import { orderById } from './data/gospels.js';
 import GpPage from './components/GpPage.jsx';
@@ -268,6 +270,7 @@ export default function App() {
     : isStudy ? `${route.section === 'side-by-side' && route.item && accountById(route.item) ? `${accountById(route.item).title}, side by side`
       : route.section === 'threads' && THREADS.find((t) => t.id === route.item) ? `${THREADS.find((t) => t.id === route.item).title} · Themes`
       : route.section === 'contradictions' && CONTRADICTIONS.find((t) => t.id === route.item) ? `${CONTRADICTIONS.find((t) => t.id === route.item).title} · Contradictions`
+      : route.section === 'prophecy' && PROPHECIES.find((t) => t.id === route.item) ? `${PROPHECIES.find((t) => t.id === route.item).title} · Prophecy`
       : route.section === 'added' && ADDITIONS.find((t) => t.id === route.item) ? `${ADDITIONS.find((t) => t.id === route.item).title} · Added later`
       : STUDY_TITLES[route.section] ?? 'Origins'} · Attested`
     : isText ? `${refLabel({ book, chapter: chNum })} (${fullName(book)}) · Attested`
@@ -325,14 +328,14 @@ export default function App() {
         <WriterProfile writer={route.profile} index={parIndex.data}
           back={passageId ? { href: refToUrl({ tool: 'parallels', passage: passageId, writer }), label: parIndex.data?.passages.find((x) => x.n === passageId)?.title ?? 'the passage' } : null} />
       ) : isPar ? (
-        !wide ? <NeedsWide go={go} /> : <main className="par-wrap">
+        !wide ? <NeedsWide go={go} /> : <main id="main" className="par-wrap">
           {parIndex.error && <Failure what="the list of parallels" />}
           {parIndex.data
             ? <Parallels key={`${passageId}-${writer}`} index={parIndex.data} passageId={passageId} writer={writer} prefs={prefs} setPrefs={setPrefs} go={go} />
             : !parIndex.error && <p className="loading">Loading parallels…</p>}
         </main>
       ) : (
-        <main
+        <main id="main"
           className={`wrap${panelOpen ? ' with-panel' : ''}`}
           onClick={(e) => {
             // On phones, tapping the text outside any word closes the sheet.
@@ -367,6 +370,7 @@ export default function App() {
                   onSelect={select}
                   onSelectOmitted={selectOmitted}
                   quotes={quotes}
+                  marks={prefs.marks === false ? null : originsLinks(book.slug, chNum)}
                   highlight={route.from ? { from: route.from, to: route.to } : null}
                 />
               )}
@@ -498,6 +502,10 @@ function ChapterHead({ book, chNum, data, catalog, prefs, setPrefs, jump, listen
             <span><i className="sw b-doubtful" />under 50 doubtful</span>
             <span>no line: 90+</span>
             <span><i className="sw-tc">◆</i>translation choice</span>
+            <button type="button" className="ol-toggle" aria-pressed={prefs.marks !== false} onClick={() => setPrefs({ marks: prefs.marks === false })}
+              title="Links in the text to where Origins discusses a verse">
+              <i className="ol-sw" aria-hidden="true" />Origins notes
+            </button>
           </div>
           {data && <ConfidenceStrip chapter={data} catalog={catalog} />}
           {catalog && <Timeline catalog={catalog} book={book} compact />}
@@ -539,7 +547,7 @@ function VerseMenu({ at, book, chapter, verse, canListen, onListen, onDone }) {
 
 function NeedsWide({ go }) {
   return (
-    <main className="needs-wide">
+    <main id="main" className="needs-wide">
       {/* A phone turning from upright to sideways. */}
       <svg className="turn-phone" viewBox="0 0 96 96" width="88" height="88" aria-hidden="true">
         <path className="turn-arrow" d="M78 16a34 34 0 0 1 8 28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />

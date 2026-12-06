@@ -12,6 +12,7 @@ import Authorship from './Authorship.jsx';
 import Apocalypse from './Apocalypse.jsx';
 import Contradictions from './Contradictions.jsx';
 import AddedLater from './AddedLater.jsx';
+import Prophecy from './Prophecy.jsx';
 import Maps from './Maps.jsx';
 import Canon from './Canon.jsx';
 import BigTimeline from './BigTimeline.jsx';
@@ -46,7 +47,7 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
   // reads as the control's open panel. (Not in Study, where it's simply part of the page.)
   return (
     <div className={only ? 'books-sheet' : undefined}>
-    <main className={`books${only ? '' : ' study'}`}>
+    <main id="main" className={`books${only ? '' : ' study'}`}>
       {!only && <StudyPin section={section} item={item} order={order} setOrder={setOrder} />}
       {!only && <h1 className="sr-only">Origins of the New Testament</h1>}
       {!only && (
@@ -104,6 +105,9 @@ export default function Books({ order: readingOrder, setOrder: setReadingOrder, 
       </section>
       <section id="study-contradictions" className="threads study-sec" aria-labelledby="contradictions-h">
         <Contradictions item={section === 'contradictions' ? item : null} />
+      </section>
+      <section id="study-prophecy" className="threads study-sec" aria-labelledby="prophecy-h">
+        <Prophecy item={section === 'prophecy' ? item : null} />
       </section>
       <section id="study-side-by-side" className="threads study-sec" aria-labelledby="sbs-h">
         <SideBySide item={section === 'side-by-side' ? item : null} lang={lang} />
