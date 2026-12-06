@@ -214,7 +214,9 @@ function Summary({ result, writer, sources, allSources, meta, order, verses }) {
 // Like the confidence strip over a chapter: one sliver per Greek word of the passage you're writing,
 // in order, colored by where it came from. Tap a sliver to go to its verse in your column.
 function CopyStrip({ verses, map, writer }) {
+  const [hv, setHv] = useState(null); // the verse under the pointer: its slivers stand out, the rest fade
   const words = verses.flatMap((v) => v.words.map((w, gi) => ({ v, w, m: wordMatch(v, gi, map) })));
+  const key = (v) => `${v.c}:${v.v}`;
   const look = (m) => {
     if (!m) return undefined;
     const c = GOSPELS[m.from?.[0]]?.color;
@@ -223,15 +225,25 @@ function CopyStrip({ verses, map, writer }) {
   };
   const jump = (v) => {
     const col = document.querySelector(`.par-col[data-g="${writer}"]`);
-    const el = [...(col?.querySelectorAll('.vn') ?? [])].find((n) => n.textContent === `${v.c}:${v.v}`);
+    const el = [...(col?.querySelectorAll('.vn') ?? [])].find((n) => n.textContent === key(v));
     el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   };
+  // What the hovered verse holds, for the line under the strip.
+  const sel = hv && words.filter((x) => key(x.v) === hv);
+  const from = sel && Object.entries(sel.reduce((acc, x) => { if (x.m) for (const g of x.m.from ?? []) acc[g] = (acc[g] ?? 0) + 1; return acc; }, {}));
   return (
-    <div className="strip copy-strip" role="img" aria-label="Every Greek word of your passage, in order, colored by the source it was copied from">
-      {words.map(({ v, w, m }, i) => (
-        <i key={i} style={look(m)} title={`${v.c}:${v.v} ${w.g}${m ? (m.cls === 'v' ? ' · word for word' : ' · changed form') : ' · your own'}`} onClick={() => jump(v)} />
-      ))}
-    </div>
+    <>
+      <div className={`strip copy-strip${hv ? ' hov' : ''}`} role="img" aria-label="Every Greek word of your passage, in order, colored by the source it was copied from"
+        onMouseLeave={() => setHv(null)}>
+        {words.map(({ v, w, m }, i) => (
+          <i key={i} className={hv === key(v) ? 'on' : undefined} style={look(m)} onMouseEnter={() => setHv(key(v))}
+            title={`${key(v)} ${w.g}${m ? (m.cls === 'v' ? ' · word for word' : ' · changed form') : ' · your own'}`} onClick={() => jump(v)} />
+        ))}
+      </div>
+      <p className="copy-strip-note" aria-hidden="true">
+        {sel ? <>Verse <b>{hv}</b>: {sel.length} words{from.length ? <>, {from.map(([g, n]) => `${n} from ${GOSPELS[g].name}`).join(', ')}</> : ', all your own'}. Click to go there.</> : '\u00a0'}
+      </p>
+    </>
   );
 }
 

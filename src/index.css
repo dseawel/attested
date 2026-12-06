@@ -1754,3 +1754,17 @@ main:focus { outline: none; }
 .dsel-face { font: inherit; }
 .nav .dsel select { width: 100%; }
 .dsel-face > * { flex: none; }
+/* hovering the strip: the verse under the pointer stands out, the rest fade */
+.copy-strip { overflow: visible; padding: 3px 0; height: 24px; box-sizing: content-box; }
+.copy-strip i { transition: opacity 0.12s, transform 0.12s; }
+.copy-strip.hov i { opacity: 0.3; }
+.copy-strip.hov i.on { opacity: 1; transform: scaleY(1.25); }
+.copy-strip-note { margin: -4px 0 8px; font-size: 13px; color: var(--mute); min-height: 1.4em; }
+.copy-strip-note b { color: var(--ink); font-weight: 600; }
+.par-head.compact .copy-strip-note { display: none; }
+/* The open passage list is wider than the field: it grows leftward from the field's right edge, over the other menus. */
+.picker { position: relative; }
+.picker-list { left: auto; right: 0; width: min(660px, calc(100vw - 32px)); min-width: 100%; }
+.picker-list li[role='option'] { grid-template-columns: 6.5em minmax(0, 1fr) auto; }
+.picker-list .picker-also { grid-column: 3; grid-row: 1; align-self: center; text-align: right; white-space: nowrap; }
+@media (max-width: 760px) { .picker-list li[role='option'] { grid-template-columns: 6.5em 1fr; } .picker-list .picker-also { grid-column: 2; grid-row: auto; text-align: left; white-space: normal; } }
